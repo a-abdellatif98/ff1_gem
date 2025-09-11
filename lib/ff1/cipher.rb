@@ -1,18 +1,49 @@
 require 'openssl'
+require 'digest'
 
 module FF1
   class Cipher
     ROUNDS = 10
 
-    def initialize(key, radix = 10)
+    def initialize(key, radix = 10, mode = Modes::REVERSIBLE)
       @key = key
       @radix = radix
+      @mode = mode
+      @irreversible_salt = generate_irreversible_salt if @mode == Modes::IRREVERSIBLE
       validate_parameters
     end
 
     def encrypt(plaintext, tweak = '')
       validate_input(plaintext)
 
+      if @mode == Modes::IRREVERSIBLE
+        irreversible_encrypt(plaintext, tweak)
+      else
+        reversible_encrypt(plaintext, tweak)
+      end
+    end
+
+    def decrypt(ciphertext, tweak = '')
+      if @mode == Modes::IRREVERSIBLE
+        raise FF1::Error, 'Cannot decrypt in irreversible mode - data is permanently transformed'
+      end
+
+      reversible_decrypt(ciphertext, tweak)
+    end
+
+    # Check if the cipher is in reversible mode
+    def reversible?
+      @mode == Modes::REVERSIBLE
+    end
+
+    # Check if the cipher is in irreversible mode
+    def irreversible?
+      @mode == Modes::IRREVERSIBLE
+    end
+
+    private
+
+    def reversible_encrypt(plaintext, tweak)
       # Convert string to integer array
       x = string_to_numeral_array(plaintext)
       n = x.length
@@ -52,7 +83,93 @@ module FF1
       numeral_array_to_string(a + b)
     end
 
-    def decrypt(ciphertext, tweak = '')
+    def irreversible_encrypt(plaintext, tweak)
+      # Step 1: Create a deterministic but irreversible transformation
+      # This maintains format and relationships but prevents decryption
+
+      # Convert string to integer array
+      x = string_to_numeral_array(plaintext)
+      n = x.length
+
+      # Validate minimum domain size
+      domain_size = @radix**n
+      raise FF1::Error, "Domain size too small (#{domain_size} < 100)" if domain_size < 100
+
+      # Create irreversible key by hashing original key + salt + plaintext
+      # This ensures same plaintext always maps to same ciphertext (maintains relationships)
+      # but makes reverse computation impossible
+      irreversible_key = create_irreversible_key(plaintext, tweak)
+
+      # Use modified FF1 with irreversible key and additional entropy destruction
+      result = perform_irreversible_ff1(x, irreversible_key, tweak)
+
+      numeral_array_to_string(result)
+    end
+
+    def create_irreversible_key(plaintext, tweak)
+      # Create a one-way hash that includes:
+      # - Original key (for uniqueness per cipher instance)
+      # - Global irreversible salt (prevents rainbow table attacks)
+      # - Plaintext (makes each plaintext map consistently)
+      # - Tweak (maintains tweak-based differentiation)
+
+      hash_input = @key + @irreversible_salt + plaintext + tweak
+      hashed = Digest::SHA256.digest(hash_input)
+
+      # Return same length as original key for AES compatibility
+      hashed[0...@key.bytesize]
+    end
+
+    def perform_irreversible_ff1(x, irreversible_key, tweak)
+      n = x.length
+      u = n / 2
+      v = n - u
+      a = x[0...u]
+      b = x[u..-1]
+
+      # Use same FF1 structure but with irreversible key
+      # and entropy-destroying modifications
+      (0...ROUNDS).each do |i|
+        # Use irreversible key instead of original key
+        old_key = @key
+        @key = irreversible_key
+
+        y = round_function(i, b, tweak)
+
+        # Add extra entropy destruction by mixing in round number and salt
+        entropy_destroyer = Digest::SHA256.digest(@irreversible_salt + [i].pack('C'))[0...8]
+        y = xor_bytes(y[0...8], entropy_destroyer) + y[8..-1]
+
+        @key = old_key # Restore for next operations
+
+        y_int = byte_string_to_integer(y) % (@radix**u)
+        a_int = numeral_array_to_integer(a, @radix)
+        result_int = (a_int + y_int) % (@radix**u)
+        c = integer_to_numeral_array(result_int, @radix, u)
+
+        a = b
+        b = c
+        u, v = v, u
+      end
+
+      a + b
+    end
+
+    def generate_irreversible_salt
+      # Generate a unique salt for this cipher instance
+      # This prevents rainbow table attacks on irreversible mode
+      Digest::SHA256.digest(@key + 'irreversible_mode')[0...16]
+    end
+
+    def xor_bytes(bytes1, bytes2)
+      result = ''
+      [bytes1.bytesize, bytes2.bytesize].min.times do |i|
+        result += [(bytes1.getbyte(i) ^ bytes2.getbyte(i))].pack('C')
+      end
+      result
+    end
+
+    def reversible_decrypt(ciphertext, tweak)
       validate_input(ciphertext)
 
       # Convert string to integer array
@@ -92,8 +209,6 @@ module FF1
       # Convert back to string
       numeral_array_to_string(a + b)
     end
-
-    private
 
     def validate_parameters
       raise FF1::Error, 'Invalid key length' if @key.bytesize != 16 && @key.bytesize != 24 && @key.bytesize != 32
