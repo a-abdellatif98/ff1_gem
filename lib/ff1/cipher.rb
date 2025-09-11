@@ -1,18 +1,39 @@
+# frozen_string_literal: true
+
 require 'openssl'
 require 'digest'
 
 module FF1
+  # FF1 Format Preserving Encryption Cipher
+  # 
+  # Implements NIST SP 800-38G FF1 algorithm with dual-mode operation:
+  # - Reversible mode: Standard FPE that can decrypt back to original
+  # - Irreversible mode: Secure deletion while maintaining format/relationships
+  #
   class Cipher
     ROUNDS = 10
 
+    # Initialize FF1 cipher
+    #
+    # @param key [String] Encryption key (16, 24, or 32 bytes for AES-128/192/256)
+    # @param radix [Integer] Base for the numeral system (2-65536)
+    # @param mode [Symbol] Encryption mode (:reversible or :irreversible)
+    #
     def initialize(key, radix = 10, mode = Modes::REVERSIBLE)
       @key = key
       @radix = radix
       @mode = mode
       @irreversible_salt = generate_irreversible_salt if @mode == Modes::IRREVERSIBLE
+      
       validate_parameters
     end
 
+    # Encrypt plaintext using FF1 algorithm
+    #
+    # @param plaintext [String] Data to encrypt (must meet domain size requirements)  
+    # @param tweak [String] Additional data for encryption uniqueness (optional)
+    # @return [String] Encrypted data in same format as input
+    #
     def encrypt(plaintext, tweak = '')
       validate_input(plaintext)
 
@@ -23,6 +44,13 @@ module FF1
       end
     end
 
+    # Decrypt ciphertext back to original plaintext
+    # 
+    # @param ciphertext [String] Encrypted data to decrypt
+    # @param tweak [String] Same tweak used during encryption
+    # @return [String] Original plaintext
+    # @raise [FF1::Error] If cipher is in irreversible mode
+    #
     def decrypt(ciphertext, tweak = '')
       if @mode == Modes::IRREVERSIBLE
         raise FF1::Error, 'Cannot decrypt in irreversible mode - data is permanently transformed'
@@ -31,18 +59,26 @@ module FF1
       reversible_decrypt(ciphertext, tweak)
     end
 
-    # Check if the cipher is in reversible mode
+    # Check if the cipher can decrypt data
+    # @return [Boolean] true if in reversible mode
     def reversible?
       @mode == Modes::REVERSIBLE
     end
 
-    # Check if the cipher is in irreversible mode
+    # Check if the cipher cannot decrypt data  
+    # @return [Boolean] true if in irreversible mode
     def irreversible?
       @mode == Modes::IRREVERSIBLE
     end
 
     private
 
+    # =========================================================================
+    # REVERSIBLE MODE METHODS
+    # Standard FF1 encryption that can be decrypted back to original
+    # =========================================================================
+
+    # Perform standard FF1 encryption (reversible)
     def reversible_encrypt(plaintext, tweak)
       # Convert string to integer array
       x = string_to_numeral_array(plaintext)
@@ -83,36 +119,40 @@ module FF1
       numeral_array_to_string(a + b)
     end
 
-    def irreversible_encrypt(plaintext, tweak)
-      # Step 1: Create a deterministic but irreversible transformation
-      # This maintains format and relationships but prevents decryption
+    # =========================================================================
+    # IRREVERSIBLE MODE METHODS  
+    # Modified FF1 that cannot be decrypted - for GDPR compliance
+    # =========================================================================
 
+    # Perform irreversible FF1 encryption (cannot be decrypted)
+    def irreversible_encrypt(plaintext, tweak)
       # Convert string to integer array
       x = string_to_numeral_array(plaintext)
       n = x.length
 
-      # Validate minimum domain size
+      # Validate minimum domain size  
       domain_size = @radix**n
       raise FF1::Error, "Domain size too small (#{domain_size} < 100)" if domain_size < 100
 
       # Create irreversible key by hashing original key + salt + plaintext
-      # This ensures same plaintext always maps to same ciphertext (maintains relationships)
-      # but makes reverse computation impossible
+      # This ensures:
+      # 1. Same plaintext always maps to same ciphertext (maintains relationships)
+      # 2. Reverse computation is mathematically impossible
       irreversible_key = create_irreversible_key(plaintext, tweak)
 
-      # Use modified FF1 with irreversible key and additional entropy destruction
+      # Use modified FF1 with irreversible key and entropy destruction
       result = perform_irreversible_ff1(x, irreversible_key, tweak)
 
       numeral_array_to_string(result)
     end
 
+    # Create one-way irreversible key from inputs
     def create_irreversible_key(plaintext, tweak)
       # Create a one-way hash that includes:
       # - Original key (for uniqueness per cipher instance)
-      # - Global irreversible salt (prevents rainbow table attacks)
+      # - Global irreversible salt (prevents rainbow table attacks)  
       # - Plaintext (makes each plaintext map consistently)
       # - Tweak (maintains tweak-based differentiation)
-
       hash_input = @key + @irreversible_salt + plaintext + tweak
       hashed = Digest::SHA256.digest(hash_input)
 
@@ -210,17 +250,35 @@ module FF1
       numeral_array_to_string(a + b)
     end
 
+    # =========================================================================
+    # VALIDATION METHODS
+    # Input and parameter validation for security
+    # =========================================================================
+
+    # Validate cipher initialization parameters
     def validate_parameters
-      raise FF1::Error, 'Invalid key length' if @key.bytesize != 16 && @key.bytesize != 24 && @key.bytesize != 32
-      raise FF1::Error, 'Invalid radix' if @radix < 2 || @radix > 65_536
+      unless [16, 24, 32].include?(@key.bytesize)
+        raise FF1::Error, 'Invalid key length - must be 16, 24, or 32 bytes'
+      end
+      
+      unless (2..65_536).cover?(@radix)
+        raise FF1::Error, 'Invalid radix - must be between 2 and 65536'
+      end
     end
 
+    # Validate input data for encryption/decryption
     def validate_input(input)
       raise FF1::Error, 'Input cannot be nil' if input.nil?
       raise FF1::Error, 'Input cannot be empty' if input.empty?
       raise FF1::Error, 'Input length must be at least 2' if input.length < 2
     end
 
+    # =========================================================================
+    # CORE FF1 ALGORITHM METHODS
+    # Implementation of NIST SP 800-38G FF1 specification
+    # =========================================================================
+
+    # FF1 round function - core of the algorithm
     def round_function(round, b, tweak)
       # Construct P according to FF1 spec
       radix_bytes = [@radix].pack('N')[1..-1] # Take 3 bytes of radix
@@ -276,14 +334,22 @@ module FF1
       result
     end
 
+    # =========================================================================
+    # CHARACTER CONVERSION METHODS
+    # Handle different radix systems (binary, decimal, hex, alphanumeric)
+    # =========================================================================
+
+    # Convert string to array of numeric values based on radix
     def string_to_numeral_array(str)
       str.chars.map { |char| char_to_digit(char) }
     end
 
+    # Convert array of numeric values back to string based on radix  
     def numeral_array_to_string(array)
       array.map { |digit| digit_to_char(digit) }.join
     end
 
+    # Convert character to digit based on current radix
     def char_to_digit(char)
       case @radix
       when 2..10
@@ -325,6 +391,12 @@ module FF1
       end
     end
 
+    # =========================================================================
+    # MATHEMATICAL UTILITY METHODS  
+    # Number base conversions and modular arithmetic
+    # =========================================================================
+
+    # Convert numeral array to integer using specified radix
     def numeral_array_to_integer(array, radix)
       result = 0
       array.each do |digit|
@@ -333,6 +405,7 @@ module FF1
       result
     end
 
+    # Convert integer to numeral array with specified radix and length
     def integer_to_numeral_array(int, radix, length)
       array = []
       length.times do
@@ -342,6 +415,7 @@ module FF1
       array
     end
 
+    # Convert byte string to integer (big-endian)
     def byte_string_to_integer(bytes)
       result = 0
       bytes.each_byte do |byte|
