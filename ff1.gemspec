@@ -43,7 +43,7 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 
-  spec.required_ruby_version = '>= 2.7.0'
+  spec.required_ruby_version = '>= 3.1.0'
 
   # Runtime dependencies
   # (None - only uses Ruby standard library + OpenSSL)
@@ -51,7 +51,5 @@ Gem::Specification.new do |spec|
   # Development dependencies
   spec.add_development_dependency 'rake', '~> 13.0'
   spec.add_development_dependency 'rspec', '~> 3.0'
-
-  # Supported Ruby versions
-  spec.required_ruby_version = '>= 2.7.0'
+  spec.add_development_dependency 'rubocop', '~> 1.0'
 end
