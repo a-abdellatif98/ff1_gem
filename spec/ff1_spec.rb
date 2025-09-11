@@ -28,12 +28,16 @@ RSpec.describe FF1 do
 
       it 'rejects invalid key lengths' do
         invalid_key = "\x2B" * 15
-        expect { FF1::Cipher.new(invalid_key, 10) }.to raise_error(FF1::Error, 'Invalid key length')
+        expect do
+          FF1::Cipher.new(invalid_key, 10)
+        end.to raise_error(FF1::Error, 'Invalid key length - must be 16, 24, or 32 bytes')
       end
 
       it 'rejects invalid radix values' do
-        expect { FF1::Cipher.new(key, 1) }.to raise_error(FF1::Error, 'Invalid radix')
-        expect { FF1::Cipher.new(key, 65_537) }.to raise_error(FF1::Error, 'Invalid radix')
+        expect { FF1::Cipher.new(key, 1) }.to raise_error(FF1::Error, 'Invalid radix - must be between 2 and 65536')
+        expect do
+          FF1::Cipher.new(key, 65_537)
+        end.to raise_error(FF1::Error, 'Invalid radix - must be between 2 and 65536')
       end
 
       it 'accepts valid radix values' do
@@ -185,6 +189,142 @@ RSpec.describe FF1 do
 
         ciphertext = alpha_cipher.encrypt(plaintext)
         expect(alpha_cipher.decrypt(ciphertext)).to eq(plaintext)
+      end
+    end
+
+    describe 'text encryption support' do
+      it 'encrypts and decrypts simple text' do
+        text = 'Hello, World!'
+        encrypted = cipher.encrypt_text(text)
+        decrypted = cipher.decrypt_text(encrypted)
+
+        expect(decrypted).to eq(text)
+        expect(encrypted).not_to eq(text)
+        expect(encrypted).to match(%r{\A[A-Za-z0-9+/]+=*\z}) # base64 format
+      end
+
+      it 'handles text with special characters' do
+        text = "Special chars: !@#$%^&*()_+={[}]|\\:;\"'<,>.?/~`"
+        encrypted = cipher.encrypt_text(text)
+        decrypted = cipher.decrypt_text(encrypted)
+
+        expect(decrypted).to eq(text)
+      end
+
+      it 'handles Unicode text including emojis' do
+        text = 'Unicode: Héllo Wörld! 🌍🚀💻🔐'
+        encrypted = cipher.encrypt_text(text)
+        decrypted = cipher.decrypt_text(encrypted)
+
+        expect(decrypted).to eq(text)
+      end
+
+      it 'handles long text' do
+        text = 'This is a very long piece of text that contains multiple sentences and should test the ability of the FF1 cipher to handle large text inputs while maintaining all the security properties of format-preserving encryption. ' * 10
+        encrypted = cipher.encrypt_text(text)
+        decrypted = cipher.decrypt_text(encrypted)
+
+        expect(decrypted).to eq(text)
+        expect(text.length).to be > 1000 # Ensure it's actually long
+      end
+
+      it 'works with tweaks for text' do
+        text = 'Secret message'
+        tweak = 'context_123'
+
+        encrypted_with_tweak = cipher.encrypt_text(text, tweak)
+        encrypted_without_tweak = cipher.encrypt_text(text)
+
+        expect(encrypted_with_tweak).not_to eq(encrypted_without_tweak)
+        expect(cipher.decrypt_text(encrypted_with_tweak, tweak)).to eq(text)
+      end
+
+      it 'handles minimum length text (single character)' do
+        text = 'A'
+        encrypted = cipher.encrypt_text(text)
+        decrypted = cipher.decrypt_text(encrypted)
+
+        expect(decrypted).to eq(text)
+      end
+
+      it 'handles empty text edge case' do
+        expect { cipher.encrypt_text('') }.to raise_error(FF1::Error, 'Text cannot be empty')
+        expect { cipher.encrypt_text(nil) }.to raise_error(FF1::Error, 'Text cannot be nil')
+      end
+
+      it 'handles invalid base64 in decrypt_text' do
+        invalid_b64 = 'not-valid-base64!'
+        expect { cipher.decrypt_text(invalid_b64) }.to raise_error(FF1::Error, /Invalid base64/)
+      end
+
+      it 'text encryption is deterministic' do
+        text = 'Deterministic test'
+
+        encrypted1 = cipher.encrypt_text(text)
+        encrypted2 = cipher.encrypt_text(text)
+
+        expect(encrypted1).to eq(encrypted2)
+      end
+
+      it 'produces different ciphertext for different texts' do
+        text1 = 'First message'
+        text2 = 'Second message'
+
+        encrypted1 = cipher.encrypt_text(text1)
+        encrypted2 = cipher.encrypt_text(text2)
+
+        expect(encrypted1).not_to eq(encrypted2)
+      end
+
+      context 'with irreversible mode' do
+        let(:irreversible_cipher) { FF1::Cipher.new(key, 10, FF1::Modes::IRREVERSIBLE) }
+
+        it 'encrypts text in irreversible mode' do
+          text = 'Sensitive data to be deleted'
+          encrypted = irreversible_cipher.encrypt_text(text)
+
+          expect(encrypted).not_to eq(text)
+          expect(encrypted).to match(%r{\A[A-Za-z0-9+/]+=*\z}) # base64 format
+        end
+
+        it 'prevents decryption in irreversible mode' do
+          text = 'Cannot decrypt this'
+          encrypted = irreversible_cipher.encrypt_text(text)
+
+          expect { irreversible_cipher.decrypt_text(encrypted) }.to raise_error(
+            FF1::Error, 'Cannot decrypt text in irreversible mode - data is permanently transformed'
+          )
+        end
+
+        it 'produces consistent ciphertext for same plaintext in irreversible mode' do
+          text = 'Consistent irreversible'
+
+          encrypted1 = irreversible_cipher.encrypt_text(text)
+          encrypted2 = irreversible_cipher.encrypt_text(text)
+
+          expect(encrypted1).to eq(encrypted2)
+        end
+      end
+
+      context 'with different UTF-8 encodings' do
+        it 'handles text with different UTF-8 byte sequences' do
+          # Test various UTF-8 characters
+          texts = [
+            'ASCII only',
+            'Latin-1: café résumé',
+            'Cyrillic: Привет мир',
+            'Asian: 你好世界 こんにちは 안녕하세요',
+            'Math symbols: ∑∞≠±×÷',
+            'Emojis: 👋🌟💫✨🎉',
+            'Mixed: Hello 世界! 🌍'
+          ]
+
+          texts.each do |text|
+            encrypted = cipher.encrypt_text(text)
+            decrypted = cipher.decrypt_text(encrypted)
+            expect(decrypted).to eq(text), "Failed for text: #{text}"
+          end
+        end
       end
     end
   end

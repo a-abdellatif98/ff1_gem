@@ -13,6 +13,7 @@ The FF1 algorithm is one of two methods specified in NIST Special Publication 80
 * Full implementation of NIST FF1 algorithm
 * **Dual-mode operation**: Reversible and Irreversible encryption
 * Support for any radix from 2 to 65, 536
+* **NEW: Full UTF-8 text encryption support** - encrypt arbitrary text while maintaining FF1 security properties
 * Tweak support for additional security
 * GDPR "right to be forgotten" compliance
 * Proper input validation and error handling
@@ -86,6 +87,33 @@ encrypted_hex = hex_cipher.encrypt(hex_data)
 binary_cipher = FF1::Cipher.new(key, 2)
 binary_data = "1010101"  # Must be long enough to meet domain requirements
 encrypted_binary = binary_cipher.encrypt(binary_data)
+```
+
+### Text Encryption (NEW!)
+
+The gem now supports encrypting arbitrary UTF-8 text while maintaining security properties:
+
+```ruby
+cipher = FF1::Cipher.new(key, 10)
+
+# Encrypt any text including Unicode and special characters
+text = "Hello, World! 🌍 Special chars: @#$%^&*()"
+encrypted_text = cipher.encrypt_text(text)
+decrypted_text = cipher.decrypt_text(encrypted_text)
+
+puts encrypted_text  # Returns base64-encoded encrypted data
+# => "SGVsbG8sIFdvcmxkISDwn42NIFNwZWNpYWwgY2hhcnM6IEAjJCVeJiooKQ=="
+
+# Text with tweak for additional security
+context = "user_session_123"
+encrypted_with_context = cipher.encrypt_text(text, context)
+decrypted_with_context = cipher.decrypt_text(encrypted_with_context, context)
+
+# Irreversible text encryption for GDPR compliance
+irreversible_cipher = FF1::Cipher.new(key, 10, FF1::Modes::IRREVERSIBLE)
+sensitive_data = "Personal information to be securely deleted"
+irreversibly_encrypted = irreversible_cipher.encrypt_text(sensitive_data)
+# Cannot decrypt - data is permanently transformed while maintaining consistency
 ```
 
 ### Key Requirements

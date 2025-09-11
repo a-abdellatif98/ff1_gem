@@ -71,6 +71,86 @@ module FF1
       @mode == Modes::IRREVERSIBLE
     end
 
+    # Encrypt arbitrary text using UTF-8 encoding
+    #
+    # @param text [String] Text to encrypt (any UTF-8 string)
+    # @param tweak [String] Additional data for encryption uniqueness (optional)
+    # @return [String] Encrypted text as base64-encoded string
+    #
+    def encrypt_text(text, tweak = '')
+      raise FF1::Error, 'Text cannot be nil' if text.nil?
+      raise FF1::Error, 'Text cannot be empty' if text.empty?
+
+      # Convert text to bytes and then to radix-256 representation
+      bytes = text.dup.force_encoding('UTF-8').bytes
+
+      # Use radix 256 for full byte support
+      old_radix = @radix
+      @radix = 256
+
+      begin
+        # Convert bytes to string representation for FF1
+        byte_string = bytes.map(&:chr).join
+
+        # Ensure minimum length for domain size (256^2 = 65536 > 100)
+        byte_string += "\x00" * (2 - byte_string.length) if byte_string.length < 2
+
+        # Encrypt using standard FF1
+        encrypted_bytes = if @mode == Modes::IRREVERSIBLE
+                            irreversible_encrypt(byte_string, tweak)
+                          else
+                            reversible_encrypt(byte_string, tweak)
+                          end
+
+        # Return as base64 for safe text representation
+        require 'base64'
+        Base64.strict_encode64(encrypted_bytes)
+      ensure
+        @radix = old_radix
+      end
+    end
+
+    # Decrypt text back to original UTF-8 string
+    #
+    # @param encrypted_text [String] Base64-encoded encrypted text
+    # @param tweak [String] Same tweak used during encryption
+    # @return [String] Original UTF-8 text
+    # @raise [FF1::Error] If cipher is in irreversible mode
+    #
+    def decrypt_text(encrypted_text, tweak = '')
+      if @mode == Modes::IRREVERSIBLE
+        raise FF1::Error, 'Cannot decrypt text in irreversible mode - data is permanently transformed'
+      end
+
+      raise FF1::Error, 'Encrypted text cannot be nil' if encrypted_text.nil?
+      raise FF1::Error, 'Encrypted text cannot be empty' if encrypted_text.empty?
+
+      # Decode from base64
+      require 'base64'
+      begin
+        encrypted_bytes = Base64.strict_decode64(encrypted_text)
+      rescue ArgumentError => e
+        raise FF1::Error, "Invalid base64 encrypted text: #{e.message}"
+      end
+
+      # Use radix 256 for full byte support
+      old_radix = @radix
+      @radix = 256
+
+      begin
+        # Decrypt using standard FF1
+        decrypted_bytes = reversible_decrypt(encrypted_bytes, tweak)
+
+        # Remove any null padding that was added for minimum length
+        decrypted_bytes = decrypted_bytes.sub(/\x00+\z/, '')
+
+        # Convert back to UTF-8 string
+        decrypted_bytes.dup.force_encoding('UTF-8')
+      ensure
+        @radix = old_radix
+      end
+    end
+
     private
 
     # =========================================================================
@@ -153,7 +233,14 @@ module FF1
       # - Global irreversible salt (prevents rainbow table attacks)
       # - Plaintext (makes each plaintext map consistently)
       # - Tweak (maintains tweak-based differentiation)
-      hash_input = @key + @irreversible_salt + plaintext + tweak
+
+      # Ensure all inputs have compatible encodings
+      key_binary = @key.dup.force_encoding('BINARY')
+      salt_binary = @irreversible_salt.dup.force_encoding('BINARY')
+      plaintext_binary = plaintext.dup.force_encoding('BINARY')
+      tweak_binary = tweak.dup.force_encoding('BINARY')
+
+      hash_input = key_binary + salt_binary + plaintext_binary + tweak_binary
       hashed = Digest::SHA256.digest(hash_input)
 
       # Return same length as original key for AES compatibility
@@ -366,8 +453,11 @@ module FF1
         else
           raise FF1::Error, "Invalid character '#{char}' for radix #{@radix}"
         end
+      when 256
+        # Special case for text encryption - use byte values directly
+        char.ord
       else
-        # For higher radix values, use ASCII values
+        # For other higher radix values, use ASCII values with validation
         digit = char.ord
         raise FF1::Error, "Invalid character '#{char}' for radix #{@radix}" if digit >= @radix
 
@@ -385,6 +475,9 @@ module FF1
         else
           (digit - 10 + 'A'.ord).chr
         end
+      when 256
+        # Special case for text encryption - convert byte values back to characters
+        digit.chr
       else
         digit.chr
       end

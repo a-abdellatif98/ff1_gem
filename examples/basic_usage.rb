@@ -88,4 +88,68 @@ rescue FF1::Error => e
   puts "Invalid key error: #{e.message}"
 end
 
+# Example 6: Text Encryption (NEW FEATURE)
+puts "\n6. Text Encryption Examples"
+puts '-' * 40
+
+# Simple text encryption
+simple_text = 'Hello, World!'
+encrypted_text = cipher.encrypt_text(simple_text)
+decrypted_text = cipher.decrypt_text(encrypted_text)
+
+puts "Original text:  '#{simple_text}'"
+puts "Encrypted (B64): #{encrypted_text}"
+puts "Decrypted text: '#{decrypted_text}'"
+puts "Match: #{simple_text == decrypted_text}"
+
+# Text with special characters and Unicode
+unicode_text = "Hello! 🌍 Special chars: @#$%^&*()_+={[}]|\\:;\"'<,>.?/~`"
+encrypted_unicode = cipher.encrypt_text(unicode_text)
+decrypted_unicode = cipher.decrypt_text(encrypted_unicode)
+
+puts "\nUnicode text example:"
+puts "Original:  '#{unicode_text}'"
+puts "Encrypted: #{encrypted_unicode}"
+puts "Decrypted: '#{decrypted_unicode}'"
+puts "Match: #{unicode_text == decrypted_unicode}"
+
+# Long text encryption
+long_text = "This is a much longer piece of text that demonstrates the FF1 cipher's ability to handle arbitrary text content while maintaining the security properties of format-preserving encryption. The text can contain any UTF-8 characters including numbers 123456789, symbols !@#$%^&*(), and even emojis 🚀🔐💻."
+encrypted_long = cipher.encrypt_text(long_text)
+decrypted_long = cipher.decrypt_text(encrypted_long)
+
+puts "\nLong text example:"
+puts "Original length: #{long_text.length} characters"
+puts "Encrypted length: #{encrypted_long.length} characters (base64)"
+puts "First 100 chars: '#{long_text[0...100]}...'"
+puts "Decrypted match: #{long_text == decrypted_long}"
+
+# Text with tweak
+secret_message = 'This is a secret message that should be encrypted with a specific context.'
+context_tweak = 'user_session_12345'
+encrypted_with_tweak = cipher.encrypt_text(secret_message, context_tweak)
+decrypted_with_tweak = cipher.decrypt_text(encrypted_with_tweak, context_tweak)
+
+puts "\nText encryption with tweak:"
+puts "Message:  '#{secret_message}'"
+puts "Tweak:    '#{context_tweak}'"
+puts "Encrypted: #{encrypted_with_tweak}"
+puts "Decrypted: '#{decrypted_with_tweak}'"
+puts "Match: #{secret_message == decrypted_with_tweak}"
+
+# Demonstrate irreversible mode for text
+puts "\n7. Irreversible Text Encryption (GDPR Compliance)"
+puts '-' * 40
+
+irreversible_cipher = FF1::Cipher.new(key, 10, FF1::Modes::IRREVERSIBLE)
+sensitive_text = 'Personal data that needs to be securely deleted: John Doe, SSN: 123-45-6789'
+irreversible_encrypted = irreversible_cipher.encrypt_text(sensitive_text)
+
+puts "Original sensitive text: '#{sensitive_text}'"
+puts "Irreversibly encrypted:  #{irreversible_encrypted}"
+puts "Cannot decrypt: #{irreversible_cipher.irreversible?}"
+
+# This would raise an error:
+# irreversible_cipher.decrypt_text(irreversible_encrypted)
+
 puts "\nAll examples completed successfully!"
