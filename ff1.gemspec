@@ -11,24 +11,24 @@ Gem::Specification.new do |spec|
   spec.summary       = 'NIST-compliant FF1 Format Preserving Encryption with dual-mode operation'
   spec.description   = <<~DESC
     A Ruby implementation of the FF1 Format Preserving Encryption algorithm from NIST SP 800-38G.
-    Features dual-mode operation: reversible encryption for active data and irreversible encryption 
+    Features dual-mode operation: reversible encryption for active data and irreversible encryption#{' '}
     for GDPR compliance and secure data deletion while maintaining format and relationships.
   DESC
-  
+
   spec.homepage      = 'https://github.com/a-abdellatif98/ff1'
   spec.license       = 'MIT'
-  
+
   spec.metadata = {
-    'bug_tracker_uri'   => 'https://github.com/a-abdellatif98/ff1/issues',
-    'changelog_uri'     => 'https://github.com/a-abdellatif98/ff1/blob/main/CHANGELOG.md',
+    'bug_tracker_uri' => 'https://github.com/a-abdellatif98/ff1/issues',
+    'changelog_uri' => 'https://github.com/a-abdellatif98/ff1/blob/main/CHANGELOG.md',
     'documentation_uri' => 'https://github.com/a-abdellatif98/ff1/blob/main/README.md',
-    'homepage_uri'      => 'https://github.com/a-abdellatif98/ff1',
-    'source_code_uri'   => 'https://github.com/a-abdellatif98/ff1'
+    'homepage_uri' => 'https://github.com/a-abdellatif98/ff1',
+    'source_code_uri' => 'https://github.com/a-abdellatif98/ff1'
   }
 
   spec.files = Dir[
     'lib/**/*',
-    'spec/**/*', 
+    'spec/**/*',
     'examples/**/*',
     'README.md',
     'LICENSE',
@@ -37,7 +37,7 @@ Gem::Specification.new do |spec|
     'DEMO.md',
     'DUAL_MODE.md'
   ]
-  
+
   spec.bindir        = 'exe'
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
@@ -50,7 +50,7 @@ Gem::Specification.new do |spec|
   # Development dependencies
   spec.add_development_dependency 'rake', '~> 13.0'
   spec.add_development_dependency 'rspec', '~> 3.0'
-  
+
   # Supported Ruby versions
   spec.required_ruby_version = '>= 2.7.0'
 end

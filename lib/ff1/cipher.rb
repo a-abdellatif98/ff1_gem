@@ -5,7 +5,7 @@ require 'digest'
 
 module FF1
   # FF1 Format Preserving Encryption Cipher
-  # 
+  #
   # Implements NIST SP 800-38G FF1 algorithm with dual-mode operation:
   # - Reversible mode: Standard FPE that can decrypt back to original
   # - Irreversible mode: Secure deletion while maintaining format/relationships
@@ -24,13 +24,13 @@ module FF1
       @radix = radix
       @mode = mode
       @irreversible_salt = generate_irreversible_salt if @mode == Modes::IRREVERSIBLE
-      
+
       validate_parameters
     end
 
     # Encrypt plaintext using FF1 algorithm
     #
-    # @param plaintext [String] Data to encrypt (must meet domain size requirements)  
+    # @param plaintext [String] Data to encrypt (must meet domain size requirements)
     # @param tweak [String] Additional data for encryption uniqueness (optional)
     # @return [String] Encrypted data in same format as input
     #
@@ -45,7 +45,7 @@ module FF1
     end
 
     # Decrypt ciphertext back to original plaintext
-    # 
+    #
     # @param ciphertext [String] Encrypted data to decrypt
     # @param tweak [String] Same tweak used during encryption
     # @return [String] Original plaintext
@@ -65,7 +65,7 @@ module FF1
       @mode == Modes::REVERSIBLE
     end
 
-    # Check if the cipher cannot decrypt data  
+    # Check if the cipher cannot decrypt data
     # @return [Boolean] true if in irreversible mode
     def irreversible?
       @mode == Modes::IRREVERSIBLE
@@ -92,7 +92,7 @@ module FF1
       u = n / 2
       v = n - u
       a = x[0...u]
-      b = x[u..-1]
+      b = x[u..]
 
       # FF1 encryption rounds
       (0...ROUNDS).each do |i|
@@ -120,7 +120,7 @@ module FF1
     end
 
     # =========================================================================
-    # IRREVERSIBLE MODE METHODS  
+    # IRREVERSIBLE MODE METHODS
     # Modified FF1 that cannot be decrypted - for GDPR compliance
     # =========================================================================
 
@@ -130,7 +130,7 @@ module FF1
       x = string_to_numeral_array(plaintext)
       n = x.length
 
-      # Validate minimum domain size  
+      # Validate minimum domain size
       domain_size = @radix**n
       raise FF1::Error, "Domain size too small (#{domain_size} < 100)" if domain_size < 100
 
@@ -150,7 +150,7 @@ module FF1
     def create_irreversible_key(plaintext, tweak)
       # Create a one-way hash that includes:
       # - Original key (for uniqueness per cipher instance)
-      # - Global irreversible salt (prevents rainbow table attacks)  
+      # - Global irreversible salt (prevents rainbow table attacks)
       # - Plaintext (makes each plaintext map consistently)
       # - Tweak (maintains tweak-based differentiation)
       hash_input = @key + @irreversible_salt + plaintext + tweak
@@ -165,7 +165,7 @@ module FF1
       u = n / 2
       v = n - u
       a = x[0...u]
-      b = x[u..-1]
+      b = x[u..]
 
       # Use same FF1 structure but with irreversible key
       # and entropy-destroying modifications
@@ -178,7 +178,7 @@ module FF1
 
         # Add extra entropy destruction by mixing in round number and salt
         entropy_destroyer = Digest::SHA256.digest(@irreversible_salt + [i].pack('C'))[0...8]
-        y = xor_bytes(y[0...8], entropy_destroyer) + y[8..-1]
+        y = xor_bytes(y[0...8], entropy_destroyer) + y[8..]
 
         @key = old_key # Restore for next operations
 
@@ -198,13 +198,13 @@ module FF1
     def generate_irreversible_salt
       # Generate a unique salt for this cipher instance
       # This prevents rainbow table attacks on irreversible mode
-      Digest::SHA256.digest(@key + 'irreversible_mode')[0...16]
+      Digest::SHA256.digest("#{@key}irreversible_mode")[0...16]
     end
 
     def xor_bytes(bytes1, bytes2)
       result = ''
       [bytes1.bytesize, bytes2.bytesize].min.times do |i|
-        result += [(bytes1.getbyte(i) ^ bytes2.getbyte(i))].pack('C')
+        result += [bytes1.getbyte(i) ^ bytes2.getbyte(i)].pack('C')
       end
       result
     end
@@ -224,7 +224,7 @@ module FF1
       u = n / 2
       v = n - u
       a = x[0...u]
-      b = x[u..-1]
+      b = x[u..]
 
       # FF1 decryption rounds (reverse order)
       (ROUNDS - 1).downto(0) do |i|
@@ -257,13 +257,11 @@ module FF1
 
     # Validate cipher initialization parameters
     def validate_parameters
-      unless [16, 24, 32].include?(@key.bytesize)
-        raise FF1::Error, 'Invalid key length - must be 16, 24, or 32 bytes'
-      end
-      
-      unless (2..65_536).cover?(@radix)
-        raise FF1::Error, 'Invalid radix - must be between 2 and 65536'
-      end
+      raise FF1::Error, 'Invalid key length - must be 16, 24, or 32 bytes' unless [16, 24, 32].include?(@key.bytesize)
+
+      return if (2..65_536).cover?(@radix)
+
+      raise FF1::Error, 'Invalid radix - must be between 2 and 65536'
     end
 
     # Validate input data for encryption/decryption
@@ -281,8 +279,8 @@ module FF1
     # FF1 round function - core of the algorithm
     def round_function(round, b, tweak)
       # Construct P according to FF1 spec
-      radix_bytes = [@radix].pack('N')[1..-1] # Take 3 bytes of radix
-      p = "\x01\x02\x01" + radix_bytes # 1,2,1 followed by radix in 3 bytes
+      radix_bytes = [@radix].pack('N')[1..] # Take 3 bytes of radix
+      p = "\u0001\u0002\u0001#{radix_bytes}" # 1,2,1 followed by radix in 3 bytes
       p += [0x0a].pack('C') # 10 rounds
       p += [b.length].pack('C') # length of right side
       p += [tweak.bytesize].pack('N') # tweak length in 4 bytes
@@ -320,7 +318,7 @@ module FF1
         # XOR with previous result
         xor_block = ''
         16.times do |j|
-          xor_block += [(block.getbyte(j) ^ result.getbyte(j))].pack('C')
+          xor_block += [block.getbyte(j) ^ result.getbyte(j)].pack('C')
         end
 
         # Encrypt the XOR result
@@ -344,7 +342,7 @@ module FF1
       str.chars.map { |char| char_to_digit(char) }
     end
 
-    # Convert array of numeric values back to string based on radix  
+    # Convert array of numeric values back to string based on radix
     def numeral_array_to_string(array)
       array.map { |digit| digit_to_char(digit) }.join
     end
@@ -358,11 +356,12 @@ module FF1
 
         raise FF1::Error, "Invalid character '#{char}' for radix #{@radix}"
       when 11..36
-        if char.match?(/\d/)
+        case char
+        when /\d/
           char.to_i
-        elsif char.match?(/[A-Z]/)
+        when /[A-Z]/
           char.ord - 'A'.ord + 10
-        elsif char.match?(/[a-z]/)
+        when /[a-z]/
           char.ord - 'a'.ord + 10
         else
           raise FF1::Error, "Invalid character '#{char}' for radix #{@radix}"
@@ -392,7 +391,7 @@ module FF1
     end
 
     # =========================================================================
-    # MATHEMATICAL UTILITY METHODS  
+    # MATHEMATICAL UTILITY METHODS
     # Number base conversions and modular arithmetic
     # =========================================================================
 
