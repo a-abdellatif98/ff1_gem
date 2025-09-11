@@ -1,0 +1,238 @@
+require 'openssl'
+
+module FF1
+  class Cipher
+    ROUNDS = 10
+
+    def initialize(key, radix = 10)
+      @key = key
+      @radix = radix
+      validate_parameters
+    end
+
+    def encrypt(plaintext, tweak = '')
+      validate_input(plaintext)
+
+      # Convert string to integer array
+      x = string_to_numeral_array(plaintext)
+      n = x.length
+
+      # Validate minimum domain size
+      domain_size = @radix**n
+      raise FF1::Error, "Domain size too small (#{domain_size} < 100)" if domain_size < 100
+
+      # Split into left and right
+      u = n / 2
+      v = n - u
+      a = x[0...u]
+      b = x[u..-1]
+
+      # FF1 encryption rounds
+      (0...ROUNDS).each do |i|
+        # Calculate round function on B
+        y = round_function(i, b, tweak)
+
+        # Convert y to integer modulo radix^u
+        y_int = byte_string_to_integer(y) % (@radix**u)
+
+        # Add A + y (mod radix^u)
+        a_int = numeral_array_to_integer(a, @radix)
+        result_int = (a_int + y_int) % (@radix**u)
+
+        # Convert back to numeral array with proper length
+        c = integer_to_numeral_array(result_int, @radix, u)
+
+        # Swap A and B for next round
+        a = b
+        b = c
+        u, v = v, u
+      end
+
+      # Convert back to string
+      numeral_array_to_string(a + b)
+    end
+
+    def decrypt(ciphertext, tweak = '')
+      validate_input(ciphertext)
+
+      # Convert string to integer array
+      x = string_to_numeral_array(ciphertext)
+      n = x.length
+
+      # Validate minimum domain size
+      domain_size = @radix**n
+      raise FF1::Error, "Domain size too small (#{domain_size} < 100)" if domain_size < 100
+
+      # Split into left and right
+      u = n / 2
+      v = n - u
+      a = x[0...u]
+      b = x[u..-1]
+
+      # FF1 decryption rounds (reverse order)
+      (ROUNDS - 1).downto(0) do |i|
+        # Swap A and B first (reverse of encryption)
+        u, v = v, u
+        a, b = b, a
+
+        # Calculate round function on B
+        y = round_function(i, b, tweak)
+
+        # Convert y to integer modulo radix^u
+        y_int = byte_string_to_integer(y) % (@radix**u)
+
+        # Subtract A - y (mod radix^u)
+        a_int = numeral_array_to_integer(a, @radix)
+        result_int = (a_int - y_int) % (@radix**u)
+
+        # Convert back to numeral array with proper length
+        a = integer_to_numeral_array(result_int, @radix, u)
+      end
+
+      # Convert back to string
+      numeral_array_to_string(a + b)
+    end
+
+    private
+
+    def validate_parameters
+      raise FF1::Error, 'Invalid key length' if @key.bytesize != 16 && @key.bytesize != 24 && @key.bytesize != 32
+      raise FF1::Error, 'Invalid radix' if @radix < 2 || @radix > 65_536
+    end
+
+    def validate_input(input)
+      raise FF1::Error, 'Input cannot be nil' if input.nil?
+      raise FF1::Error, 'Input cannot be empty' if input.empty?
+      raise FF1::Error, 'Input length must be at least 2' if input.length < 2
+    end
+
+    def round_function(round, b, tweak)
+      # Construct P according to FF1 spec
+      radix_bytes = [@radix].pack('N')[1..-1] # Take 3 bytes of radix
+      p = "\x01\x02\x01" + radix_bytes # 1,2,1 followed by radix in 3 bytes
+      p += [0x0a].pack('C') # 10 rounds
+      p += [b.length].pack('C') # length of right side
+      p += [tweak.bytesize].pack('N') # tweak length in 4 bytes
+
+      # Pad P to 16 bytes
+      p = p.ljust(16, "\x00")
+
+      # Construct Q
+      q = tweak.dup
+      b.each { |digit| q += [digit].pack('C') }
+      q += [round].pack('C')
+
+      # Pad Q to multiple of 16 bytes
+      q += "\x00" while q.bytesize % 16 != 0
+
+      # Apply PRF using AES-CBC-MAC
+      aes_cbc_mac(p + q)
+    end
+
+    def aes_cbc_mac(data)
+      # Ensure data is multiple of 16 bytes
+      data += "\x00" while data.bytesize % 16 != 0
+
+      # AES-CBC-MAC with zero IV
+      cipher = OpenSSL::Cipher.new("AES-#{@key.bytesize * 8}-CBC")
+      cipher.encrypt
+      cipher.key = @key
+      cipher.iv = "\x00" * 16
+      cipher.padding = 0
+
+      result = "\x00" * 16
+      (data.bytesize / 16).times do |i|
+        block = data[i * 16, 16]
+
+        # XOR with previous result
+        xor_block = ''
+        16.times do |j|
+          xor_block += [(block.getbyte(j) ^ result.getbyte(j))].pack('C')
+        end
+
+        # Encrypt the XOR result
+        temp_cipher = OpenSSL::Cipher.new("AES-#{@key.bytesize * 8}-ECB")
+        temp_cipher.encrypt
+        temp_cipher.key = @key
+        temp_cipher.padding = 0
+        result = temp_cipher.update(xor_block) + temp_cipher.final
+      end
+
+      result
+    end
+
+    def string_to_numeral_array(str)
+      str.chars.map { |char| char_to_digit(char) }
+    end
+
+    def numeral_array_to_string(array)
+      array.map { |digit| digit_to_char(digit) }.join
+    end
+
+    def char_to_digit(char)
+      case @radix
+      when 2..10
+        digit = char.to_i
+        return digit if digit < @radix && char.match?(/\d/)
+
+        raise FF1::Error, "Invalid character '#{char}' for radix #{@radix}"
+      when 11..36
+        if char.match?(/\d/)
+          char.to_i
+        elsif char.match?(/[A-Z]/)
+          char.ord - 'A'.ord + 10
+        elsif char.match?(/[a-z]/)
+          char.ord - 'a'.ord + 10
+        else
+          raise FF1::Error, "Invalid character '#{char}' for radix #{@radix}"
+        end
+      else
+        # For higher radix values, use ASCII values
+        digit = char.ord
+        raise FF1::Error, "Invalid character '#{char}' for radix #{@radix}" if digit >= @radix
+
+        digit
+      end
+    end
+
+    def digit_to_char(digit)
+      case @radix
+      when 2..10
+        digit.to_s
+      when 11..36
+        if digit < 10
+          digit.to_s
+        else
+          (digit - 10 + 'A'.ord).chr
+        end
+      else
+        digit.chr
+      end
+    end
+
+    def numeral_array_to_integer(array, radix)
+      result = 0
+      array.each do |digit|
+        result = result * radix + digit
+      end
+      result
+    end
+
+    def integer_to_numeral_array(int, radix, length)
+      array = []
+      length.times do
+        array.unshift(int % radix)
+        int /= radix
+      end
+      array
+    end
+
+    def byte_string_to_integer(bytes)
+      result = 0
+      bytes.each_byte do |byte|
+        result = (result << 8) + byte
+      end
+      result
+    end
+  end
+end
