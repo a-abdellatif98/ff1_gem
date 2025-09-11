@@ -5,6 +5,35 @@ All notable changes to the FF1 gem will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), 
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2024-09-11
+
+### Added
+
+* **Full UTF-8 Text Encryption Support** - encrypt arbitrary text while maintaining FF1 security properties
+* `encrypt_text(text, tweak = '')` method for encrypting any UTF-8 string
+* `decrypt_text(encrypted_text, tweak = '')` method for decrypting text back to original
+* Radix-256 encoding for complete byte-level support
+* Base64 output format for safe text representation
+* Support for Unicode, emojis, special characters, and multiple languages
+* Automatic padding for domain size compliance (256² = 65, 536 > 100)
+* Comprehensive text encryption test suite (14 additional test cases)
+* Updated examples demonstrating text encryption capabilities
+* Enhanced documentation with text encryption usage examples
+
+### Enhanced
+
+* Character conversion methods now support radix-256 for full UTF-8 compatibility
+* Irreversible mode now works with text encryption for GDPR compliance
+* Improved encoding safety with proper handling of frozen strings
+* Better error handling for text-specific edge cases
+
+### Security
+
+* Text encryption maintains all FF1 security properties
+* Deterministic encryption ensures same input produces same output
+* Tweak support for context-dependent text encryption
+* Compatible with both reversible and irreversible encryption modes
+
 ## [1.0.0] - 2024-09-11
 
 ### Added

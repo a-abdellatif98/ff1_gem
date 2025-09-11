@@ -8,11 +8,12 @@ Gem::Specification.new do |spec|
   spec.authors       = ['Ahmed Abdellatif']
   spec.email         = ['ahmed.abdelatife@gmail.com']
 
-  spec.summary       = 'NIST-compliant FF1 Format Preserving Encryption with dual-mode operation'
+  spec.summary       = 'NIST-compliant FF1 Format Preserving Encryption with dual-mode operation and full text support'
   spec.description   = <<~DESC
     A Ruby implementation of the FF1 Format Preserving Encryption algorithm from NIST SP 800-38G.
     Features dual-mode operation: reversible encryption for active data and irreversible encryption#{' '}
     for GDPR compliance and secure data deletion while maintaining format and relationships.
+    Now includes full UTF-8 text encryption support for arbitrary strings while preserving FF1 security properties.
   DESC
 
   spec.homepage      = 'https://github.com/a-abdellatif98/ff1'
