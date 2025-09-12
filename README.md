@@ -375,6 +375,14 @@ deleted_user.ff1_restore
 puts deleted_user.email  # May show original data or '[ENCRYPTED]'
 ```
 
+### Requirements
+
+**Ruby Version:**
+* Ruby 3.2.0 or higher
+
+**Dependencies:**
+* ActiveRecord ~> 7.0 (for Rails integration)
+
 ### Key Requirements
 
 The FF1 algorithm supports AES key lengths:
