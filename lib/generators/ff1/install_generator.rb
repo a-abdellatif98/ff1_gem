@@ -59,7 +59,7 @@ module Ff1
         @migration_number = self.class.next_migration_number(nil)
         migration_name = "add_ff1_columns_to_#{@table_name}"
         @migration_file_name = "#{@migration_number}_#{migration_name}"
-        @migration_class_name = @migration_file_name.camelize
+        @migration_class_name = migration_name.camelize
 
         # Check if model exists
         begin
