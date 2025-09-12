@@ -7,6 +7,8 @@ begin
   require 'generators/ff1/install_generator'
   require 'tempfile'
   require 'fileutils'
+  # Explicitly load FF1 ActiveRecord integration
+  FF1.load_active_record_integration!
 rescue LoadError => e
   puts "Skipping generator tests: #{e.message}"
   return

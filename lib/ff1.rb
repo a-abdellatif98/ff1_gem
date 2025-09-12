@@ -4,13 +4,24 @@ require_relative 'ff1/version'
 require_relative 'ff1/modes'
 require_relative 'ff1/cipher'
 
-# Conditionally load ActiveRecord integration if ActiveRecord is available
-begin
-  require 'active_record'
-  require_relative 'ff1/active_record'
-rescue LoadError => e
-  # ActiveRecord not available, skip the integration
-  warn "FF1::ActiveRecord integration not loaded: #{e.message}" if $VERBOSE
+# Auto-load ActiveRecord integration when ActiveRecord is available
+module FF1
+  def self.load_active_record_integration!
+    return if defined?(@@active_record_loaded) && @@active_record_loaded
+    
+    begin
+      require_relative 'ff1/active_record'
+      @@active_record_loaded = true
+    rescue LoadError => e
+      warn "FF1::ActiveRecord integration failed to load: #{e.message}" if $VERBOSE
+      @@active_record_loaded = false
+    end
+  end
+  
+  # Auto-load when ActiveRecord is detected
+  if defined?(::ActiveRecord)
+    load_active_record_integration!
+  end
 end
 
 # FF1 Format Preserving Encryption

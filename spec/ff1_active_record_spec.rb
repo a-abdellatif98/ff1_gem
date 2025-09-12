@@ -5,6 +5,8 @@ require 'spec_helper'
 begin
   require 'active_record'
   require 'sqlite3'
+  # Explicitly load FF1 ActiveRecord integration
+  FF1.load_active_record_integration!
 rescue LoadError => e
   puts "Skipping ActiveRecord tests: #{e.message}"
   return
