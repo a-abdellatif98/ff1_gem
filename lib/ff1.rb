@@ -4,6 +4,15 @@ require_relative 'ff1/version'
 require_relative 'ff1/modes'
 require_relative 'ff1/cipher'
 
+# Conditionally load ActiveRecord integration if ActiveRecord is available
+begin
+  require 'active_record'
+  require_relative 'ff1/active_record'
+rescue LoadError => e
+  # ActiveRecord not available, skip the integration
+  warn "FF1::ActiveRecord integration not loaded: #{e.message}" if $VERBOSE
+end
+
 # FF1 Format Preserving Encryption
 #
 # A Ruby implementation of NIST SP 800-38G FF1 algorithm with dual-mode operation.
