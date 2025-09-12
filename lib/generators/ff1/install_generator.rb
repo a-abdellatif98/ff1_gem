@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Ff1
+module FF1
   module Generators
     # Rails generator for FF1 ActiveRecord integration
     #
@@ -56,7 +56,7 @@ module Ff1
       def generate_model_migration(model_name)
         model_class_name = model_name.camelize
         @table_name = model_name.underscore.pluralize
-        @migration_version = ActiveRecord::Migration.current_version
+        @migration_version = defined?(ActiveRecord::Migration.current_version) ? ActiveRecord::Migration.current_version : '8.0'
         migration_name = "add_ff1_columns_to_#{@table_name}"
 
         # Check if model exists
