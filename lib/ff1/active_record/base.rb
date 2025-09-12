@@ -7,7 +7,11 @@ module FF1
       extend ActiveSupport::Concern if defined?(ActiveSupport::Concern)
 
       # Thread-safe cipher cache
-      CIPHER_CACHE = Concurrent::Hash.new if defined?(Concurrent::Hash)
+      if defined?(Concurrent::Hash)
+        CIPHER_CACHE = Concurrent::Hash.new 
+      else
+        CIPHER_CACHE = {}
+      end
 
       private
 
@@ -24,12 +28,7 @@ module FF1
 
         cache_key = "#{self.class.name}:#{column}:#{mode}:#{key.hash}:#{radix}"
 
-        if defined?(CIPHER_CACHE)
-          CIPHER_CACHE[cache_key] ||= FF1::Cipher.new(key, radix, mode)
-        else
-          @cipher_cache ||= {}
-          @cipher_cache[cache_key] ||= FF1::Cipher.new(key, radix, mode)
-        end
+        Base::CIPHER_CACHE[cache_key] ||= FF1::Cipher.new(key, radix, mode)
       end
 
       # Determine appropriate radix for a column based on its type

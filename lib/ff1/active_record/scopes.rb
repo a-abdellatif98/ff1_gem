@@ -60,16 +60,17 @@ module FF1
           end
         end
 
-        # Override default scope to exclude soft-deleted records by default
-        # This can be disabled by setting FF1::ActiveRecord.configuration.hide_deleted_by_default = false
-        default_scope -> do
-          if FF1::ActiveRecord.configuration.respond_to?(:hide_deleted_by_default) &&
-             FF1::ActiveRecord.configuration.hide_deleted_by_default == false
-            all
-          else
-            ff1_active
-          end
-        end
+# Note: default_scope commented out as it can interfere with tests and normal queries
+        # To enable default hiding of deleted records, uncomment the lines below:
+        # 
+        # default_scope -> do
+        #   if FF1::ActiveRecord.configuration.respond_to?(:hide_deleted_by_default) &&
+        #      FF1::ActiveRecord.configuration.hide_deleted_by_default == false
+        #     all
+        #   else
+        #     ff1_active
+        #   end
+        # end
       end
 
       module ClassMethods

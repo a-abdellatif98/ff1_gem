@@ -10,20 +10,32 @@ module FF1
         # Hook into ActiveRecord callbacks
         before_save :encrypt_ff1_columns
         after_initialize :setup_ff1_attributes
+        after_find :setup_ff1_attributes
       end
 
       private
 
       # Encrypt all configured FF1 columns before saving
       def encrypt_ff1_columns
+        return unless respond_to?(:ff1_config) && ff1_config
+        
         ff1_config.each do |column, config|
-          next unless changed_attributes.key?(column.to_s) || new_record?
+          # Check if this attribute needs encryption
+          decrypted_var = "@ff1_decrypted_#{column}"
+          has_decrypted_value = instance_variable_defined?(decrypted_var)
+          decrypted_value = instance_variable_get(decrypted_var) if has_decrypted_value
           
-          value = read_attribute(column)
-          next if value.nil? || value == ''
-
-          encrypted_value = encrypt_attribute_value(column, value, config[:mode])
-          write_attribute(column, encrypted_value) if encrypted_value
+          # Only encrypt if we have a decrypted value set or this is a new record with a value
+          if has_decrypted_value && !decrypted_value.nil?
+            encrypted_value = encrypt_attribute_value(column, decrypted_value, config[:mode])
+            write_attribute(column, encrypted_value) if encrypted_value
+          elsif new_record?
+            raw_value = read_attribute(column)
+            if raw_value && !raw_value.empty?
+              encrypted_value = encrypt_attribute_value(column, raw_value, config[:mode])
+              write_attribute(column, encrypted_value) if encrypted_value
+            end
+          end
         end
       end
 
@@ -75,18 +87,23 @@ module FF1
         end
       end
 
-      # Set an encrypted attribute value (encrypts immediately)
+      # Set an encrypted attribute value (stores for later encryption)
       def set_encrypted_attribute(column, value)
-        return write_attribute(column, nil) if value.nil?
+        # Clear any existing cached decrypted value
+        decrypted_var = "@ff1_decrypted_#{column}"
+        remove_instance_variable(decrypted_var) if instance_variable_defined?(decrypted_var)
 
-        # Clear cached decrypted value
-        remove_instance_variable("@ff1_decrypted_#{column}") if instance_variable_defined?("@ff1_decrypted_#{column}")
-
-        # Store the plaintext value for immediate access
-        instance_variable_set("@ff1_decrypted_#{column}", value)
-
-        # Mark the attribute as changed
-        attribute_will_change!(column.to_s)
+        if value.nil?
+          # Handle nil values
+          instance_variable_set(decrypted_var, nil)
+          write_attribute(column, nil)
+        else
+          # Store the plaintext value for immediate access and later encryption
+          instance_variable_set(decrypted_var, value)
+          
+          # Mark the attribute as changed so ActiveRecord knows to save it
+          attribute_will_change!(column.to_s) if respond_to?(:attribute_will_change!)
+        end
       end
 
       # Encrypt a single attribute value
@@ -116,8 +133,8 @@ module FF1
         [:string, :text].include?(column_type)
       end
 
-      # Override attribute_changed? to handle encrypted columns
-      def attribute_changed?(attr_name)
+      # Check if an encrypted attribute has changed
+      def ff1_attribute_changed?(attr_name)
         if ff1_config.key?(attr_name.to_sym)
           # Check if decrypted value has changed
           decrypted_var = "@ff1_decrypted_#{attr_name}"
@@ -149,7 +166,7 @@ module FF1
             true
           end
         else
-          super
+          false
         end
       end
     end
