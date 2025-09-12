@@ -16,15 +16,15 @@ Gem::Specification.new do |spec|
     Now includes full UTF-8 text encryption support for arbitrary strings while preserving FF1 security properties.
   DESC
 
-  spec.homepage      = 'https://github.com/a-abdellatif98/ff1'
+  spec.homepage      = 'https://github.com/a-abdellatif98/ff1_gem'
   spec.license       = 'MIT'
 
   spec.metadata = {
-    'bug_tracker_uri' => 'https://github.com/a-abdellatif98/ff1/issues',
-    'changelog_uri' => 'https://github.com/a-abdellatif98/ff1/blob/main/CHANGELOG.md',
-    'documentation_uri' => 'https://github.com/a-abdellatif98/ff1/blob/main/README.md',
-    'homepage_uri' => 'https://github.com/a-abdellatif98/ff1',
-    'source_code_uri' => 'https://github.com/a-abdellatif98/ff1'
+    'bug_tracker_uri' => 'https://github.com/a-abdellatif98/ff1_gem/issues',
+    'changelog_uri' => 'https://github.com/a-abdellatif98/ff1/ff1_gem/main/CHANGELOG.md',
+    'documentation_uri' => 'https://github.com/a-abdellatif98/ff1_gem/blob/main/README.md',
+    'homepage_uri' => 'https://github.com/a-abdellatif98/ff1_gem',
+    'source_code_uri' => 'https://github.com/a-abdellatif98/ff1_gem'
   }
 
   spec.files = Dir[

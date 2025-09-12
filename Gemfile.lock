@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    ff1 (1.2.5)
+    ff1 (1.2.6)
       activerecord (>= 6.0)
 
 GEM

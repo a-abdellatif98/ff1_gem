@@ -2,5 +2,5 @@
 
 module FF1
   # Current version of the FF1 gem
-  VERSION = '1.2.5'
+  VERSION = '1.2.6'
 end
