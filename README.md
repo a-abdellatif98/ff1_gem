@@ -14,8 +14,12 @@ The FF1 algorithm is one of two methods specified in NIST Special Publication 80
 * **Dual-mode operation**: Reversible and Irreversible encryption
 * Support for any radix from 2 to 65, 536
 * **NEW: Full UTF-8 text encryption support** - encrypt arbitrary text while maintaining FF1 security properties
+* **NEW: Rails/ActiveRecord integration** - seamless database encryption with GDPR compliance
 * Tweak support for additional security
-* GDPR "right to be forgotten" compliance
+* GDPR "right to be forgotten" compliance with soft delete
+* Automatic encryption/decryption in Rails models
+* Rails migration generators and configuration
+* Query scopes for active/deleted records
 * Proper input validation and error handling
 * Comprehensive test suite
 * Thread-safe implementation
@@ -115,6 +119,215 @@ sensitive_data = "Personal information to be securely deleted"
 irreversibly_encrypted = irreversible_cipher.encrypt_text(sensitive_data)
 # Cannot decrypt - data is permanently transformed while maintaining consistency
 ```
+
+## ActiveRecord Integration (NEW!)
+
+The gem now includes full Rails/ActiveRecord integration for seamless database encryption with GDPR compliance features.
+
+### Installation for Rails
+
+Add the gem to your Gemfile:
+
+```ruby
+gem 'ff1'
+```
+
+Run the generator to create the configuration file:
+
+```bash
+rails generate ff1:install
+```
+
+This creates `config/initializers/ff1.rb` with configuration options.
+
+### Configuration
+
+Configure FF1 in your Rails initializer:
+
+```ruby
+# config/initializers/ff1.rb
+FF1::ActiveRecord.configure do |config|
+  # Required: Set your encryption key (store securely!)
+  config.global_key = Rails.application.credentials.ff1_encryption_key
+  # Or use environment variable:
+  # config.global_key = ENV['FF1_ENCRYPTION_KEY']&.b
+  
+  # Optional: Set default encryption mode
+  config.default_mode = FF1::Modes::REVERSIBLE
+  
+  # Optional: Customize column names for soft delete
+  config.deleted_at_column = :deleted_at
+  config.ff1_deleted_column = :ff1_deleted
+end
+```
+
+### Basic Model Integration
+
+Include `FF1::ActiveRecord` in your models and configure encrypted columns:
+
+```ruby
+class User < ApplicationRecord
+  include FF1::ActiveRecord
+  
+  # Encrypt email and phone with reversible encryption (can decrypt)
+  ff1_encrypt :email, :phone, mode: :reversible
+  
+  # Encrypt SSN with irreversible encryption (cannot decrypt - GDPR compliant)
+  ff1_encrypt :ssn, mode: :irreversible
+end
+```
+
+### Database Migration
+
+Generate and run migration to add soft delete columns:
+
+```bash
+rails generate ff1:install User
+rails db:migrate
+```
+
+This adds `deleted_at` and `ff1_deleted` columns to your users table.
+
+### Usage Examples
+
+```ruby
+# Create user - data is automatically encrypted before saving
+user = User.create!(
+  name: 'John Doe',
+  email: 'john@example.com',
+  phone: '555-1234', 
+  ssn: '123-45-6789'
+)
+
+# Access data - reversible columns decrypt automatically  
+puts user.email  # => 'john@example.com' (decrypted)
+puts user.phone  # => '555-1234' (decrypted)
+puts user.ssn    # => '[ENCRYPTED]' (irreversible, cannot decrypt)
+
+# Data is encrypted in the database
+User.connection.select_value("SELECT email FROM users WHERE id = #{user.id}")
+# => "8224999410799188" (encrypted format)
+```
+
+### GDPR Compliant Soft Delete
+
+The integration provides GDPR-compliant "right to be forgotten" functionality:
+
+```ruby
+# Soft delete with irreversible encryption
+user.destroy  # Encrypts all sensitive data irreversibly, keeps record
+
+# Check deletion status
+user.ff1_deleted?     # => true
+user.ff1_deleted_at   # => 2023-01-01 12:00:00 UTC
+
+# Data is now irreversibly encrypted
+user.email  # => '[ENCRYPTED]'
+user.phone  # => '[ENCRYPTED]' 
+user.ssn    # => '[ENCRYPTED]'
+
+# Restore record (but data remains encrypted)
+user.ff1_restore
+user.ff1_deleted?  # => false
+
+# True hard delete if needed
+user.ff1_hard_destroy!
+```
+
+### Query Scopes
+
+Use built-in scopes to query active vs soft-deleted records:
+
+```ruby
+# Active (non-deleted) users only
+User.ff1_active.count         # => 150
+User.ff1_active.where(...)    # Chain with other scopes
+
+# Soft-deleted users only  
+User.ff1_deleted.count        # => 25
+
+# All users (active + deleted)
+User.ff1_all.count            # => 175
+
+# Recently deleted users
+User.ff1_recently_deleted(within: 30.days)
+
+# Old deleted users (for purging)
+User.ff1_old_deleted(older_than: 1.year)
+```
+
+### Bulk Operations
+
+```ruby
+# Bulk soft delete with encryption
+User.ff1_destroy_all(status: 'inactive')  # Returns count of deleted records
+
+# Purge old soft-deleted records
+User.ff1_purge_deleted(older_than: 2.years)  # Permanent deletion
+
+# Batch encrypt existing data
+User.ff1_encrypt_existing_data!(columns: [:email, :phone])
+
+# Statistics
+User.ff1_stats
+# => {
+#   total_records: 175,
+#   active_records: 150, 
+#   deleted_records: 25,
+#   encrypted_columns: [:email, :phone, :ssn],
+#   deletion_rate: 14.29
+# }
+```
+
+### Advanced Configuration
+
+```ruby
+class User < ApplicationRecord
+  include FF1::ActiveRecord
+  
+  # Per-column configuration
+  ff1_encrypt :email, 
+    mode: :reversible,
+    key: Rails.application.credentials.user_email_key,  # Custom key
+    radix: 256  # For text data
+  
+  ff1_encrypt :credit_card_number,
+    mode: :reversible, 
+    radix: 10   # For numeric data
+    
+  ff1_encrypt :sensitive_notes,
+    mode: :irreversible,  # Cannot be decrypted
+    radix: 256
+end
+```
+
+### Thread Safety
+
+The ActiveRecord integration is thread-safe and caches cipher instances for performance:
+
+```ruby
+# Safe for concurrent access
+User.transaction do
+  User.create!(email: 'user1@example.com')
+  User.create!(email: 'user2@example.com')  
+end
+```
+
+### Performance Considerations
+
+1. **Cipher Caching**: Ciphers are cached per column configuration for performance
+2. **Bulk Operations**: Use `ff1_find_each` for processing large datasets
+3. **Indexing**: Encrypted data cannot be indexed for searching - plan accordingly
+4. **Query Performance**: Use the provided scopes which include proper indexes
+
+### GDPR Compliance Features
+
+The ActiveRecord integration specifically supports GDPR requirements:
+
+1. **Right to be Forgotten**: `destroy` method irreversibly encrypts sensitive data
+2. **Data Minimization**: Only configured columns are encrypted
+3. **Audit Trail**: Soft delete maintains record for compliance tracking
+4. **Data Portability**: Reversible encryption allows data export when legally required
 
 ### Key Requirements
 

@@ -46,10 +46,12 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = '>= 3.1.0'
 
   # Runtime dependencies
-  # (None - only uses Ruby standard library + OpenSSL)
+  spec.add_dependency 'activerecord', '>= 6.0'
 
   # Development dependencies
   spec.add_development_dependency 'rake', '~> 13.0'
   spec.add_development_dependency 'rspec', '~> 3.0'
   spec.add_development_dependency 'rubocop', '~> 1.0'
+  spec.add_development_dependency 'sqlite3', '~> 2.1'
+  spec.add_development_dependency 'railties', '>= 6.0'
 end
