@@ -21,8 +21,6 @@ module Ff1
       class_option :deleted_at_column, type: :string, default: 'deleted_at',
                    desc: 'Name of the deleted_at timestamp column'
       
-      class_option :ff1_deleted_column, type: :string, default: 'ff1_deleted',
-                   desc: 'Name of the FF1 deleted boolean column'
       
       class_option :add_indexes, type: :boolean, default: true,
                    desc: 'Add database indexes for performance'
@@ -57,9 +55,9 @@ module Ff1
 
       def generate_model_migration(model_name)
         model_class_name = model_name.camelize
-        table_name = model_name.underscore.pluralize
-        migration_name = "add_ff1_columns_to_#{table_name}"
-        migration_class_name = "AddFf1ColumnsTo#{model_class_name.pluralize}"
+        @table_name = model_name.underscore.pluralize
+        migration_name = "add_ff1_columns_to_#{@table_name}"
+        @migration_class_name = "AddFf1ColumnsTo#{model_class_name.pluralize}"
 
         # Check if model exists
         begin
@@ -70,12 +68,7 @@ module Ff1
 
         # Generate migration file
         migration_template 'migration.rb.erb',
-                          "db/migrate/#{timestamp}_#{migration_name}.rb",
-                          migration_class: migration_class_name,
-                          table_name: table_name,
-                          deleted_at_column: deleted_at_column,
-                          ff1_deleted_column: ff1_deleted_column,
-                          add_indexes: add_indexes?
+                          "db/migrate/#{timestamp}_#{migration_name}.rb"
 
         say "Migration created for #{model_class_name}", :green
         say "Run 'rails db:migrate' to apply the changes", :blue
@@ -89,9 +82,6 @@ module Ff1
         options['deleted_at_column']
       end
 
-      def ff1_deleted_column
-        options['ff1_deleted_column']
-      end
 
       def add_indexes?
         options['add_indexes']
