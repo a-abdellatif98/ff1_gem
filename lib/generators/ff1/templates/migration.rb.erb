@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class <%= migration_class_name %> < ActiveRecord::Migration[<%= migration_version %>]
+class <%= migration_class_name %> < ActiveRecord::Migration[<%= @migration_version %>]
   def change
     add_column :<%= @table_name %>, :<%= deleted_at_column %>, :datetime, null: true
 
