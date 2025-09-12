@@ -9,8 +9,20 @@ module FF1
       included do
         # Hook into ActiveRecord callbacks
         before_save :encrypt_ff1_columns
+        after_save :clear_ff1_decrypted_cache
         after_initialize :setup_ff1_attributes
         after_find :setup_ff1_attributes
+      end
+
+      # Check if an encrypted attribute has changed
+      def ff1_attribute_changed?(attr_name)
+        if ff1_config.key?(attr_name.to_sym)
+          # Check if we have a pending decrypted value (indicating a change)
+          decrypted_var = "@ff1_decrypted_#{attr_name}"
+          instance_variable_defined?(decrypted_var)
+        else
+          false
+        end
       end
 
       private
@@ -50,24 +62,39 @@ module FF1
         end
       end
 
+      # Clear cached decrypted values after save
+      def clear_ff1_decrypted_cache
+        ff1_config.keys.each do |column|
+          decrypted_var = "@ff1_decrypted_#{column}"
+          remove_instance_variable(decrypted_var) if instance_variable_defined?(decrypted_var)
+        end
+      end
+
       # Decrypt an attribute value
       def decrypt_attribute(column)
         return nil unless ff1_config.key?(column.to_sym)
 
-        # Return cached decrypted value if available
+        config = ff1_config[column.to_sym]
         decrypted_var = "@ff1_decrypted_#{column}"
+        
+        # If in irreversible mode, always return placeholder
+        if config[:mode] == FF1::Modes::IRREVERSIBLE
+          instance_variable_set(decrypted_var, "[ENCRYPTED]")
+          return "[ENCRYPTED]"
+        end
+
+        # If record is soft-deleted, all data should be treated as irreversible
+        if ff1_deleted?
+          instance_variable_set(decrypted_var, "[ENCRYPTED]")
+          return "[ENCRYPTED]"
+        end
+
+        # Return cached decrypted value if available (only for reversible columns)
         return instance_variable_get(decrypted_var) if instance_variable_defined?(decrypted_var)
 
         encrypted_value = read_attribute(column)
-        return nil if encrypted_value.nil? || encrypted_value == ''
-
-        config = ff1_config[column.to_sym]
-        
-        # If in irreversible mode, we can't decrypt
-        if config[:mode] == FF1::Modes::IRREVERSIBLE
-          # Return a placeholder or the encrypted value itself
-          return "[ENCRYPTED]"
-        end
+        return nil if encrypted_value.nil?
+        return '' if encrypted_value == ''
 
         begin
           cipher = get_cipher_for_column(column, FF1::Modes::REVERSIBLE)
@@ -83,7 +110,9 @@ module FF1
           instance_variable_set(decrypted_var, decrypted_value)
           decrypted_value
         rescue FF1::Error => e
-          handle_encryption_error(e, column, :decrypt)
+          # If decryption fails (possibly due to irreversible encryption), return placeholder
+          instance_variable_set(decrypted_var, "[ENCRYPTED]")
+          "[ENCRYPTED]"
         end
       end
 
@@ -108,7 +137,8 @@ module FF1
 
       # Encrypt a single attribute value
       def encrypt_attribute_value(column, value, mode = nil)
-        return nil if value.nil? || value == ''
+        return nil if value.nil?
+        return '' if value == ''
 
         config = ff1_config[column.to_sym]
         mode ||= config[:mode]
@@ -131,43 +161,6 @@ module FF1
       def text_column?(column)
         column_type = self.class.columns_hash[column.to_s]&.type
         [:string, :text].include?(column_type)
-      end
-
-      # Check if an encrypted attribute has changed
-      def ff1_attribute_changed?(attr_name)
-        if ff1_config.key?(attr_name.to_sym)
-          # Check if decrypted value has changed
-          decrypted_var = "@ff1_decrypted_#{attr_name}"
-          current_decrypted = instance_variable_get(decrypted_var) if instance_variable_defined?(decrypted_var)
-          
-          # Get original encrypted value
-          original_encrypted = attribute_was(attr_name)
-          
-          # If we have no original value, this is a new record or new attribute
-          return true if original_encrypted.nil?
-
-          # Try to decrypt original value for comparison
-          begin
-            config = ff1_config[attr_name.to_sym]
-            return true if config[:mode] == FF1::Modes::IRREVERSIBLE
-            
-            cipher = get_cipher_for_column(attr_name, FF1::Modes::REVERSIBLE)
-            tweak = generate_tweak_for_column(attr_name)
-            
-            original_decrypted = if text_column?(attr_name)
-                                   cipher.decrypt_text(original_encrypted, tweak)
-                                 else
-                                   cipher.decrypt(original_encrypted, tweak)
-                                 end
-            
-            current_decrypted != original_decrypted
-          rescue FF1::Error
-            # If we can't decrypt, assume it has changed
-            true
-          end
-        else
-          false
-        end
       end
     end
   end

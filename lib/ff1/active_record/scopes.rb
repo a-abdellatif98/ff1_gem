@@ -160,13 +160,13 @@ module FF1
                 record.save!(validate: false)
                 processed += 1
               rescue => e
-                Rails.logger.error "Failed to encrypt #{name}##{record.id}: #{e.message}" if defined?(Rails)
+                Rails.logger.error "Failed to encrypt #{name}##{record.id}: #{e.message}" if defined?(Rails) && Rails.respond_to?(:logger)
                 errors += 1
               end
             end
           end
 
-          Rails.logger.info "FF1 batch encryption complete: #{processed} processed, #{errors} errors" if defined?(Rails)
+          Rails.logger.info "FF1 batch encryption complete: #{processed} processed, #{errors} errors" if defined?(Rails) && Rails.respond_to?(:logger)
           { processed: processed, errors: errors }
         end
 

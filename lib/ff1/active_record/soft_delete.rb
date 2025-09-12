@@ -62,7 +62,7 @@ module FF1
 
         true
       rescue => e
-        Rails.logger.error "FF1 soft delete failed for #{self.class.name}##{id}: #{e.message}" if defined?(Rails)
+        Rails.logger.error "FF1 soft delete failed for #{self.class.name}##{id}: #{e.message}" if defined?(Rails) && Rails.respond_to?(:logger)
         false
       end
 
@@ -73,6 +73,9 @@ module FF1
       #
       def ff1_restore
         return false unless ff1_deleted?
+
+        # If object is frozen (after soft delete), we need to reload it first
+        reload if frozen?
 
         transaction do
           deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
@@ -91,13 +94,22 @@ module FF1
 
         true
       rescue => e
-        Rails.logger.error "FF1 restore failed for #{self.class.name}##{id}: #{e.message}" if defined?(Rails)
+        Rails.logger.error "FF1 restore failed for #{self.class.name}##{id}: #{e.message}" if defined?(Rails) && Rails.respond_to?(:logger)
         false
       end
 
       # Check if record should be truly destroyed (hard delete)
       def ff1_hard_destroy!
-        hard_destroy
+        # Call the original ActiveRecord destroy method directly
+        # We need to bypass our soft delete logic completely
+        
+        run_callbacks :destroy do
+          # Directly delete from database without soft delete logic
+          self.class.delete(id)
+        end
+        
+        # Freeze the object as per normal ActiveRecord destroy behavior
+        freeze
       end
 
       # Get the timestamp when the record was soft deleted
@@ -131,7 +143,7 @@ module FF1
           encrypted_value = encrypt_attribute_value(column, current_value, FF1::Modes::IRREVERSIBLE)
           write_attribute(column, encrypted_value) if encrypted_value
 
-          Rails.logger.info "FF1 irreversibly encrypted #{self.class.name}##{column} during soft delete" if defined?(Rails)
+          Rails.logger.info "FF1 irreversibly encrypted #{self.class.name}##{column} during soft delete" if defined?(Rails) && Rails.respond_to?(:logger)
         end
       end
 

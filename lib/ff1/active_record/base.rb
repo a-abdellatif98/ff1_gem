@@ -47,7 +47,9 @@ module FF1
 
       # Generate a tweak for encryption based on model and column
       def generate_tweak_for_column(column)
-        "#{self.class.name}:#{column}:#{id || 'new'}"
+        # Use model and column name only - don't include record ID to ensure consistency
+        # between encryption (before save) and decryption (after save)
+        "#{self.class.name}:#{column}"
       end
 
       # Validate encryption key format and length
@@ -60,7 +62,7 @@ module FF1
 
       # Handle errors during encryption/decryption
       def handle_encryption_error(error, column, operation)
-        Rails.logger.error "FF1 #{operation} error for #{self.class.name}##{column}: #{error.message}" if defined?(Rails)
+        Rails.logger.error "FF1 #{operation} error for #{self.class.name}##{column}: #{error.message}" if defined?(Rails) && Rails.respond_to?(:logger)
         
         case operation
         when :encrypt
@@ -69,7 +71,7 @@ module FF1
         when :decrypt
           # For decryption errors, we might want to return nil or the raw value
           # depending on application requirements
-          Rails.logger.warn "Failed to decrypt #{column}, returning raw value" if defined?(Rails)
+          Rails.logger.warn "Failed to decrypt #{column}, returning raw value" if defined?(Rails) && Rails.respond_to?(:logger)
           read_attribute(column)
         end
       end

@@ -12,6 +12,8 @@ module FF1
     #   rails generate ff1:install User Post Comment
     #
     class InstallGenerator < Rails::Generators::Base
+      include Rails::Generators::Migration
+      include Rails::Generators::Actions
       source_root File.expand_path('templates', __dir__)
 
       argument :models, type: :array, default: [], banner: "model1 model2"
@@ -24,6 +26,11 @@ module FF1
       
       class_option :add_indexes, type: :boolean, default: true,
                    desc: 'Add database indexes for performance'
+
+      # Required for Rails::Generators::Migration
+      def self.next_migration_number(path)
+        Time.now.strftime("%Y%m%d%H%M%S")
+      end
 
       def generate_migration
         if models.empty?
@@ -65,14 +72,17 @@ module FF1
         migration_template 'migration.rb.erb',
                           "db/migrate/#{timestamp}_#{migration_name}.rb",
                           migration_class: migration_class_name,
-                          table_name: table_name
+                          table_name: table_name,
+                          deleted_at_column: deleted_at_column,
+                          ff1_deleted_column: ff1_deleted_column,
+                          add_indexes: add_indexes?
 
         say "Migration created for #{model_class_name}", :green
         say "Run 'rails db:migrate' to apply the changes", :blue
       end
 
       def timestamp
-        Time.current.strftime("%Y%m%d%H%M%S")
+        Time.now.strftime("%Y%m%d%H%M%S")
       end
 
       def deleted_at_column

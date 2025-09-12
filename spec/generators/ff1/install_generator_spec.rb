@@ -19,22 +19,82 @@ RSpec.describe FF1::Generators::InstallGenerator, type: :generator do
   let(:destination_root) { temp_dir }
 
   before do
+    # Save current directory first
+    @original_dir = Dir.pwd
+    
     # Setup Rails-like directory structure
     mkdir_p File.join(temp_dir, 'config', 'initializers')
     mkdir_p File.join(temp_dir, 'db', 'migrate')
     mkdir_p File.join(temp_dir, 'app', 'models')
 
-    # Mock Rails environment
-    allow(Rails).to receive(:root).and_return(Pathname.new(temp_dir))
+    # Create a more complete Rails mock with Generators module
+    actions_mock = Module.new do
+      def template(source, destination, config = {})
+        # Simple template method - just copy content with basic ERB processing
+        source_path = File.join(File.expand_path('../../../lib/generators/ff1/templates', __dir__), source)
+        if File.exist?(source_path)
+          content = File.read(source_path)
+          # Basic ERB processing for migration templates
+          if source.end_with?('.erb')
+            content = content.gsub(/<%= migration_class %>/, config[:migration_class] || 'TestMigration')
+            content = content.gsub(/<%= table_name %>/, config[:table_name] || 'test_table')
+            content = content.gsub(/<%= deleted_at_column %>/, config[:deleted_at_column] || 'deleted_at')
+            content = content.gsub(/<%= ff1_deleted_column %>/, config[:ff1_deleted_column] || 'ff1_deleted')
+            
+            # Handle conditional blocks - check if indexes should be added
+            should_add_indexes = config.key?(:add_indexes) ? config[:add_indexes] : true
+            
+            if should_add_indexes
+              content = content.gsub(/<% if add_indexes\? %>/, '')
+              content = content.gsub(/<% end %>/, '')
+            else
+              # Remove the index section if add_indexes? is false
+              content = content.gsub(/<% if add_indexes\? %>.*?<% end %>/m, '')
+            end
+            
+            # Handle ActiveRecord version
+            content = content.gsub(/<%= ActiveRecord::Migration\.current_version %>/, '7.0')
+          end
+          File.write(destination, content)
+        else
+          # Fallback for missing templates
+          File.write(destination, "# Generated migration\n")
+        end
+      end
+      
+      def migration_template(source, destination, config = {})
+        template(source, destination, config)
+      end
+    end
+    
+    migration_mock = Module.new
+    
+    generators_mock = Module.new do
+      const_set('Migration', migration_mock)
+      const_set('Actions', actions_mock)
+    end
+    
+    rails_mock = Module.new do
+      def self.root
+        Pathname.new(Dir.pwd)
+      end
+      
+      const_set('Generators', generators_mock)
+    end
+    
+    # Replace Rails constant for the duration of the test
+    stub_const('Rails', rails_mock)
+    
+    # Extend the generator class with our mocked Actions module
+    FF1::Generators::InstallGenerator.send(:include, actions_mock)
     
     # Change to temp directory for generator
-    @original_dir = Dir.pwd
     Dir.chdir(temp_dir)
   end
 
   after do
-    Dir.chdir(@original_dir)
-    FileUtils.rm_rf(temp_dir)
+    Dir.chdir(@original_dir) if @original_dir
+    FileUtils.rm_rf(temp_dir) if temp_dir && Dir.exist?(temp_dir)
   end
 
   describe 'initializer generation' do
@@ -154,7 +214,8 @@ RSpec.describe FF1::Generators::InstallGenerator, type: :generator do
       generator = described_class.new(['User'])
       
       # Mock timestamp
-      allow(Time).to receive(:current).and_return(Time.parse('2023-01-01 12:00:00'))
+      fixed_time = Time.new(2023, 1, 1, 12, 0, 0)
+      allow(Time).to receive(:now).and_return(fixed_time)
       
       generator.generate_migration
       
