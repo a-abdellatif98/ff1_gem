@@ -14,7 +14,7 @@ rescue LoadError => e
   return
 end
 
-RSpec.describe FF1::Generators::InstallGenerator, type: :generator do
+RSpec.describe Ff1::Generators::InstallGenerator, type: :generator do
   include FileUtils
 
   let(:temp_dir) { Dir.mktmpdir }

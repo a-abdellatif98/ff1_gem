@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module FF1
+module Ff1
   module Generators
     # Rails generator for FF1 ActiveRecord integration
     #
