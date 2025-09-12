@@ -13,13 +13,15 @@ The FF1 algorithm is one of two methods specified in NIST Special Publication 80
 * Full implementation of NIST FF1 algorithm
 * **Dual-mode operation**: Reversible and Irreversible encryption
 * Support for any radix from 2 to 65, 536
-* **NEW: Full UTF-8 text encryption support** - encrypt arbitrary text while maintaining FF1 security properties
-* **NEW: Rails/ActiveRecord integration** - seamless database encryption with GDPR compliance
+* **Full UTF-8 text encryption support** - encrypt arbitrary text while maintaining FF1 security properties
+* **Rails/ActiveRecord integration** - seamless database encryption with GDPR compliance
+* **Simplified soft delete** - Uses single `deleted_at` timestamp column for tracking
 * Tweak support for additional security
 * GDPR "right to be forgotten" compliance with soft delete
 * Automatic encryption/decryption in Rails models
 * Rails migration generators and configuration
 * Query scopes for active/deleted records
+* Restore functionality for soft-deleted records
 * Proper input validation and error handling
 * Comprehensive test suite
 * Thread-safe implementation
@@ -155,9 +157,8 @@ FF1::ActiveRecord.configure do |config|
   # Optional: Set default encryption mode
   config.default_mode = FF1::Modes::REVERSIBLE
   
-  # Optional: Customize column names for soft delete
+  # Optional: Customize column name for soft delete tracking
   config.deleted_at_column = :deleted_at
-  config.ff1_deleted_column = :ff1_deleted
 end
 ```
 
@@ -172,8 +173,11 @@ class User < ApplicationRecord
   # Encrypt email and phone with reversible encryption (can decrypt)
   ff1_encrypt :email, :phone, mode: :reversible
   
-  # Encrypt SSN with irreversible encryption (cannot decrypt - GDPR compliant)
-  ff1_encrypt :ssn, mode: :irreversible
+  # Encrypt sensitive data with irreversible encryption (cannot decrypt - GDPR compliant)
+  ff1_encrypt :ssn, :address, :full_name, mode: :irreversible
+  
+  # Optional: Define scope for active users (alternative to built-in ff1_active)
+  scope :active, -> { where(deleted_at: nil) }
 end
 ```
 
@@ -186,7 +190,7 @@ rails generate ff1:install User
 rails db:migrate
 ```
 
-This adds `deleted_at` and `ff1_deleted` columns to your users table.
+This adds a `deleted_at` timestamp column to your users table for tracking soft deletes.
 
 ### Usage Examples
 
@@ -218,7 +222,7 @@ The integration provides GDPR-compliant "right to be forgotten" functionality:
 user.destroy  # Encrypts all sensitive data irreversibly, keeps record
 
 # Check deletion status
-user.ff1_deleted?     # => true
+user.ff1_deleted?     # => true (checks if deleted_at is set)
 user.ff1_deleted_at   # => 2023-01-01 12:00:00 UTC
 
 # Data is now irreversibly encrypted
@@ -228,7 +232,11 @@ user.ssn    # => '[ENCRYPTED]'
 
 # Restore record (but data remains encrypted)
 user.ff1_restore
-user.ff1_deleted?  # => false
+user.ff1_deleted?  # => false (deleted_at is cleared)
+
+# Find deleted users and restore them
+deleted_user = User.ff1_deleted.first
+deleted_user.ff1_restore
 
 # True hard delete if needed
 user.ff1_hard_destroy!
@@ -329,6 +337,44 @@ The ActiveRecord integration specifically supports GDPR requirements:
 3. **Audit Trail**: Soft delete maintains record for compliance tracking
 4. **Data Portability**: Reversible encryption allows data export when legally required
 
+### Troubleshooting
+
+#### Migration Issues
+If you encounter errors during migration generation, ensure you're running the correct commands:
+
+```bash
+# Generate configuration (run once)
+rails generate ff1:install
+
+# Generate migration for specific models
+rails generate ff1:install User Post Comment
+rails db:migrate
+```
+
+#### Stack Overflow on Destroy
+If you encounter "stack level too deep" errors when calling `destroy`, ensure your migration has been run and the `deleted_at` column exists:
+
+```ruby
+# Check if column exists
+User.column_names.include?('deleted_at')  # Should return true
+
+# If missing, run the migration
+rails generate ff1:install User
+rails db:migrate
+```
+
+#### Restoring Deleted Records
+Remember that irreversibly encrypted data cannot be recovered:
+
+```ruby
+# This will restore the record but encrypted data stays encrypted
+deleted_user = User.ff1_deleted.first
+deleted_user.ff1_restore
+
+# Reversible data might be recoverable if it was encrypted before deletion
+puts deleted_user.email  # May show original data or '[ENCRYPTED]'
+```
+
 ### Key Requirements
 
 The FF1 algorithm supports AES key lengths:
@@ -394,6 +440,25 @@ This implementation follows NIST SP 800-38G specification for the FF1 algorithm:
 ## Thread Safety
 
 The FF1:: Cipher instances are thread-safe for encryption and decryption operations. However, you should not modify the cipher instance (key, radix) from multiple threads simultaneously.
+
+## Changelog
+
+### Version 1.2.6+
+
+* **BREAKING CHANGE**: Simplified soft delete to use only `deleted_at` column
+* Removed `ff1_deleted` boolean column requirement  
+* Fixed "stack level too deep" error in destroy method
+* Updated all scopes to work with `deleted_at` timestamp only
+* Improved migration generator to create correct class names
+* Updated `ff1_deleted?` method to check `deleted_at.present?`
+* Enhanced restore functionality and documentation
+
+### Previous Versions
+
+* Added Rails/ActiveRecord integration
+* Added GDPR compliance features
+* Added text encryption support
+* Initial FF1 algorithm implementation
 
 ## Contributing
 
