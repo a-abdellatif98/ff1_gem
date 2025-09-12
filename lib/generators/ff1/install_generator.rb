@@ -56,10 +56,7 @@ module Ff1
       def generate_model_migration(model_name)
         model_class_name = model_name.camelize
         @table_name = model_name.underscore.pluralize
-        @migration_number = self.class.next_migration_number(nil)
         migration_name = "add_ff1_columns_to_#{@table_name}"
-        @migration_file_name = "#{@migration_number}_#{migration_name}"
-        @migration_class_name = migration_name.camelize
 
         # Check if model exists
         begin
@@ -70,7 +67,8 @@ module Ff1
 
         # Generate migration file
         migration_template 'migration.rb.erb',
-                          "db/migrate/#{@migration_file_name}.rb"
+                          "db/migrate/#{migration_name}.rb",
+                          migration_version: ActiveRecord::Migration.current_version
 
         say "Migration created for #{model_class_name}", :green
         say "Run 'rails db:migrate' to apply the changes", :blue
