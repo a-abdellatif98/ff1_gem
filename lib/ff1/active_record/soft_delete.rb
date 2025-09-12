@@ -40,14 +40,9 @@ module FF1
 
           # Set deletion metadata
           deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
-          ff1_deleted_column = FF1::ActiveRecord.configuration.ff1_deleted_column
 
           if respond_to?("#{deleted_at_column}=")
             public_send("#{deleted_at_column}=", Time.current)
-          end
-
-          if respond_to?("#{ff1_deleted_column}=")
-            public_send("#{ff1_deleted_column}=", true)
           end
 
           # Save with validation skips to ensure deletion succeeds
@@ -79,14 +74,9 @@ module FF1
 
         transaction do
           deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
-          ff1_deleted_column = FF1::ActiveRecord.configuration.ff1_deleted_column
 
           if respond_to?("#{deleted_at_column}=")
             public_send("#{deleted_at_column}=", nil)
-          end
-
-          if respond_to?("#{ff1_deleted_column}=")
-            public_send("#{ff1_deleted_column}=", false)
           end
 
           save!(validate: false)
@@ -128,9 +118,8 @@ module FF1
         return false if ff1_config.empty?
 
         deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
-        ff1_deleted_column = FF1::ActiveRecord.configuration.ff1_deleted_column
 
-        respond_to?("#{deleted_at_column}=") && respond_to?("#{ff1_deleted_column}=")
+        respond_to?("#{deleted_at_column}=")
       end
 
       # Irreversibly encrypt all configured columns
@@ -180,11 +169,10 @@ module FF1
         def ff1_purge_deleted(older_than: 30.days)
           deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
           
-          conditions = {}
-          conditions[FF1::ActiveRecord.configuration.ff1_deleted_column] = true
-          conditions[deleted_at_column] = ...older_than.ago if older_than
+          scope = where.not(deleted_at_column => nil)
+          scope = scope.where("#{deleted_at_column} < ?", older_than.ago) if older_than
 
-          where(conditions).delete_all
+          scope.delete_all
         end
       end
     end

@@ -11,10 +11,10 @@ module FF1
         
         # Scope for active (not soft-deleted) records
         scope :ff1_active, -> do
-          ff1_deleted_column = FF1::ActiveRecord.configuration.ff1_deleted_column
+          deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
           
-          if column_names.include?(ff1_deleted_column.to_s)
-            where(ff1_deleted_column => [nil, false])
+          if column_names.include?(deleted_at_column.to_s)
+            where(deleted_at_column => nil)
           else
             all
           end
@@ -22,10 +22,10 @@ module FF1
 
         # Scope for soft-deleted records
         scope :ff1_deleted, -> do
-          ff1_deleted_column = FF1::ActiveRecord.configuration.ff1_deleted_column
+          deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
           
-          if column_names.include?(ff1_deleted_column.to_s)
-            where(ff1_deleted_column => true)
+          if column_names.include?(deleted_at_column.to_s)
+            where.not(deleted_at_column => nil)
           else
             none
           end
@@ -37,10 +37,9 @@ module FF1
         # Scope for recently deleted records
         scope :ff1_recently_deleted, ->(within: 7.days) do
           deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
-          ff1_deleted_column = FF1::ActiveRecord.configuration.ff1_deleted_column
           
-          if column_names.include?(deleted_at_column.to_s) && column_names.include?(ff1_deleted_column.to_s)
-            where(ff1_deleted_column => true)
+          if column_names.include?(deleted_at_column.to_s)
+            where.not(deleted_at_column => nil)
               .where(deleted_at_column => within.ago..Time.current)
           else
             none
@@ -50,10 +49,9 @@ module FF1
         # Scope for old deleted records (candidates for purging)
         scope :ff1_old_deleted, ->(older_than: 30.days) do
           deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
-          ff1_deleted_column = FF1::ActiveRecord.configuration.ff1_deleted_column
           
-          if column_names.include?(deleted_at_column.to_s) && column_names.include?(ff1_deleted_column.to_s)
-            where(ff1_deleted_column => true)
+          if column_names.include?(deleted_at_column.to_s)
+            where.not(deleted_at_column => nil)
               .where("#{deleted_at_column} < ?", older_than.ago)
           else
             none

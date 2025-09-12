@@ -112,8 +112,9 @@ module FF1
 
       # Check if this record has been soft deleted with FF1
       def ff1_deleted?
-        respond_to?(FF1::ActiveRecord.configuration.ff1_deleted_column) &&
-          public_send(FF1::ActiveRecord.configuration.ff1_deleted_column) == true
+        deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
+        respond_to?(deleted_at_column) &&
+          !public_send(deleted_at_column).nil?
       end
 
       # Check if this record is active (not soft deleted)
