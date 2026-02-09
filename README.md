@@ -1,4 +1,5 @@
 # FF1 Format Preserving Encryption Gem
+[![SkillShield](https://skillshield.io/api/v1/badge/0d63fa59b4b42b70.svg)](https://skillshield.io/report/0d63fa59b4b42b70)
 
 A Ruby implementation of the FF1 Format Preserving Encryption algorithm from NIST SP 800-38G.
 
