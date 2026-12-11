@@ -134,13 +134,51 @@ RSpec.describe FF1::Cipher do
   end
 
   describe 'letter case and alphabets' do
+    let(:fixed_key) { ['2B7E151628AED2A6ABF7158809CF4F3C'].pack('H*') }
+
     it 'keeps lowercase input lowercase and uppercase input uppercase' do
-      cipher = described_class.new(key, 16)
+      cipher = described_class.new(fixed_key, 16)
       lower = cipher.encrypt('deadbeef')
       upper = cipher.encrypt('DEADBEEF')
-      expect(lower).to match(/\A[0-9a-f]{8}\z/)
-      expect(upper).to eq(lower.upcase)
+      expect(lower).to eq('1c9079df')
+      expect(upper).to eq('1C9079DF')
       expect(cipher.decrypt(upper)).to eq('DEADBEEF')
+    end
+
+    it 'falls back to lowercase in :auto when the input has no letters' do
+      cipher = described_class.new(fixed_key, 16)
+      ciphertext = cipher.encrypt('DEADBEEF', 't0')
+      expect(ciphertext).to eq('84290115')
+      expect(cipher.decrypt(ciphertext, 't0')).to eq('deadbeef')
+    end
+
+    it 'always returns the case that letter_case asks for' do
+      upper = described_class.new(fixed_key, 16, letter_case: :upper)
+      lower = described_class.new(fixed_key, 16, letter_case: :lower)
+      expect(upper.decrypt(upper.encrypt('DEADBEEF', 't0'), 't0')).to eq('DEADBEEF')
+      expect(upper.encrypt('deadbeef')).to eq('1C9079DF')
+      expect(lower.encrypt('DEADBEEF')).to eq('1c9079df')
+      expect(upper.encrypt('DeadBeef')).to eq('1C9079DF')
+    end
+
+    it 'round-trips random hex in every letter_case' do
+      %i[auto lower upper].each do |letter_case|
+        cipher = described_class.new(key, 16, letter_case: letter_case)
+        100.times do
+          plaintext = SecureRandom.hex(4)
+          plaintext = plaintext.upcase if letter_case == :upper
+          expect(cipher.decrypt(cipher.encrypt(plaintext, 'x'), 'x')).to eq(plaintext)
+        end
+      end
+    end
+
+    it 'rejects an unknown letter_case' do
+      expect { described_class.new(key, 16, letter_case: :title) }.to raise_error(FF1::Error, /letter_case must be/)
+    end
+
+    it 'rejects letter_case with a custom alphabet' do
+      expect { described_class.new(key, 16, alphabet: '0123456789ABCDEF', letter_case: :upper) }
+        .to raise_error(FF1::Error, /only applies to the default alphabet/)
     end
 
     it 'rejects mixed case with the default alphabet' do

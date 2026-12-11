@@ -25,18 +25,21 @@ module FF1
     TEXT_PAD_BYTE = 0x80
     TEXT_MIN_BYTES = 3
     ONE_WAY_LABEL = 'ff1 one-way mode v2'
+    LETTER_CASES = %i[auto lower upper].freeze
 
-    attr_reader :radix, :mode, :alphabet
+    attr_reader :radix, :mode, :alphabet, :letter_case
 
     # @param key [String] AES key, 16, 24 or 32 bytes
     # @param radix [Integer] 2..65536
     # @param mode [Symbol] :reversible or :one_way (:irreversible is a deprecated alias)
     # @param alphabet [String, nil] one character per numeral, required for string input when radix > 36
-    def initialize(key, radix = 10, mode = Modes::REVERSIBLE, alphabet: nil)
+    # @param letter_case [Symbol] :auto copies the input's case, :lower or :upper fixes the output's case
+    def initialize(key, radix = 10, mode = Modes::REVERSIBLE, alphabet: nil, letter_case: :auto)
       @key = validate_key(key)
       @radix = validate_radix(radix)
       @mode = Modes.normalize(mode)
       @alphabet = build_alphabet(alphabet)
+      @letter_case = validate_letter_case(letter_case)
       @alphabet_index = @alphabet&.each_char&.with_index&.to_h&.freeze
       @one_way_key = OpenSSL::HMAC.digest('SHA256', @key, ONE_WAY_LABEL).freeze if one_way?
       freeze
@@ -205,10 +208,8 @@ module FF1
       raise FF1::Error, 'Input must be a String' unless input.is_a?(String)
       raise FF1::Error, "Radix #{@radix} needs an alphabet: for string input, or use encrypt_numerals" unless @alphabet
 
-      upcase = uses_default_alphabet? && input.match?(/[A-Z]/)
-      raise FF1::Error, 'Input mixes upper and lower case letters' if upcase && input.match?(/[a-z]/)
-
-      lookup = upcase ? input.downcase : input
+      upcase = output_upcase?(input)
+      lookup = uses_default_alphabet? ? input.downcase : input
       digits = lookup.each_char.map do |char|
         @alphabet_index.fetch(char) { raise FF1::Error, "Invalid character #{char.inspect} for radix #{@radix}" }
       end
@@ -218,6 +219,28 @@ module FF1
     def numerals_to_string(numerals, upcase)
       text = numerals.map { |digit| @alphabet[digit] }.join
       upcase ? text.upcase : text
+    end
+
+    # :auto cannot see a case in input without letters, such as all-digit ciphertext, and falls back to lowercase.
+    def output_upcase?(input)
+      return false unless uses_default_alphabet?
+      return @letter_case == :upper unless @letter_case == :auto
+
+      upcase = input.match?(/[A-Z]/)
+      raise FF1::Error, 'Input mixes upper and lower case letters' if upcase && input.match?(/[a-z]/)
+
+      upcase
+    end
+
+    def validate_letter_case(letter_case)
+      unless LETTER_CASES.include?(letter_case)
+        raise FF1::Error, "letter_case must be one of #{LETTER_CASES.map(&:inspect).join(', ')}"
+      end
+      if letter_case != :auto && !uses_default_alphabet?
+        raise FF1::Error, 'letter_case only applies to the default alphabet; put the case in alphabet: instead'
+      end
+
+      letter_case
     end
 
     def uses_default_alphabet?

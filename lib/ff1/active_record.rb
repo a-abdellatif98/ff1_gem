@@ -60,20 +60,23 @@ module FF1
       # @param radix [Integer] Radix for format-preserving encryption of string columns.
       #   Without radix or alphabet, string and text columns use text mode (Base64 output).
       # @param alphabet [String] Characters of the radix, e.g. for mixed-case alphanumerics
+      # @param letter_case [Symbol] :auto, :lower or :upper, see FF1::Cipher
       #
-      def ff1_encrypt(*columns, mode: nil, key: nil, radix: nil, alphabet: nil)
+      def ff1_encrypt(*columns, mode: nil, key: nil, radix: nil, alphabet: nil, letter_case: nil)
         options = columns.extract_options!
         mode = FF1::Modes.normalize(options[:mode] || mode || FF1::ActiveRecord.configuration.default_mode)
         key = options[:key] || key
         alphabet = options[:alphabet] || alphabet
         radix = options[:radix] || radix || alphabet&.length
+        letter_case = options[:letter_case] || letter_case || :auto
 
         columns.each do |column|
           ff1_encrypted_columns[column] = {
             mode: mode,
             key: key,
             radix: radix,
-            alphabet: alphabet
+            alphabet: alphabet,
+            letter_case: letter_case
           }
         end
 
