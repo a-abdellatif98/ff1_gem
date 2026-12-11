@@ -30,6 +30,7 @@ ActiveRecord::Schema.define do
     t.string :email
     t.string :phone
     t.string :ssn
+    t.string :account_number
     t.datetime :deleted_at
     t.boolean :ff1_deleted, default: false
     t.timestamps
@@ -50,7 +51,8 @@ class User < ActiveRecord::Base
   include FF1::ActiveRecord
   
   ff1_encrypt :email, :phone, mode: :reversible
-  ff1_encrypt :ssn, mode: :irreversible
+  ff1_encrypt :ssn, mode: :one_way
+  ff1_encrypt :account_number, radix: 10
   
   has_many :posts, dependent: :destroy
 end
@@ -85,6 +87,7 @@ RSpec.describe FF1::ActiveRecord do
           t.string :email
           t.string :phone
           t.string :ssn
+          t.string :account_number
           t.datetime :deleted_at
           t.boolean :ff1_deleted, default: false
           t.timestamps
@@ -108,11 +111,29 @@ RSpec.describe FF1::ActiveRecord do
     it 'allows global configuration' do
       FF1::ActiveRecord.configure do |config|
         config.global_key = encryption_key
-        config.default_mode = FF1::Modes::IRREVERSIBLE
+        config.default_mode = FF1::Modes::ONE_WAY
       end
 
       expect(FF1::ActiveRecord.configuration.global_key).to eq(encryption_key)
-      expect(FF1::ActiveRecord.configuration.default_mode).to eq(FF1::Modes::IRREVERSIBLE)
+      expect(FF1::ActiveRecord.configuration.default_mode).to eq(FF1::Modes::ONE_WAY)
+    end
+  end
+
+  describe 'configuration options used by the generated initializer' do
+    it 'accepts hide_deleted_by_default' do
+      expect(FF1::ActiveRecord.configuration.hide_deleted_by_default).to be true
+    end
+
+    it 'uses default_mode when a column names no mode' do
+      FF1::ActiveRecord.configuration.default_mode = FF1::Modes::ONE_WAY
+      model = Class.new(ActiveRecord::Base) do
+        self.abstract_class = true
+        include FF1::ActiveRecord
+        ff1_encrypt :phone
+      end
+      expect(model.ff1_encrypted_columns[:phone][:mode]).to eq(FF1::Modes::ONE_WAY)
+    ensure
+      FF1::ActiveRecord.configuration.default_mode = FF1::Modes::REVERSIBLE
     end
   end
 
@@ -120,7 +141,7 @@ RSpec.describe FF1::ActiveRecord do
     it 'configures encrypted columns correctly' do
       expect(User.ff1_encrypted_columns[:email][:mode]).to eq(FF1::Modes::REVERSIBLE)
       expect(User.ff1_encrypted_columns[:phone][:mode]).to eq(FF1::Modes::REVERSIBLE)
-      expect(User.ff1_encrypted_columns[:ssn][:mode]).to eq(FF1::Modes::IRREVERSIBLE)
+      expect(User.ff1_encrypted_columns[:ssn][:mode]).to eq(FF1::Modes::ONE_WAY)
     end
 
     it 'identifies encrypted columns' do
@@ -161,7 +182,7 @@ RSpec.describe FF1::ActiveRecord do
       expect(user.phone).to eq('555-1234')
     end
 
-    it 'returns placeholder for irreversible data' do
+    it 'returns placeholder for one-way data' do
       user = User.create!(user_data)
 
       # Irreversible columns should return placeholder
@@ -178,6 +199,15 @@ RSpec.describe FF1::ActiveRecord do
       raw_post = Post.connection.select_one("SELECT * FROM posts WHERE id = #{post.id}")
       expect(raw_post['content']).not_to eq('This is secret content')
       expect(raw_post['content']).to match(/\A[A-Za-z0-9+\/]+=*\z/) # Base64 pattern
+    end
+
+    it 'keeps the format of string columns configured with a radix' do
+      user = User.create!(name: 'Card Holder', account_number: '4111111111111111')
+
+      raw_user = User.connection.select_one("SELECT * FROM users WHERE id = #{user.id}")
+      expect(raw_user['account_number']).to match(/\A\d{16}\z/)
+      expect(raw_user['account_number']).not_to eq('4111111111111111')
+      expect(User.find(user.id).account_number).to eq('4111111111111111')
     end
 
     it 'handles nil and empty values' do
@@ -213,11 +243,11 @@ RSpec.describe FF1::ActiveRecord do
       expect(user.ff1_deleted_at).to be_within(1.second).of(Time.current)
     end
 
-    it 'irreversibly encrypts data during soft delete' do
+    it 'replaces data with one-way hashes during soft delete' do
       original_email = user.email
       user.destroy
       
-      # Email should now be encrypted differently (irreversibly)
+      # Email should now be encrypted differently (one-way hashed)
       raw_user = User.connection.select_one("SELECT * FROM users WHERE id = #{user.id}")
       expect(raw_user['email']).not_to eq(original_email)
       

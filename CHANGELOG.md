@@ -5,6 +5,44 @@ All notable changes to the FF1 gem will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), 
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - Unreleased
+
+Versions 1.0.0 to 1.2.12 did not implement FF1 correctly. Upgrade and re-encrypt existing data, see "Upgrading from 1.x" in the README.
+
+### Security
+
+* FF1 now follows NIST SP 800-38G Algorithms 7 and 8 and passes all nine NIST sample vectors. 1.x built the P and Q blocks differently from the spec and used only 128 bits of the round function, so its output was not FF1.
+* `encrypt_text` no longer leaves plaintext readable. In 1.x each round changed only about the last 16 bytes of each half, so most of a long text stayed as written.
+* Minimum domain raised from 100 to 1,000,000 (`radix ** length`), the minimum in the SP 800-38G Revision 1 drafts.
+
+### Changed (breaking)
+
+* Ciphertext differs from 1.x for the same key and input.
+* `:irreversible` mode is now `:one_way`, a keyed HMAC-SHA256 hash mapped into the input's format. `:irreversible` and `FF1::Modes::IRREVERSIBLE` still work and print a deprecation warning. The README explains what one-way mode does not guarantee.
+* Radix above 36 needs an `alphabet:` for string input. `encrypt_numerals` and `decrypt_numerals` work for any radix up to 65536.
+* Text mode padding changed, so values that end in NUL bytes now round-trip.
+
+### Fixed
+
+* Radix 257 to 65536 raised `RangeError`.
+* Lowercase hex and base-36 input came back uppercase. Output now keeps the input's case.
+* `FF1::Cipher` changed its own radix and key during `encrypt_text` and one-way calls, which was unsafe when one instance was shared between threads. Instances are now frozen.
+* The generated initializer set `hide_deleted_by_default`, which the configuration did not accept.
+* `config.default_mode` was ignored by `ff1_encrypt`.
+* String columns configured with a `radix:` other than 256 now keep their format instead of being stored as Base64.
+* The RubyGems changelog link pointed to a missing page.
+
+### Added
+
+* `alphabet:` option on `FF1::Cipher` and `ff1_encrypt`.
+* `FF1::Legacy::V1Cipher`, a decrypt-only reader for 1.x data.
+* CI on Ruby 3.2 to 3.4 with Rails 7.1, 7.2, 8.0 and 8.1. The generator spec now runs too.
+* Support for Rails 8 (`activerecord >= 7.1, < 9`).
+
+### Removed
+
+* `IMPLEMENTATION.md`, `STRUCTURE_IMPROVEMENTS.md`, `DEMO.md` and `DUAL_MODE.md`, which described files and claims that no longer held.
+
 ## [1.1.0] - 2024-09-11
 
 ### Added

@@ -1,483 +1,176 @@
-# FF1 Format Preserving Encryption Gem
+# ff1
+
+[![Gem Version](https://badge.fury.io/rb/ff1.svg)](https://rubygems.org/gems/ff1)
 [![SkillShield](https://skillshield.io/api/v1/badge/0d63fa59b4b42b70.svg)](https://skillshield.io/report/0d63fa59b4b42b70)
 
-A Ruby implementation of the FF1 Format Preserving Encryption algorithm from NIST SP 800-38G.
+FF1 format-preserving encryption for Ruby, as specified in [NIST SP 800-38G](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf), with an optional ActiveRecord integration.
 
-## Overview
+Format-preserving encryption turns a 16-digit card number into another 16-digit number, or a hex ID into another hex ID of the same length. Existing columns, validations and downstream systems keep working.
 
-Format Preserving Encryption (FPE) allows you to encrypt data while maintaining its original format. This is particularly useful when you need to encrypt sensitive data like credit card numbers, social security numbers, or other structured data while keeping the same format for compatibility with existing systems.
-
-The FF1 algorithm is one of two methods specified in NIST Special Publication 800-38G for Format-Preserving Encryption.
-
-## Features
-
-* Full implementation of NIST FF1 algorithm
-* **Dual-mode operation**: Reversible and Irreversible encryption
-* Support for any radix from 2 to 65, 536
-* **Full UTF-8 text encryption support** - encrypt arbitrary text while maintaining FF1 security properties
-* **Rails/ActiveRecord integration** - seamless database encryption with GDPR compliance
-* **Simplified soft delete** - Uses single `deleted_at` timestamp column for tracking
-* Tweak support for additional security
-* GDPR "right to be forgotten" compliance with soft delete
-* Automatic encryption/decryption in Rails models
-* Rails migration generators and configuration
-* Query scopes for active/deleted records
-* Restore functionality for soft-deleted records
-* Proper input validation and error handling
-* Comprehensive test suite
-* Thread-safe implementation
+> **Upgrading from 1.x:** versions 1.0.0 to 1.2.12 did not implement FF1 correctly, and their `encrypt_text` left most of a long text readable. Please upgrade to 2.0 and re-encrypt existing data. See [Upgrading from 1.x](#upgrading-from-1x).
 
 ## Installation
 
-Add this line to your application's Gemfile:
-
 ```ruby
-gem 'ff1'
+gem 'ff1', '~> 2.0'
 ```
 
-And then execute:
-
-    $ bundle install
-
-Or install it yourself as:
-
-    $ gem install ff1
+Requires Ruby 3.2 or newer. The ActiveRecord integration supports Rails 7.1 to 8.1.
 
 ## Usage
-
-### Basic Usage
 
 ```ruby
 require 'ff1'
 
-# Create a cipher with a 128-bit key for decimal numbers (radix 10)
-key = "\x2B\x7E\x15\x16\x28\xAE\xD2\xA6\xAB\xF7\x15\x88\x09\xCF\x4F\x3C"
+key = SecureRandom.bytes(32) # AES-128, -192 or -256: 16, 24 or 32 bytes
 
-# Reversible mode (default) - can decrypt back to original
-cipher = FF1::Cipher.new(key, 10, FF1::Modes::REVERSIBLE)
-plaintext = "4111111111111111"
-ciphertext = cipher.encrypt(plaintext)
-decrypted = cipher.decrypt(ciphertext)
-puts "#{plaintext} → #{ciphertext} → #{decrypted}"
-# => "4111111111111111 → 8224999410799188 → 4111111111111111"
-
-# Irreversible mode - cannot decrypt (for GDPR compliance)
-secure_cipher = FF1::Cipher.new(key, 10, FF1::Modes::IRREVERSIBLE)  
-secure_ciphertext = secure_cipher.encrypt(plaintext)
-# secure_cipher.decrypt(secure_ciphertext)  # ❌ Raises error
-puts "Securely deleted: #{plaintext} → #{secure_ciphertext}"
-# => "Securely deleted: 4111111111111111 → 2858907702179518"
-```
-
-### Using Tweaks
-
-Tweaks provide additional input to the encryption algorithm for enhanced security:
-
-```ruby
 cipher = FF1::Cipher.new(key, 10)
-tweak = "user123"
-
-plaintext = "1234567890"
-ciphertext = cipher.encrypt(plaintext, tweak)
-decrypted = cipher.decrypt(ciphertext, tweak)
+token = cipher.encrypt('4111111111111111', 'card')  # => 16 digits
+cipher.decrypt(token, 'card')                        # => "4111111111111111"
 ```
 
-### Different Radix Values
+The second argument is the **tweak**: public context such as a table and column name. The same plaintext encrypts differently under different tweaks, and decryption needs the same tweak.
+
+Encryption is deterministic: the same key, tweak and plaintext always give the same output. That lets you look up or join on encrypted values, and it also means equal values are visible as equal.
+
+### Alphabets and radix
+
+| Data | Cipher |
+| --- | --- |
+| Digits | `FF1::Cipher.new(key, 10)` |
+| Hex, keeping the input's letter case | `FF1::Cipher.new(key, 16)` |
+| Lowercase or uppercase alphanumerics | `FF1::Cipher.new(key, 36)` |
+| Mixed-case alphanumerics | `FF1::Cipher.new(key, 62, alphabet: [*'0'..'9', *'a'..'z', *'A'..'Z'].join)` |
+| Any radix up to 65536 | `cipher.encrypt_numerals([...])` with integers in `0...radix` |
+
+Up to radix 36 the default alphabet is `0-9` then `a-z`. Input may be all lowercase or all uppercase, and the output keeps that case. Above 36, pass an `alphabet:` or use the numerals API.
+
+### Minimum input length
+
+FF1 needs `radix ** length >= 1_000_000`, the minimum in the SP 800-38G Revision 1 drafts. Smaller domains can be enumerated, so the gem raises `FF1::Error` for them.
+
+| Radix | Shortest input |
+| --- | --- |
+| 10 | 6 digits |
+| 16 | 5 characters |
+| 36 | 4 characters |
+| 2 | 20 bits |
+
+### Text mode
+
+`encrypt_text` runs FF1 over the UTF-8 bytes of any string and returns Base64:
 
 ```ruby
-# For hexadecimal data (radix 16)
-hex_cipher = FF1::Cipher.new(key, 16)
-hex_data = "ABCDEF123456"
-encrypted_hex = hex_cipher.encrypt(hex_data)
-
-# For binary data (radix 2)
-binary_cipher = FF1::Cipher.new(key, 2)
-binary_data = "1010101"  # Must be long enough to meet domain requirements
-encrypted_binary = binary_cipher.encrypt(binary_data)
+encrypted = cipher.encrypt_text('Jane Doe', 'users.name')
+cipher.decrypt_text(encrypted, 'users.name') # => "Jane Doe"
 ```
 
-### Text Encryption (NEW!)
+Text mode is deterministic, has no integrity check and is not format preserving. For free text in Rails, [ActiveRecord::Encryption](https://guides.rubyonrails.org/active_record_encryption.html) is usually the better choice.
 
-The gem now supports encrypting arbitrary UTF-8 text while maintaining security properties:
+### One-way mode
 
 ```ruby
-cipher = FF1::Cipher.new(key, 10)
-
-# Encrypt any text including Unicode and special characters
-text = "Hello, World! 🌍 Special chars: @#$%^&*()"
-encrypted_text = cipher.encrypt_text(text)
-decrypted_text = cipher.decrypt_text(encrypted_text)
-
-puts encrypted_text  # Returns base64-encoded encrypted data
-# => "SGVsbG8sIFdvcmxkISDwn42NIFNwZWNpYWwgY2hhcnM6IEAjJCVeJiooKQ=="
-
-# Text with tweak for additional security
-context = "user_session_123"
-encrypted_with_context = cipher.encrypt_text(text, context)
-decrypted_with_context = cipher.decrypt_text(encrypted_with_context, context)
-
-# Irreversible text encryption for GDPR compliance
-irreversible_cipher = FF1::Cipher.new(key, 10, FF1::Modes::IRREVERSIBLE)
-sensitive_data = "Personal information to be securely deleted"
-irreversibly_encrypted = irreversible_cipher.encrypt_text(sensitive_data)
-# Cannot decrypt - data is permanently transformed while maintaining consistency
+hasher = FF1::Cipher.new(key, 10, FF1::Modes::ONE_WAY)
+hasher.encrypt('4111111111111111', 'card') # => 16 digits, cannot be decrypted
 ```
 
-## ActiveRecord Integration (NEW!)
+One-way mode is a keyed hash (HMAC-SHA256) mapped into the same format. Use it to pseudonymize values that you only need to match, never to read back. It is not:
 
-The gem now includes full Rails/ActiveRecord integration for seamless database encryption with GDPR compliance features.
+- **Anonymization:** anyone with the key can hash guesses and compare. Phone numbers and national IDs are small enough to try every value.
+- **One-to-one:** two different inputs can produce the same output. That becomes likely once the number of values nears the square root of the domain size.
 
-### Installation for Rails
+In 1.x this mode was called `:irreversible`. That name still works in 2.0 and prints a deprecation warning.
 
-Add the gem to your Gemfile:
+### Thread safety
 
-```ruby
-gem 'ff1'
-```
+`FF1::Cipher` instances are frozen and keep no state between calls, so one instance can be shared across Puma or Sidekiq threads.
 
-Run the generator to create the configuration file:
+## ActiveRecord integration
 
 ```bash
-rails generate ff1:install
+rails generate ff1:install         # creates config/initializers/ff1.rb
+rails generate ff1:install User    # adds the deleted_at column to users
+rails db:migrate
 ```
-
-This creates `config/initializers/ff1.rb` with configuration options.
-
-### Configuration
-
-Configure FF1 in your Rails initializer:
 
 ```ruby
 # config/initializers/ff1.rb
 FF1::ActiveRecord.configure do |config|
-  # Required: Set your encryption key (store securely!)
-  config.global_key = Rails.application.credentials.ff1_encryption_key
-  # Or use environment variable:
-  # config.global_key = ENV['FF1_ENCRYPTION_KEY']&.b
-  
-  # Optional: Set default encryption mode
-  config.default_mode = FF1::Modes::REVERSIBLE
-  
-  # Optional: Customize column name for soft delete tracking
-  config.deleted_at_column = :deleted_at
+  config.global_key = Rails.application.credentials.ff1_key # 32 random bytes
 end
-```
 
-### Basic Model Integration
-
-Include `FF1::ActiveRecord` in your models and configure encrypted columns:
-
-```ruby
 class User < ApplicationRecord
   include FF1::ActiveRecord
-  
-  # Encrypt email and phone with reversible encryption (can decrypt)
-  ff1_encrypt :email, :phone, mode: :reversible
-  
-  # Encrypt sensitive data with irreversible encryption (cannot decrypt - GDPR compliant)
-  ff1_encrypt :ssn, :address, :full_name, mode: :irreversible
-  
-  # Optional: Define scope for active users (alternative to built-in ff1_active)
-  scope :active, -> { where(deleted_at: nil) }
+
+  ff1_encrypt :email                     # string column: text mode, Base64 in the database
+  ff1_encrypt :card_number, radix: 10    # string column: 16 digits stay 16 digits
+  ff1_encrypt :ssn, mode: :one_way       # stored as a one-way hash, reads as "[ENCRYPTED]"
 end
+
+user = User.create!(email: 'jane@example.com', card_number: '4111111111111111')
+user.email        # => "jane@example.com"
+user.card_number  # => "4111111111111111"
 ```
 
-### Database Migration
+The tweak for each column is `"ModelName:column"`. Each column takes `mode:`, `key:`, `radix:` and `alphabet:`. Columns without a `mode:` use `config.default_mode`.
 
-Generate and run migration to add soft delete columns:
+### Soft delete
 
-```bash
-rails generate ff1:install User
-rails db:migrate
-```
-
-This adds a `deleted_at` timestamp column to your users table for tracking soft deletes.
-
-### Usage Examples
+`destroy` keeps the row, sets `deleted_at` and replaces every encrypted column with its one-way hash, so those columns read as `"[ENCRYPTED]"`. The one-way caveats above apply. Treat this as pseudonymization, and check with whoever owns data protection before calling it erasure.
 
 ```ruby
-# Create user - data is automatically encrypted before saving
-user = User.create!(
-  name: 'John Doe',
-  email: 'john@example.com',
-  phone: '555-1234', 
-  ssn: '123-45-6789'
-)
+user.destroy           # soft delete
+user.ff1_deleted?      # => true
+user.ff1_restore       # clears deleted_at; hashed values stay hashed
+user.ff1_hard_destroy! # deletes the row
 
-# Access data - reversible columns decrypt automatically  
-puts user.email  # => 'john@example.com' (decrypted)
-puts user.phone  # => '555-1234' (decrypted)
-puts user.ssn    # => '[ENCRYPTED]' (irreversible, cannot decrypt)
-
-# Data is encrypted in the database
-User.connection.select_value("SELECT email FROM users WHERE id = #{user.id}")
-# => "8224999410799188" (encrypted format)
-```
-
-### GDPR Compliant Soft Delete
-
-The integration provides GDPR-compliant "right to be forgotten" functionality:
-
-```ruby
-# Soft delete with irreversible encryption
-user.destroy  # Encrypts all sensitive data irreversibly, keeps record
-
-# Check deletion status
-user.ff1_deleted?     # => true (checks if deleted_at is set)
-user.ff1_deleted_at   # => 2023-01-01 12:00:00 UTC
-
-# Data is now irreversibly encrypted
-user.email  # => '[ENCRYPTED]'
-user.phone  # => '[ENCRYPTED]' 
-user.ssn    # => '[ENCRYPTED]'
-
-# Restore record (but data remains encrypted)
-user.ff1_restore
-user.ff1_deleted?  # => false (deleted_at is cleared)
-
-# Find deleted users and restore them
-deleted_user = User.ff1_deleted.first
-deleted_user.ff1_restore
-
-# True hard delete if needed
-user.ff1_hard_destroy!
-```
-
-### Query Scopes
-
-Use built-in scopes to query active vs soft-deleted records:
-
-```ruby
-# Active (non-deleted) users only
-User.ff1_active.count         # => 150
-User.ff1_active.where(...)    # Chain with other scopes
-
-# Soft-deleted users only  
-User.ff1_deleted.count        # => 25
-
-# All users (active + deleted)
-User.ff1_all.count            # => 175
-
-# Recently deleted users
-User.ff1_recently_deleted(within: 30.days)
-
-# Old deleted users (for purging)
-User.ff1_old_deleted(older_than: 1.year)
-```
-
-### Bulk Operations
-
-```ruby
-# Bulk soft delete with encryption
-User.ff1_destroy_all(status: 'inactive')  # Returns count of deleted records
-
-# Purge old soft-deleted records
-User.ff1_purge_deleted(older_than: 2.years)  # Permanent deletion
-
-# Batch encrypt existing data
-User.ff1_encrypt_existing_data!(columns: [:email, :phone])
-
-# Statistics
+User.ff1_active        # not deleted
+User.ff1_deleted       # soft deleted
+User.ff1_all           # both
+User.ff1_purge_deleted(older_than: 2.years)
 User.ff1_stats
-# => {
-#   total_records: 175,
-#   active_records: 150, 
-#   deleted_records: 25,
-#   encrypted_columns: [:email, :phone, :ssn],
-#   deletion_rate: 14.29
-# }
 ```
 
-### Advanced Configuration
+## Upgrading from 1.x
 
-```ruby
-class User < ApplicationRecord
-  include FF1::ActiveRecord
-  
-  # Per-column configuration
-  ff1_encrypt :email, 
-    mode: :reversible,
-    key: Rails.application.credentials.user_email_key,  # Custom key
-    radix: 256  # For text data
-  
-  ff1_encrypt :credit_card_number,
-    mode: :reversible, 
-    radix: 10   # For numeric data
-    
-  ff1_encrypt :sensitive_notes,
-    mode: :irreversible,  # Cannot be decrypted
-    radix: 256
-end
-```
+1. **Re-encrypt:** 2.0 output differs from 1.x output for the same key and input. Until 1.x data is re-encrypted, the ActiveRecord integration reads it as `"[ENCRYPTED]"`.
+2. **Read old values:** `FF1::Legacy::V1Cipher` decrypts 1.x values and cannot encrypt. 1.x stored string and text columns in text mode and numeric columns as digits:
 
-### Thread Safety
+   ```ruby
+   require 'ff1/legacy/v1_cipher'
 
-The ActiveRecord integration is thread-safe and caches cipher instances for performance:
+   old_cipher = FF1::Legacy::V1Cipher.new(key, 10)
+   new_cipher = FF1::Cipher.new(key, 10)
+   tweak = 'User:email'
 
-```ruby
-# Safe for concurrent access
-User.transaction do
-  User.create!(email: 'user1@example.com')
-  User.create!(email: 'user2@example.com')  
-end
-```
+   User.find_each do |user|
+     raw = user.read_attribute(:email)
+     next if raw.blank?
 
-### Performance Considerations
+     user.update_column(:email, new_cipher.encrypt_text(old_cipher.decrypt_text(raw, tweak), tweak))
+   end
+   ```
 
-1. **Cipher Caching**: Ciphers are cached per column configuration for performance
-2. **Bulk Operations**: Use `ff1_find_each` for processing large datasets
-3. **Indexing**: Encrypted data cannot be indexed for searching - plan accordingly
-4. **Query Performance**: Use the provided scopes which include proper indexes
+   Values written in 1.x `:irreversible` mode cannot be recovered and need no migration.
+3. **Short values:** inputs with fewer than one million possible values now raise, so 5-digit codes need padding or text mode.
+4. **Radix 37 to 255:** string input now needs an `alphabet:`.
+5. **Modes:** rename `:irreversible` to `:one_way`.
 
-### GDPR Compliance Features
-
-The ActiveRecord integration specifically supports GDPR requirements:
-
-1. **Right to be Forgotten**: `destroy` method irreversibly encrypts sensitive data
-2. **Data Minimization**: Only configured columns are encrypted
-3. **Audit Trail**: Soft delete maintains record for compliance tracking
-4. **Data Portability**: Reversible encryption allows data export when legally required
-
-### Troubleshooting
-
-#### Migration Issues
-If you encounter errors during migration generation, ensure you're running the correct commands:
+## Development
 
 ```bash
-# Generate configuration (run once)
-rails generate ff1:install
-
-# Generate migration for specific models
-rails generate ff1:install User Post Comment
-rails db:migrate
+bundle install
+bundle exec rspec
+RAILS_VERSION=8.1 bundle update activerecord railties && bundle exec rspec
 ```
 
-#### Stack Overflow on Destroy
-If you encounter "stack level too deep" errors when calling `destroy`, ensure your migration has been run and the `deleted_at` column exists:
-
-```ruby
-# Check if column exists
-User.column_names.include?('deleted_at')  # Should return true
-
-# If missing, run the migration
-rails generate ff1:install User
-rails db:migrate
-```
-
-#### Restoring Deleted Records
-Remember that irreversibly encrypted data cannot be recovered:
-
-```ruby
-# This will restore the record but encrypted data stays encrypted
-deleted_user = User.ff1_deleted.first
-deleted_user.ff1_restore
-
-# Reversible data might be recoverable if it was encrypted before deletion
-puts deleted_user.email  # May show original data or '[ENCRYPTED]'
-```
-
-### Requirements
-
-**Ruby Version:**
-* Ruby 3.2.0 or higher
-
-**Dependencies:**
-* ActiveRecord ~> 7.0 (for Rails integration)
-
-### Key Requirements
-
-The FF1 algorithm supports AES key lengths:
-* 128-bit keys (16 bytes)
-* 192-bit keys (24 bytes) 
-* 256-bit keys (32 bytes)
-
-```ruby
-# 128-bit key
-key_128 = SecureRandom.bytes(16)
-cipher_128 = FF1::Cipher.new(key_128, 10)
-
-# 256-bit key
-key_256 = SecureRandom.bytes(32)
-cipher_256 = FF1::Cipher.new(key_256, 10)
-```
-
-## Domain Size Requirements
-
-For security, the FF1 algorithm requires that `radix^length >= 100` . For better security, `radix^length >= 1,000,000` is recommended.
-
-Examples:
-* Decimal (radix 10): minimum 2 digits, recommended 7+ digits
-* Hexadecimal (radix 16): minimum 2 digits, recommended 5+ digits  
-* Binary (radix 2): minimum 7 bits, recommended 20+ bits
-
-## Error Handling
-
-The gem provides comprehensive error handling:
-
-```ruby
-begin
-  cipher = FF1::Cipher.new(key, 10)
-  result = cipher.encrypt("123")  # Too short
-rescue FF1::Error => e
-  puts "Encryption error: #{e.message}"
-end
-```
-
-Common errors:
-* `FF1::Error`: Base error class for all FF1-related errors
-* Invalid key length
-* Invalid radix (must be 2-65536)
-* Input too short or empty
-* Invalid characters for the specified radix
-* Domain size too small
-
-## Security Considerations
-
-1. **Key Management**: Use cryptographically secure random keys and protect them appropriately
-2. **Domain Size**: Ensure your domain size meets the minimum requirements (preferably >= 1,000,000)
-3. **Tweaks**: Use tweaks when possible for additional security
-4. **Input Validation**: The gem validates inputs, but ensure your data meets the requirements
-
-## Algorithm Details
-
-This implementation follows NIST SP 800-38G specification for the FF1 algorithm:
-* Uses 10 rounds of a Feistel network
-* Supports any radix from 2 to 65, 536
-* Uses AES as the underlying block cipher
-* Implements proper padding and round function as specified
-
-## Thread Safety
-
-The FF1:: Cipher instances are thread-safe for encryption and decryption operations. However, you should not modify the cipher instance (key, radix) from multiple threads simultaneously.
-
-## Changelog
-
-### Version 1.2.6+
-
-* **BREAKING CHANGE**: Simplified soft delete to use only `deleted_at` column
-* Removed `ff1_deleted` boolean column requirement  
-* Fixed "stack level too deep" error in destroy method
-* Updated all scopes to work with `deleted_at` timestamp only
-* Improved migration generator to create correct class names
-* Updated `ff1_deleted?` method to check `deleted_at.present?`
-* Enhanced restore functionality and documentation
-
-### Previous Versions
-
-* Added Rails/ActiveRecord integration
-* Added GDPR compliance features
-* Added text encryption support
-* Initial FF1 algorithm implementation
-
-## Contributing
-
-Bug reports and pull requests are welcome on GitHub.
-
-## License
-
-The gem is available as open source under the [MIT License](https://opensource.org/licenses/MIT).
+The suite runs all nine NIST FF1 sample vectors. CI tests Ruby 3.2 to 3.4 against Rails 7.1 to 8.1.
 
 ## References
 
-* [NIST SP 800-38G: Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption](https://csrc.nist.gov/publications/detail/sp/800-38g/final)
-* [Format-preserving encryption on Wikipedia](https://en.wikipedia.org/wiki/Format-preserving_encryption)
+- [NIST SP 800-38G](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf), Methods for Format-Preserving Encryption
+- [NIST SP 800-38G Revision 1, second public draft](https://csrc.nist.gov/pubs/sp/800/38/g/r1/2pd)
+
+## License
+
+MIT, see [LICENSE](LICENSE).

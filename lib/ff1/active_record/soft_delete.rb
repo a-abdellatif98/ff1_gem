@@ -2,7 +2,7 @@
 
 module FF1
   module ActiveRecord
-    # GDPR-compliant soft delete with irreversible encryption
+    # GDPR-compliant soft delete with one-way hashing
     module SoftDelete
       extend ActiveSupport::Concern if defined?(ActiveSupport::Concern)
 
@@ -11,10 +11,10 @@ module FF1
         alias_method :hard_destroy, :destroy
       end
 
-      # Soft delete with irreversible encryption for GDPR compliance
+      # Soft delete with one-way hashing for GDPR compliance
       #
       # Instead of actually deleting the record, this method:
-      # 1. Encrypts all configured columns with irreversible encryption
+      # 1. Encrypts all configured columns with one-way hashing
       # 2. Sets deleted_at timestamp
       # 3. Sets ff1_deleted flag to true
       # 4. Saves the record with encrypted sensitive data
@@ -30,13 +30,13 @@ module FF1
         end
       end
 
-      # Perform the actual soft delete with irreversible encryption
+      # Perform the actual soft delete with one-way hashing
       def ff1_soft_delete
         return false if ff1_deleted?
 
         transaction do
-          # First, irreversibly encrypt all configured columns
-          irreversibly_encrypt_all_columns
+          # First, one-way hash all configured columns
+          one_way_hash_all_columns
 
           # Set deletion metadata
           deleted_at_column = FF1::ActiveRecord.configuration.deleted_at_column
@@ -64,7 +64,7 @@ module FF1
       # Restore a soft-deleted record (if possible)
       #
       # Note: This only restores the deletion flags and timestamp.
-      # The irreversibly encrypted data cannot be recovered.
+      # The one-way hashed data cannot be recovered.
       #
       def ff1_restore
         return false unless ff1_deleted?
@@ -123,16 +123,16 @@ module FF1
       end
 
       # Irreversibly encrypt all configured columns
-      def irreversibly_encrypt_all_columns
+      def one_way_hash_all_columns
         ff1_config.each do |column, _config|
           current_value = read_attribute(column)
           next if current_value.nil? || current_value == ''
 
-          # Always use irreversible mode for soft delete
-          encrypted_value = encrypt_attribute_value(column, current_value, FF1::Modes::IRREVERSIBLE)
+          # Always use one-way mode for soft delete
+          encrypted_value = encrypt_attribute_value(column, current_value, FF1::Modes::ONE_WAY)
           write_attribute(column, encrypted_value) if encrypted_value
 
-          Rails.logger.info "FF1 irreversibly encrypted #{self.class.name}##{column} during soft delete" if defined?(Rails) && Rails.respond_to?(:logger)
+          Rails.logger.info "FF1 one-way hashed #{self.class.name}##{column} during soft delete" if defined?(Rails) && Rails.respond_to?(:logger)
         end
       end
 
@@ -145,7 +145,7 @@ module FF1
       end
 
       module ClassMethods
-        # Bulk soft delete with irreversible encryption
+        # Bulk soft delete with one-way hashing
         #
         # @param conditions [Hash] Conditions for records to soft delete
         # @return [Integer] Number of records soft deleted

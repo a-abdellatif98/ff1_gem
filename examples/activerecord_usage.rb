@@ -50,8 +50,8 @@ class User < ActiveRecord::Base
   # Encrypt email and phone with reversible encryption (can decrypt)
   ff1_encrypt :email, :phone, mode: :reversible
   
-  # Encrypt SSN with irreversible encryption (cannot decrypt - GDPR compliant)
-  ff1_encrypt :ssn, mode: :irreversible
+  # Store only a keyed one-way hash of the SSN (cannot be decrypted)
+  ff1_encrypt :ssn, mode: :one_way
   
   has_many :posts, dependent: :destroy
 end
@@ -81,7 +81,7 @@ user = User.create!(
 puts "✅ User created: #{user.name}"
 puts "   Email: #{user.email} (decrypted)"
 puts "   Phone: #{user.phone} (decrypted)" 
-puts "   SSN: #{user.ssn} (irreversible - shows placeholder)"
+puts "   SSN: #{user.ssn} (one-way - shows placeholder)"
 
 # 2. Show encrypted data in database
 puts "\n2. Data in database (encrypted):"
@@ -115,7 +115,7 @@ puts "\n5. GDPR-compliant soft delete..."
 puts "   Before deletion - email: #{user.email}"
 user.destroy
 
-puts "✅ User soft deleted with irreversible encryption"
+puts "✅ User soft deleted, encrypted columns replaced with one-way hashes"
 puts "   After deletion - email: #{user.email} (now shows [ENCRYPTED])"
 puts "   Deleted status: #{user.ff1_deleted?}"
 puts "   Deleted at: #{user.ff1_deleted_at}"
@@ -141,4 +141,4 @@ puts "   Email after restore: #{user.email} (still encrypted)"
 
 puts "\n🎉 Demo completed successfully!"
 puts "The FF1 ActiveRecord integration provides seamless encryption"
-puts "with GDPR compliance through irreversible soft deletion."
+puts "with soft deletion that replaces encrypted columns with one-way hashes."

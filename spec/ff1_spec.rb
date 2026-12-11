@@ -1,331 +1,286 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
+require 'securerandom'
+require 'ff1/legacy/v1_cipher'
 
-RSpec.describe FF1 do
-  it 'has a version number' do
-    expect(FF1::VERSION).not_to be nil
+RSpec.describe FF1::Cipher do
+  let(:key) { SecureRandom.bytes(32) }
+
+  # NIST FF1 samples 1-9 (FF1samples.pdf). The decimal tweak is the ASCII string "9876543210".
+  nist_key128 = '2B7E151628AED2A6ABF7158809CF4F3C'
+  nist_key192 = "#{nist_key128}EF4359D8D580AA4F"
+  nist_key256 = "#{nist_key192}7F036D6F04FC6A94"
+  decimal_tweak = '9876543210'
+  alpha_tweak = ['3737373770717273373737'].pack('H*')
+  nist_samples = [
+    [1, nist_key128, 10, '', '0123456789', '2433477484'],
+    [2, nist_key128, 10, decimal_tweak, '0123456789', '6124200773'],
+    [3, nist_key128, 36, alpha_tweak, '0123456789abcdefghi', 'a9tv40mll9kdu509eum'],
+    [4, nist_key192, 10, '', '0123456789', '2830668132'],
+    [5, nist_key192, 10, decimal_tweak, '0123456789', '2496655549'],
+    [6, nist_key192, 36, alpha_tweak, '0123456789abcdefghi', 'xbj3kv35jrawxv32ysr'],
+    [7, nist_key256, 10, '', '0123456789', '6657667009'],
+    [8, nist_key256, 10, decimal_tweak, '0123456789', '1001623463'],
+    [9, nist_key256, 36, alpha_tweak, '0123456789abcdefghi', 'xs8a0azh2avyalyzuwd']
+  ]
+
+  describe 'NIST SP 800-38G sample vectors' do
+    nist_samples.each do |number, hex_key, radix, tweak, plaintext, ciphertext|
+      it "matches sample #{number}" do
+        cipher = described_class.new([hex_key].pack('H*'), radix)
+        expect(cipher.encrypt(plaintext, tweak)).to eq(ciphertext)
+        expect(cipher.decrypt(ciphertext, tweak)).to eq(plaintext)
+      end
+    end
+
+    it 'matches sample 1 through the numerals API' do
+      cipher = described_class.new([nist_key128].pack('H*'), 10)
+      expect(cipher.encrypt_numerals([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])).to eq([2, 4, 3, 3, 4, 7, 7, 4, 8, 4])
+    end
   end
 
-  describe FF1::Cipher do
-    let(:key) { "\x2B\x7E\x15\x16\x28\xAE\xD2\xA6\xAB\xF7\x15\x88\x09\xCF\x4F\x3C" }
-    let(:cipher) { FF1::Cipher.new(key, 10) }
+  describe 'initialization' do
+    it 'accepts AES-128, AES-192 and AES-256 keys' do
+      [16, 24, 32].each { |size| expect { described_class.new(SecureRandom.bytes(size)) }.not_to raise_error }
+    end
 
-    describe '#initialize' do
-      it 'accepts a valid 128-bit key' do
-        expect { FF1::Cipher.new(key, 10) }.not_to raise_error
-      end
+    it 'rejects other key sizes and non-string keys' do
+      expect { described_class.new(SecureRandom.bytes(15)) }.to raise_error(FF1::Error, /key length/)
+      expect { described_class.new(nil) }.to raise_error(FF1::Error, /Key must be a String/)
+    end
 
-      it 'accepts a valid 192-bit key' do
-        key_192 = "\x2B" * 24
-        expect { FF1::Cipher.new(key_192, 10) }.not_to raise_error
-      end
-
-      it 'accepts a valid 256-bit key' do
-        key_256 = "\x2B" * 32
-        expect { FF1::Cipher.new(key_256, 10) }.not_to raise_error
-      end
-
-      it 'rejects invalid key lengths' do
-        invalid_key = "\x2B" * 15
-        expect do
-          FF1::Cipher.new(invalid_key, 10)
-        end.to raise_error(FF1::Error, 'Invalid key length - must be 16, 24, or 32 bytes')
-      end
-
-      it 'rejects invalid radix values' do
-        expect { FF1::Cipher.new(key, 1) }.to raise_error(FF1::Error, 'Invalid radix - must be between 2 and 65536')
-        expect do
-          FF1::Cipher.new(key, 65_537)
-        end.to raise_error(FF1::Error, 'Invalid radix - must be between 2 and 65536')
-      end
-
-      it 'accepts valid radix values' do
-        expect { FF1::Cipher.new(key, 2) }.not_to raise_error
-        expect { FF1::Cipher.new(key, 16) }.not_to raise_error
-        expect { FF1::Cipher.new(key, 65_536) }.not_to raise_error
+    it 'rejects a radix outside 2..65536' do
+      [1, 65_537, '10', nil].each do |radix|
+        expect { described_class.new(key, radix) }.to raise_error(FF1::Error, /Invalid radix/)
       end
     end
 
-    describe '#encrypt and #decrypt' do
-      it 'encrypts and decrypts correctly for numeric data' do
-        plaintext = '1234567890'
-        ciphertext = cipher.encrypt(plaintext)
+    it 'rejects unknown modes' do
+      expect { described_class.new(key, 10, :sometimes) }.to raise_error(FF1::Error, /Unknown mode/)
+    end
 
-        expect(ciphertext).not_to eq(plaintext)
-        expect(ciphertext.length).to eq(plaintext.length)
-        expect(cipher.decrypt(ciphertext)).to eq(plaintext)
-      end
+    it 'rejects an alphabet of the wrong size or with repeated characters' do
+      expect { described_class.new(key, 4, alphabet: 'abc') }.to raise_error(FF1::Error, /exactly 4/)
+      expect { described_class.new(key, 4, alphabet: 'abca') }.to raise_error(FF1::Error, /distinct/)
+    end
 
-      it 'preserves the format of the data' do
-        plaintext = '9876543210'
-        ciphertext = cipher.encrypt(plaintext)
+    it 'is frozen, so one instance can be shared' do
+      expect(described_class.new(key)).to be_frozen
+    end
 
-        expect(ciphertext.length).to eq(plaintext.length)
-        ciphertext.each_char do |char|
-          expect(char).to match(/[0-9]/)
-        end
-      end
+    it 'does not keep a reference to the caller key string' do
+      raw = SecureRandom.bytes(32)
+      cipher = described_class.new(raw.dup, 10)
+      expected = cipher.encrypt('1234567890')
+      expect(described_class.new(raw, 10).encrypt('1234567890')).to eq(expected)
+    end
+  end
 
-      it 'produces different ciphertext for different plaintexts' do
-        plaintext1 = '1234567890'
-        plaintext2 = '0987654321'
+  describe 'reversible mode' do
+    subject(:cipher) { described_class.new(key, 10) }
 
-        ciphertext1 = cipher.encrypt(plaintext1)
-        ciphertext2 = cipher.encrypt(plaintext2)
-
-        expect(ciphertext1).not_to eq(ciphertext2)
-      end
-
-      it 'works with tweaks' do
-        plaintext = '1234567890'
-        tweak = 'test'
-
-        ciphertext_with_tweak = cipher.encrypt(plaintext, tweak)
-        ciphertext_without_tweak = cipher.encrypt(plaintext)
-
-        expect(ciphertext_with_tweak).not_to eq(ciphertext_without_tweak)
-        expect(cipher.decrypt(ciphertext_with_tweak, tweak)).to eq(plaintext)
-      end
-
-      it 'handles hexadecimal data with radix 16' do
-        hex_cipher = FF1::Cipher.new(key, 16)
-        plaintext = 'ABCDEF123456'
-
-        ciphertext = hex_cipher.encrypt(plaintext)
-        expect(hex_cipher.decrypt(ciphertext)).to eq(plaintext)
-
-        ciphertext.each_char do |char|
-          expect(char).to match(/[0-9A-F]/)
-        end
-      end
-
-      it 'raises error for input too short' do
-        expect { cipher.encrypt('1') }.to raise_error(FF1::Error, 'Input length must be at least 2')
-      end
-
-      it 'raises error for empty input' do
-        expect { cipher.encrypt('') }.to raise_error(FF1::Error, 'Input cannot be empty')
-      end
-
-      it 'raises error for nil input' do
-        expect { cipher.encrypt(nil) }.to raise_error(FF1::Error, 'Input cannot be nil')
-      end
-
-      it 'raises error for invalid characters' do
-        expect { cipher.encrypt('12A4') }.to raise_error(FF1::Error, /Invalid character/)
-      end
-
-      it 'raises error for domain too small' do
-        # Create a cipher with radix 2 and input "10" -> 2^2 = 4 < 100
-        binary_cipher = FF1::Cipher.new(key, 2)
-        short_plaintext = '10'
-        expect { binary_cipher.encrypt(short_plaintext) }.to raise_error(FF1::Error, /Domain size too small/)
-      end
-
-      it 'handles minimum valid domain size' do
-        plaintext = '12345' # 10^5 = 100,000 > 100
-        ciphertext = cipher.encrypt(plaintext)
-        expect(cipher.decrypt(ciphertext)).to eq(plaintext)
+    it 'round-trips and preserves length' do
+      ['000000', '1234567890', '4111111111111111', '9' * 64].each do |plaintext|
+        encrypted = cipher.encrypt(plaintext)
+        expect(encrypted.length).to eq(plaintext.length)
+        expect(encrypted).to match(/\A\d+\z/)
+        expect(cipher.decrypt(encrypted)).to eq(plaintext)
       end
     end
 
-    describe 'consistency tests' do
-      it 'encryption is deterministic' do
-        plaintext = '1234567890'
+    it 'is deterministic for the same key and tweak' do
+      expect(cipher.encrypt('1234567890', 't')).to eq(cipher.encrypt('1234567890', 't'))
+    end
 
-        ciphertext1 = cipher.encrypt(plaintext)
-        ciphertext2 = cipher.encrypt(plaintext)
+    it 'changes output when the tweak or key changes' do
+      base = cipher.encrypt('1234567890', 'a')
+      expect(cipher.encrypt('1234567890', 'b')).not_to eq(base)
+      expect(described_class.new(SecureRandom.bytes(32)).encrypt('1234567890', 'a')).not_to eq(base)
+    end
 
-        expect(ciphertext1).to eq(ciphertext2)
-      end
+    it 'needs the same tweak to decrypt' do
+      encrypted = cipher.encrypt('1234567890', 'a')
+      expect(cipher.decrypt(encrypted, 'b')).not_to eq('1234567890')
+    end
 
-      it 'decryption is deterministic' do
-        plaintext = '1234567890'
-        ciphertext = cipher.encrypt(plaintext)
+    it 'enforces the one million minimum domain size' do
+      expect { cipher.encrypt('12345') }.to raise_error(FF1::Error, /Domain size too small/)
+      expect(cipher.decrypt(cipher.encrypt('123456'))).to eq('123456')
+    end
 
-        decrypted1 = cipher.decrypt(ciphertext)
-        decrypted2 = cipher.decrypt(ciphertext)
+    it 'rejects characters outside the alphabet' do
+      expect { cipher.encrypt('12345-6789') }.to raise_error(FF1::Error, /Invalid character "-"/)
+    end
 
-        expect(decrypted1).to eq(decrypted2)
-        expect(decrypted1).to eq(plaintext)
-      end
+    it 'rejects nil, non-string input and non-string tweaks' do
+      expect { cipher.encrypt(nil) }.to raise_error(FF1::Error, /nil/)
+      expect { cipher.encrypt(1_234_567) }.to raise_error(FF1::Error, /String/)
+      expect { cipher.encrypt('1234567', nil) }.to raise_error(FF1::Error, /Tweak must be a String/)
+    end
 
-      it 'handles various input lengths' do
-        %w[123 1234 12345 123456 1234567 12345678 123456789 1234567890].each do |plaintext|
-          next if plaintext.length < 3 # Skip too short inputs
-
-          ciphertext = cipher.encrypt(plaintext)
-          decrypted = cipher.decrypt(ciphertext)
-
-          expect(decrypted).to eq(plaintext), "Failed for input: #{plaintext}"
-          expect(ciphertext.length).to eq(plaintext.length), "Length mismatch for: #{plaintext}"
+    it 'round-trips random inputs across radixes and lengths' do
+      [2, 8, 10, 16, 26, 36].each do |radix|
+        radix_cipher = described_class.new(key, radix)
+        min_length = (Math.log(FF1::Cipher::MIN_DOMAIN_SIZE) / Math.log(radix)).ceil
+        [min_length, min_length + 1, 33, 100].each do |length|
+          numerals = Array.new(length) { rand(radix) }
+          encrypted = radix_cipher.encrypt_numerals(numerals, 'tweak')
+          expect(encrypted.length).to eq(length)
+          expect(radix_cipher.decrypt_numerals(encrypted, 'tweak')).to eq(numerals)
         end
       end
     end
+  end
 
-    describe 'different radix support' do
-      it 'works with radix 2 (binary)' do
-        binary_cipher = FF1::Cipher.new(key, 2)
-        # NOTE: For radix 2, we need longer inputs to meet domain size requirements
-        # 2^7 = 128 > 100
-        plaintext = '1010101'
+  describe 'letter case and alphabets' do
+    it 'keeps lowercase input lowercase and uppercase input uppercase' do
+      cipher = described_class.new(key, 16)
+      lower = cipher.encrypt('deadbeef')
+      upper = cipher.encrypt('DEADBEEF')
+      expect(lower).to match(/\A[0-9a-f]{8}\z/)
+      expect(upper).to eq(lower.upcase)
+      expect(cipher.decrypt(upper)).to eq('DEADBEEF')
+    end
 
-        ciphertext = binary_cipher.encrypt(plaintext)
-        expect(binary_cipher.decrypt(ciphertext)).to eq(plaintext)
+    it 'rejects mixed case with the default alphabet' do
+      expect { described_class.new(key, 36).encrypt('AbC123') }.to raise_error(FF1::Error, /mixes upper and lower/)
+    end
 
-        ciphertext.each_char do |char|
-          expect(char).to match(/[01]/)
-        end
-      end
+    it 'uses a custom alphabet exactly, case included' do
+      alphabet = [*'0'..'9', *'a'..'z', *'A'..'Z'].join
+      cipher = described_class.new(key, 62, alphabet: alphabet)
+      encrypted = cipher.encrypt('AbC123xyz')
+      expect(encrypted).to match(/\A[0-9a-zA-Z]{9}\z/)
+      expect(cipher.decrypt(encrypted)).to eq('AbC123xyz')
+    end
 
-      it 'works with radix 36' do
-        alpha_cipher = FF1::Cipher.new(key, 36)
-        # For testing, we'll use a simple numeric string that fits within radix 36
+    it 'asks for an alphabet when the radix is above 36' do
+      expect { described_class.new(key, 62).encrypt('abc123') }.to raise_error(FF1::Error, /needs an alphabet/)
+    end
 
-        # Convert to proper format for radix 36 (0-9, then continue with character codes)
-        # For simplicity in this test, we'll just use numbers
-        plaintext = '123456'
+    it 'supports radix up to 65536 through the numerals API' do
+      cipher = described_class.new(key, 65_536)
+      numerals = [0, 65_535, 300, 7, 12_345]
+      expect(cipher.decrypt_numerals(cipher.encrypt_numerals(numerals))).to eq(numerals)
+    end
 
-        ciphertext = alpha_cipher.encrypt(plaintext)
-        expect(alpha_cipher.decrypt(ciphertext)).to eq(plaintext)
+    it 'rejects numerals outside the radix' do
+      expect { described_class.new(key, 10).encrypt_numerals([1, 2, 3, 4, 5, 10]) }
+        .to raise_error(FF1::Error, /0\.\.\.10/)
+    end
+  end
+
+  describe 'text mode' do
+    subject(:cipher) { described_class.new(key, 10) }
+
+    it 'round-trips UTF-8 text of any length' do
+      ['a', 'ab', 'abc', 'hello world', 'héllo 世界 👋', "trailing\u0000\u0000", 'x' * 500].each do |text|
+        encrypted = cipher.encrypt_text(text, 'tweak')
+        expect(encrypted).to match(%r{\A[A-Za-z0-9+/]+=*\z})
+        expect(cipher.decrypt_text(encrypted, 'tweak')).to eq(text)
       end
     end
 
-    describe 'text encryption support' do
-      it 'encrypts and decrypts simple text' do
-        text = 'Hello, World!'
-        encrypted = cipher.encrypt_text(text)
-        decrypted = cipher.decrypt_text(encrypted)
-
-        expect(decrypted).to eq(text)
-        expect(encrypted).not_to eq(text)
-        expect(encrypted).to match(%r{\A[A-Za-z0-9+/]+=*\z}) # base64 format
-      end
-
-      it 'handles text with special characters' do
-        text = "Special chars: !@#$%^&*()_+={[}]|\\:;\"'<,>.?/~`"
-        encrypted = cipher.encrypt_text(text)
-        decrypted = cipher.decrypt_text(encrypted)
-
-        expect(decrypted).to eq(text)
-      end
-
-      it 'handles Unicode text including emojis' do
-        text = 'Unicode: Héllo Wörld! 🌍🚀💻🔐'
-        encrypted = cipher.encrypt_text(text)
-        decrypted = cipher.decrypt_text(encrypted)
-
-        expect(decrypted).to eq(text)
-      end
-
-      it 'handles long text' do
-        text = 'This is a very long piece of text that contains multiple sentences and should test the ability of the FF1 cipher to handle large text inputs while maintaining all the security properties of format-preserving encryption. ' * 10
-        encrypted = cipher.encrypt_text(text)
-        decrypted = cipher.decrypt_text(encrypted)
-
-        expect(decrypted).to eq(text)
-        expect(text.length).to be > 1000 # Ensure it's actually long
-      end
-
-      it 'works with tweaks for text' do
-        text = 'Secret message'
-        tweak = 'context_123'
-
-        encrypted_with_tweak = cipher.encrypt_text(text, tweak)
-        encrypted_without_tweak = cipher.encrypt_text(text)
-
-        expect(encrypted_with_tweak).not_to eq(encrypted_without_tweak)
-        expect(cipher.decrypt_text(encrypted_with_tweak, tweak)).to eq(text)
-      end
-
-      it 'handles minimum length text (single character)' do
-        text = 'A'
-        encrypted = cipher.encrypt_text(text)
-        decrypted = cipher.decrypt_text(encrypted)
-
-        expect(decrypted).to eq(text)
-      end
-
-      it 'handles empty text edge case' do
-        expect { cipher.encrypt_text('') }.to raise_error(FF1::Error, 'Text cannot be empty')
-        expect { cipher.encrypt_text(nil) }.to raise_error(FF1::Error, 'Text cannot be nil')
-      end
-
-      it 'handles invalid base64 in decrypt_text' do
-        invalid_b64 = 'not-valid-base64!'
-        expect { cipher.decrypt_text(invalid_b64) }.to raise_error(FF1::Error, /Invalid base64/)
-      end
-
-      it 'text encryption is deterministic' do
-        text = 'Deterministic test'
-
-        encrypted1 = cipher.encrypt_text(text)
-        encrypted2 = cipher.encrypt_text(text)
-
-        expect(encrypted1).to eq(encrypted2)
-      end
-
-      it 'produces different ciphertext for different texts' do
-        text1 = 'First message'
-        text2 = 'Second message'
-
-        encrypted1 = cipher.encrypt_text(text1)
-        encrypted2 = cipher.encrypt_text(text2)
-
-        expect(encrypted1).not_to eq(encrypted2)
-      end
-
-      context 'with irreversible mode' do
-        let(:irreversible_cipher) { FF1::Cipher.new(key, 10, FF1::Modes::IRREVERSIBLE) }
-
-        it 'encrypts text in irreversible mode' do
-          text = 'Sensitive data to be deleted'
-          encrypted = irreversible_cipher.encrypt_text(text)
-
-          expect(encrypted).not_to eq(text)
-          expect(encrypted).to match(%r{\A[A-Za-z0-9+/]+=*\z}) # base64 format
-        end
-
-        it 'prevents decryption in irreversible mode' do
-          text = 'Cannot decrypt this'
-          encrypted = irreversible_cipher.encrypt_text(text)
-
-          expect { irreversible_cipher.decrypt_text(encrypted) }.to raise_error(
-            FF1::Error, 'Cannot decrypt text in irreversible mode - data is permanently transformed'
-          )
-        end
-
-        it 'produces consistent ciphertext for same plaintext in irreversible mode' do
-          text = 'Consistent irreversible'
-
-          encrypted1 = irreversible_cipher.encrypt_text(text)
-          encrypted2 = irreversible_cipher.encrypt_text(text)
-
-          expect(encrypted1).to eq(encrypted2)
-        end
-      end
-
-      context 'with different UTF-8 encodings' do
-        it 'handles text with different UTF-8 byte sequences' do
-          # Test various UTF-8 characters
-          texts = [
-            'ASCII only',
-            'Latin-1: café résumé',
-            'Cyrillic: Привет мир',
-            'Asian: 你好世界 こんにちは 안녕하세요',
-            'Math symbols: ∑∞≠±×÷',
-            'Emojis: 👋🌟💫✨🎉',
-            'Mixed: Hello 世界! 🌍'
-          ]
-
-          texts.each do |text|
-            encrypted = cipher.encrypt_text(text)
-            decrypted = cipher.decrypt_text(encrypted)
-            expect(decrypted).to eq(text), "Failed for text: #{text}"
-          end
-        end
-      end
+    it 'does not leave plaintext readable in long texts' do
+      text = 'Patient: Jane Doe, diagnosis: type 2 diabetes, account 1234567890, notes follow here.'
+      raw = cipher.encrypt_text(text).unpack1('m0')
+      same_positions = text.bytes.zip(raw.bytes).count { |left, right| left == right }
+      expect(same_positions).to be < 8
+      expect(raw).not_to include('Jane Doe')
+      expect(raw).not_to include('1234567890')
     end
+
+    it 'changes every part of the output when one byte changes' do
+      first = cipher.encrypt_text('a' * 100).unpack1('m0').bytes
+      second = cipher.encrypt_text("#{'a' * 99}b").unpack1('m0').bytes
+      expect(first.zip(second).count { |left, right| left == right }).to be < 8
+    end
+
+    it 'rejects nil, empty and invalid UTF-8 text' do
+      expect { cipher.encrypt_text(nil) }.to raise_error(FF1::Error, /nil/)
+      expect { cipher.encrypt_text('') }.to raise_error(FF1::Error, /empty/)
+      expect { cipher.encrypt_text("\xFF\xFE".b) }.to raise_error(FF1::Error, /UTF-8/)
+    end
+
+    it 'rejects corrupted ciphertext' do
+      expect { cipher.decrypt_text('not base64!') }.to raise_error(FF1::Error, /base64/)
+      unpadded = described_class.new(key, 256).encrypt_numerals([1, 2, 3]).pack('C*')
+      expect { cipher.decrypt_text([unpadded].pack('m0')) }.to raise_error(FF1::Error, /padding/)
+    end
+  end
+
+  describe 'one-way mode' do
+    subject(:cipher) { described_class.new(key, 10, FF1::Modes::ONE_WAY) }
+
+    it 'keeps the format and is deterministic' do
+      output = cipher.encrypt('4111111111111111', 'card')
+      expect(output).to match(/\A\d{16}\z/)
+      expect(cipher.encrypt('4111111111111111', 'card')).to eq(output)
+      expect(cipher.encrypt('4111111111111111', 'other')).not_to eq(output)
+    end
+
+    it 'differs from reversible output and cannot be decrypted' do
+      reversible = described_class.new(key, 10)
+      expect(cipher.encrypt('1234567890')).not_to eq(reversible.encrypt('1234567890'))
+      expect { cipher.decrypt('1234567890') }.to raise_error(FF1::Error, /one-way/)
+      expect { cipher.decrypt_text('abcd') }.to raise_error(FF1::Error, /one-way/)
+      expect { cipher.decrypt_numerals([1, 2, 3, 4, 5, 6]) }.to raise_error(FF1::Error, /one-way/)
+    end
+
+    it 'hashes text into Base64 deterministically' do
+      expect(cipher.encrypt_text('jane@example.com')).to eq(cipher.encrypt_text('jane@example.com'))
+    end
+
+    it 'reports its mode' do
+      expect(cipher).to be_one_way
+      expect(cipher).to be_irreversible
+      expect(cipher).not_to be_reversible
+    end
+
+    it 'still accepts the deprecated :irreversible name, warning once' do
+      FF1::Modes.instance_variable_set(:@irreversible_warned, false)
+      expect(FF1::Modes).to receive(:warn).once.with(/deprecated/)
+      2.times { expect(described_class.new(key, 10, :irreversible).mode).to eq(:one_way) }
+    end
+  end
+
+  describe 'thread safety' do
+    it 'gives the same results when one instance is shared by many threads' do
+      cipher = described_class.new(key, 10)
+      one_way = described_class.new(key, 10, :one_way)
+      expected = [cipher.encrypt('1234567890'), cipher.encrypt_text('hello there'), one_way.encrypt('1234567890')]
+
+      results = Array.new(8) do
+        Thread.new do
+          Array.new(25) { [cipher.encrypt('1234567890'), cipher.encrypt_text('hello there'), one_way.encrypt('1234567890')] }
+        end
+      end.flat_map(&:value)
+
+      expect(results.uniq).to eq([expected])
+    end
+  end
+end
+
+RSpec.describe FF1::Legacy::V1Cipher do
+  # Produced by ff1 1.2.12 with this key, to keep the upgrade path tested.
+  let(:key) { ['2B7E151628AED2A6ABF7158809CF4F3C'].pack('H*') }
+
+  it 'decrypts 1.x digit ciphertext' do
+    expect(described_class.new(key, 10).decrypt('4841999724627525', 'User:card')).to eq('4111111111111111')
+  end
+
+  it 'decrypts 1.x alphanumeric ciphertext' do
+    expect(described_class.new(key, 36).decrypt('C1V7ZTKZ')).to eq('AB12CD34')
+  end
+
+  it 'decrypts 1.x text ciphertext' do
+    cipher = described_class.new(key, 10)
+    expect(cipher.decrypt_text('XSyx8LwtFsC8kpJPxxDZNQ==', 'User:email')).to eq('jane@example.com')
+    expect(cipher.decrypt_text('rpYl3ppq')).to eq('héllo')
+  end
+
+  it 'has no encrypt method' do
+    expect(described_class.new(key)).not_to respond_to(:encrypt)
   end
 end
