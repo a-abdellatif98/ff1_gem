@@ -15,7 +15,7 @@ Format-preserving encryption turns a 16-digit card number into another 16-digit 
 gem 'ff1', '~> 2.0'
 ```
 
-Requires Ruby 3.2 or newer. The ActiveRecord integration supports Rails 7.1 to 8.1.
+Requires Ruby 3.2 or newer and is tested up to Ruby 4.0. The ActiveRecord integration supports Rails 7.1 to 8.1.
 
 ## Usage
 
@@ -39,11 +39,14 @@ Encryption is deterministic: the same key, tweak and plaintext always give the s
 | --- | --- |
 | Digits | `FF1::Cipher.new(key, 10)` |
 | Hex, keeping the input's letter case | `FF1::Cipher.new(key, 16)` |
+| Hex, always uppercase | `FF1::Cipher.new(key, 16, letter_case: :upper)` |
 | Lowercase or uppercase alphanumerics | `FF1::Cipher.new(key, 36)` |
 | Mixed-case alphanumerics | `FF1::Cipher.new(key, 62, alphabet: [*'0'..'9', *'a'..'z', *'A'..'Z'].join)` |
 | Any radix up to 65536 | `cipher.encrypt_numerals([...])` with integers in `0...radix` |
 
-Up to radix 36 the default alphabet is `0-9` then `a-z`. Input may be all lowercase or all uppercase, and the output keeps that case. Above 36, pass an `alphabet:` or use the numerals API.
+Up to radix 36 the default alphabet is `0-9` then `a-z`. Above 36, pass an `alphabet:` or use the numerals API.
+
+By default (`letter_case: :auto`) input may be all lowercase or all uppercase, and the output copies that case. A value with no letters, such as `84290115`, has no case to copy, so it comes back lowercase. If your data is always uppercase, pass `letter_case: :upper` and every output is uppercase, including decrypts of all-digit ciphertext. `letter_case: :lower` does the same for lowercase. Both accept input in either case.
 
 ### Minimum input length
 
@@ -112,7 +115,7 @@ user.email        # => "jane@example.com"
 user.card_number  # => "4111111111111111"
 ```
 
-The tweak for each column is `"ModelName:column"`. Each column takes `mode:`, `key:`, `radix:` and `alphabet:`. Columns without a `mode:` use `config.default_mode`.
+The tweak for each column is `"ModelName:column"`. Each column takes `mode:`, `key:`, `radix:`, `alphabet:` and `letter_case:`. Columns without a `mode:` use `config.default_mode`.
 
 ### Soft delete
 
@@ -164,7 +167,7 @@ bundle exec rspec
 RAILS_VERSION=8.1 bundle update activerecord railties && bundle exec rspec
 ```
 
-The suite runs all nine NIST FF1 sample vectors. CI tests Ruby 3.2 to 3.4 against Rails 7.1 to 8.1.
+The suite runs all nine NIST FF1 sample vectors. CI tests Ruby 3.2 to 4.0 against Rails 7.1 to 8.1.
 
 ## References
 

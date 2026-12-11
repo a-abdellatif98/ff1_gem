@@ -5,7 +5,18 @@ All notable changes to the FF1 gem will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), 
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0] - Unreleased
+## [2.1.0] - Unreleased
+
+### Added
+
+* `letter_case:` option on `FF1::Cipher` and `ff1_encrypt`. `:upper` or `:lower` fixes the output's case. The default, `:auto`, copies the input's case as before.
+* CI on Ruby 4.0.
+
+### Fixed
+
+* With the default `letter_case: :auto`, an all-digit hex or base-36 ciphertext decrypted to lowercase even when the plaintext was uppercase, because the ciphertext had no letters to copy the case from. Use `letter_case: :upper` for uppercase data. A test that hit this on about 1 run in 40 now uses a fixed key and covers the case directly.
+
+## [2.0.0] - 2026-12-11
 
 Versions 1.0.0 to 1.2.12 did not implement FF1 correctly. Upgrade and re-encrypt existing data, see "Upgrading from 1.x" in the README.
 
