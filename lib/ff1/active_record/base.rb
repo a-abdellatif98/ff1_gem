@@ -26,10 +26,12 @@ module FF1
 
         raise FF1::Error, "No encryption key provided for column #{column}" unless key
 
-        cache_key = [self.class.name, column, mode, key.hash, radix, config[:alphabet]].join(':')
+        cache_key = [self.class.name, column, mode, key.hash, radix, config[:alphabet], config[:letter_case]].join(':')
 
         # Ciphers are immutable, so one cached instance is safe to share between threads.
-        Base::CIPHER_CACHE[cache_key] ||= FF1::Cipher.new(key, radix, mode, alphabet: config[:alphabet])
+        Base::CIPHER_CACHE[cache_key] ||= FF1::Cipher.new(
+          key, radix, mode, alphabet: config[:alphabet], letter_case: config[:letter_case] || :auto
+        )
       end
 
       # Numeric columns use radix 10; other columns go through text mode, which ignores the radix.

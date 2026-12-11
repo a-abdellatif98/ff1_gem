@@ -31,6 +31,7 @@ ActiveRecord::Schema.define do
     t.string :phone
     t.string :ssn
     t.string :account_number
+    t.string :device_id
     t.datetime :deleted_at
     t.boolean :ff1_deleted, default: false
     t.timestamps
@@ -53,6 +54,7 @@ class User < ActiveRecord::Base
   ff1_encrypt :email, :phone, mode: :reversible
   ff1_encrypt :ssn, mode: :one_way
   ff1_encrypt :account_number, radix: 10
+  ff1_encrypt :device_id, radix: 16, letter_case: :upper
   
   has_many :posts, dependent: :destroy
 end
@@ -88,6 +90,7 @@ RSpec.describe FF1::ActiveRecord do
           t.string :phone
           t.string :ssn
           t.string :account_number
+          t.string :device_id
           t.datetime :deleted_at
           t.boolean :ff1_deleted, default: false
           t.timestamps
@@ -208,6 +211,17 @@ RSpec.describe FF1::ActiveRecord do
       expect(raw_user['account_number']).to match(/\A\d{16}\z/)
       expect(raw_user['account_number']).not_to eq('4111111111111111')
       expect(User.find(user.id).account_number).to eq('4111111111111111')
+    end
+
+    it 'returns the configured letter case for hex columns' do
+      ids = Array.new(50) { SecureRandom.hex(6).upcase }
+      users = ids.map { |id| User.create!(name: 'Device Owner', device_id: id) }
+
+      users.zip(ids).each do |user, id|
+        raw_user = User.connection.select_one("SELECT * FROM users WHERE id = #{user.id}")
+        expect(raw_user['device_id']).to match(/\A[0-9A-F]{12}\z/)
+        expect(User.find(user.id).device_id).to eq(id)
+      end
     end
 
     it 'handles nil and empty values' do
