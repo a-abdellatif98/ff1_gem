@@ -169,6 +169,13 @@ RAILS_VERSION=8.1 bundle update activerecord railties && bundle exec rspec
 
 The suite runs all nine NIST FF1 sample vectors. CI tests Ruby 3.2 to 4.0 against Rails 7.1 to 8.1.
 
+`spec/ff1_property_spec.rb` also runs thousands of random round trips: AES-128, 192 and 256 keys, radix 2 to 65536, lengths from the minimum domain size up, random tweaks, every mode, letter case, custom alphabets and UTF-8 text. Each run picks a new seed and prints it with any failure:
+
+```bash
+FF1_SEED=1234 bundle exec rspec spec/ff1_property_spec.rb             # replay a failure
+FF1_PROPERTY_CASES=20000 bundle exec rspec spec/ff1_property_spec.rb  # run more cases
+```
+
 ## References
 
 - [NIST SP 800-38G](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf), Methods for Format-Preserving Encryption
