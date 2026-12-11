@@ -54,7 +54,7 @@ puts "Match: #{hex_data == decrypted_hex}"
 # Example 4: Different Input Lengths
 puts "\n4. Various Input Lengths"
 puts '-' * 40
-test_inputs = %w[12345 1234567890 123456789012345]
+test_inputs = %w[123456 1234567890 123456789012345]
 
 test_inputs.each do |input|
   encrypted = cipher.encrypt(input)
@@ -66,9 +66,9 @@ end
 puts "\n5. Error Handling Examples"
 puts '-' * 40
 
-# Too short input
+# Too short input: radix**length must be at least one million
 begin
-  cipher.encrypt('1')
+  cipher.encrypt('12345')
 rescue FF1::Error => e
   puts "Short input error: #{e.message}"
 end
@@ -88,7 +88,7 @@ rescue FF1::Error => e
   puts "Invalid key error: #{e.message}"
 end
 
-# Example 6: Text Encryption (NEW FEATURE)
+# Example 6: Text Encryption (Base64 output, not format preserving)
 puts "\n6. Text Encryption Examples"
 puts '-' * 40
 
@@ -137,19 +137,19 @@ puts "Encrypted: #{encrypted_with_tweak}"
 puts "Decrypted: '#{decrypted_with_tweak}'"
 puts "Match: #{secret_message == decrypted_with_tweak}"
 
-# Demonstrate irreversible mode for text
-puts "\n7. Irreversible Text Encryption (GDPR Compliance)"
+# One-way mode: a keyed hash in the same format, which cannot be decrypted
+puts "\n7. One-way Mode"
 puts '-' * 40
 
-irreversible_cipher = FF1::Cipher.new(key, 10, FF1::Modes::IRREVERSIBLE)
-sensitive_text = 'Personal data that needs to be securely deleted: John Doe, SSN: 123-45-6789'
-irreversible_encrypted = irreversible_cipher.encrypt_text(sensitive_text)
+one_way_cipher = FF1::Cipher.new(key, 10, FF1::Modes::ONE_WAY)
+card_hash = one_way_cipher.encrypt('4111111111111111', 'card')
 
-puts "Original sensitive text: '#{sensitive_text}'"
-puts "Irreversibly encrypted:  #{irreversible_encrypted}"
-puts "Cannot decrypt: #{irreversible_cipher.irreversible?}"
+puts "Card number:      4111111111111111"
+puts "One-way value:    #{card_hash}"
+puts "Same input again: #{one_way_cipher.encrypt('4111111111111111', 'card')}"
+puts "Can decrypt: #{one_way_cipher.reversible?}"
 
 # This would raise an error:
-# irreversible_cipher.decrypt_text(irreversible_encrypted)
+# one_way_cipher.decrypt(card_hash, 'card')
 
 puts "\nAll examples completed successfully!"

@@ -16,8 +16,8 @@ FF1::ActiveRecord.configure do |config|
   config.global_key = SecureRandom.bytes(32) if Rails.env.development? || Rails.env.test?
 
   # Default encryption mode for all models
-  # :reversible - can decrypt data (default)
-  # :irreversible - cannot decrypt data (for GDPR compliance)
+  # :reversible - FF1 encryption, can be decrypted with the key (default)
+  # :one_way     - keyed one-way hash in the same format, cannot be decrypted
   config.default_mode = FF1::Modes::REVERSIBLE
 
   # Column names for soft delete functionality
@@ -37,17 +37,17 @@ end
 #   # Encrypt email and phone with reversible encryption
 #   ff1_encrypt :email, :phone, mode: :reversible
 #   
-#   # Encrypt SSN with irreversible encryption
-#   ff1_encrypt :ssn, mode: :irreversible
+#   # Store only a keyed one-way hash of the SSN
+#   ff1_encrypt :ssn, mode: :one_way
 # end
 #
 # Usage:
 #   user = User.create(email: 'user@example.com', ssn: '123-45-6789')
 #   puts user.email  # Automatically decrypted for reversible columns
-#   puts user.ssn    # Shows "[ENCRYPTED]" for irreversible columns
+#   puts user.ssn    # Shows "[ENCRYPTED]" for one-way columns
 #   
 #   # GDPR compliant deletion
-#   user.destroy     # Soft deletes with irreversible encryption
+#   user.destroy     # Soft deletes and replaces encrypted columns with one-way hashes
 #   
 #   # Query scopes
 #   User.ff1_active    # Non-deleted users

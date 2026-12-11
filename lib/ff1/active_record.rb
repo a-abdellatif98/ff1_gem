@@ -16,7 +16,7 @@ module FF1
   #     include FF1::ActiveRecord
   #     
   #     ff1_encrypt :email, :phone, mode: :reversible
-  #     ff1_encrypt :ssn, mode: :irreversible  
+  #     ff1_encrypt :ssn, mode: :one_way
   #   end
   #
   module ActiveRecord
@@ -31,13 +31,14 @@ module FF1
 
     # Configuration for FF1 ActiveRecord integration
     class Configuration
-      attr_accessor :global_key, :default_mode, :deleted_at_column, :ff1_deleted_column
+      attr_accessor :global_key, :default_mode, :deleted_at_column, :ff1_deleted_column, :hide_deleted_by_default
 
       def initialize
         @global_key = nil
         @default_mode = FF1::Modes::REVERSIBLE
         @deleted_at_column = :deleted_at
         @ff1_deleted_column = :ff1_deleted
+        @hide_deleted_by_default = true
       end
     end
 
@@ -54,21 +55,25 @@ module FF1
       # Configure columns for FF1 encryption
       #
       # @param columns [Array<Symbol>] Column names to encrypt
-      # @param mode [Symbol] Encryption mode (:reversible or :irreversible)
+      # @param mode [Symbol] :reversible or :one_way (defaults to configuration.default_mode)
       # @param key [String] Encryption key (optional, uses global key if not provided)
-      # @param radix [Integer] Radix for encryption (default: 10 for numeric, 256 for text)
+      # @param radix [Integer] Radix for format-preserving encryption of string columns.
+      #   Without radix or alphabet, string and text columns use text mode (Base64 output).
+      # @param alphabet [String] Characters of the radix, e.g. for mixed-case alphanumerics
       #
-      def ff1_encrypt(*columns, mode: FF1::Modes::REVERSIBLE, key: nil, radix: nil)
+      def ff1_encrypt(*columns, mode: nil, key: nil, radix: nil, alphabet: nil)
         options = columns.extract_options!
-        mode = options[:mode] || mode
+        mode = FF1::Modes.normalize(options[:mode] || mode || FF1::ActiveRecord.configuration.default_mode)
         key = options[:key] || key
-        radix = options[:radix] || radix
+        alphabet = options[:alphabet] || alphabet
+        radix = options[:radix] || radix || alphabet&.length
 
         columns.each do |column|
           ff1_encrypted_columns[column] = {
             mode: mode,
             key: key,
-            radix: radix
+            radix: radix,
+            alphabet: alphabet
           }
         end
 

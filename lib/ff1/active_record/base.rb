@@ -26,23 +26,26 @@ module FF1
 
         raise FF1::Error, "No encryption key provided for column #{column}" unless key
 
-        cache_key = "#{self.class.name}:#{column}:#{mode}:#{key.hash}:#{radix}"
+        cache_key = [self.class.name, column, mode, key.hash, radix, config[:alphabet]].join(':')
 
-        Base::CIPHER_CACHE[cache_key] ||= FF1::Cipher.new(key, radix, mode)
+        # Ciphers are immutable, so one cached instance is safe to share between threads.
+        Base::CIPHER_CACHE[cache_key] ||= FF1::Cipher.new(key, radix, mode, alphabet: config[:alphabet])
       end
 
-      # Determine appropriate radix for a column based on its type
+      # Numeric columns use radix 10; other columns go through text mode, which ignores the radix.
       def determine_radix_for_column(column)
         column_type = self.class.columns_hash[column.to_s]&.type
-        
-        case column_type
-        when :integer, :bigint, :decimal
-          10  # Numeric columns use base 10
-        when :string, :text
-          256 # Text columns use base 256 for full UTF-8 support
-        else
-          256 # Default to text mode for unknown types
-        end
+        %i[integer bigint decimal].include?(column_type) ? 10 : FF1::Cipher::TEXT_RADIX
+      end
+
+      # String and text columns use text mode unless an alphabet or a radix other than 256
+      # asks for format-preserving output (radix 256 meant text mode in 1.x and still does).
+      def ff1_text_mode?(column)
+        config = ff1_config[column.to_sym]
+        return false if config[:alphabet]
+        return false if config[:radix] && config[:radix] != FF1::Cipher::TEXT_RADIX
+
+        %i[string text].include?(self.class.columns_hash[column.to_s]&.type)
       end
 
       # Generate a tweak for encryption based on model and column

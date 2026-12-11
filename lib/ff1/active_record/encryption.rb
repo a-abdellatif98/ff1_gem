@@ -77,13 +77,13 @@ module FF1
         config = ff1_config[column.to_sym]
         decrypted_var = "@ff1_decrypted_#{column}"
         
-        # If in irreversible mode, always return placeholder
-        if config[:mode] == FF1::Modes::IRREVERSIBLE
+        # One-way columns cannot be decrypted, so readers get a placeholder
+        if FF1::Modes.one_way?(config[:mode])
           instance_variable_set(decrypted_var, "[ENCRYPTED]")
           return "[ENCRYPTED]"
         end
 
-        # If record is soft-deleted, all data should be treated as irreversible
+        # Soft-deleted records hold one-way values only
         if ff1_deleted?
           instance_variable_set(decrypted_var, "[ENCRYPTED]")
           return "[ENCRYPTED]"
@@ -100,7 +100,7 @@ module FF1
           cipher = get_cipher_for_column(column, FF1::Modes::REVERSIBLE)
           tweak = generate_tweak_for_column(column)
           
-          decrypted_value = if text_column?(column)
+          decrypted_value = if ff1_text_mode?(column)
                               cipher.decrypt_text(encrypted_value, tweak)
                             else
                               cipher.decrypt(encrypted_value, tweak)
@@ -110,7 +110,7 @@ module FF1
           instance_variable_set(decrypted_var, decrypted_value)
           decrypted_value
         rescue FF1::Error => e
-          # If decryption fails (possibly due to irreversible encryption), return placeholder
+          # Values that cannot be decrypted (one-way, or written by ff1 1.x) read as a placeholder
           instance_variable_set(decrypted_var, "[ENCRYPTED]")
           "[ENCRYPTED]"
         end
@@ -147,7 +147,7 @@ module FF1
           cipher = get_cipher_for_column(column, mode)
           tweak = generate_tweak_for_column(column)
 
-          if text_column?(column)
+          if ff1_text_mode?(column)
             cipher.encrypt_text(value.to_s, tweak)
           else
             cipher.encrypt(value.to_s, tweak)
@@ -157,11 +157,6 @@ module FF1
         end
       end
 
-      # Check if a column is a text-based column
-      def text_column?(column)
-        column_type = self.class.columns_hash[column.to_s]&.type
-        [:string, :text].include?(column_type)
-      end
     end
   end
 end
