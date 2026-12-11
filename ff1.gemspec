@@ -8,12 +8,11 @@ Gem::Specification.new do |spec|
   spec.authors       = ['Ahmed Abdellatif']
   spec.email         = ['ahmed.abdelatife@gmail.com']
 
-  spec.summary       = 'NIST-compliant FF1 Format Preserving Encryption with dual-mode operation and full text support'
+  spec.summary       = 'FF1 format-preserving encryption (NIST SP 800-38G) for Ruby and ActiveRecord'
   spec.description   = <<~DESC
-    A Ruby implementation of the FF1 Format Preserving Encryption algorithm from NIST SP 800-38G.
-    Features dual-mode operation: reversible encryption for active data and irreversible encryption#{' '}
-    for GDPR compliance and secure data deletion while maintaining format and relationships.
-    Now includes full UTF-8 text encryption support for arbitrary strings while preserving FF1 security properties.
+    FF1 format-preserving encryption as specified in NIST SP 800-38G, tested against all nine
+    NIST sample vectors. Encrypts digits, alphanumerics or any alphabet into values of the same
+    length and format. Also offers a keyed one-way mode and an optional ActiveRecord integration.
   DESC
 
   spec.homepage      = 'https://github.com/a-abdellatif98/ff1_gem'
@@ -21,7 +20,7 @@ Gem::Specification.new do |spec|
 
   spec.metadata = {
     'bug_tracker_uri' => 'https://github.com/a-abdellatif98/ff1_gem/issues',
-    'changelog_uri' => 'https://github.com/a-abdellatif98/ff1/ff1_gem/main/CHANGELOG.md',
+    'changelog_uri' => 'https://github.com/a-abdellatif98/ff1_gem/blob/main/CHANGELOG.md',
     'documentation_uri' => 'https://github.com/a-abdellatif98/ff1_gem/blob/main/README.md',
     'homepage_uri' => 'https://github.com/a-abdellatif98/ff1_gem',
     'source_code_uri' => 'https://github.com/a-abdellatif98/ff1_gem'
@@ -29,14 +28,10 @@ Gem::Specification.new do |spec|
 
   spec.files = Dir[
     'lib/**/*',
-    'spec/**/*',
     'examples/**/*',
     'README.md',
     'LICENSE',
-    'CHANGELOG.md',
-    'IMPLEMENTATION.md',
-    'DEMO.md',
-    'DUAL_MODE.md'
+    'CHANGELOG.md'
   ]
 
   spec.bindir        = 'exe'
@@ -46,12 +41,12 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = '>= 3.2.0'
 
   # Runtime dependencies
-  spec.add_dependency 'activerecord', '~> 7.0'
+  spec.add_dependency 'activerecord', '>= 7.1', '< 9'
 
   # Development dependencies
   spec.add_development_dependency 'rake', '~> 13.0'
   spec.add_development_dependency 'rspec', '~> 3.0'
   spec.add_development_dependency 'rubocop', '~> 1.0'
-  spec.add_development_dependency 'sqlite3', '~> 2.1'
-  spec.add_development_dependency 'railties', '~> 7.0'
+  spec.add_development_dependency 'railties', '>= 7.1', '< 9'
+  spec.add_development_dependency 'sqlite3', '>= 1.4'
 end

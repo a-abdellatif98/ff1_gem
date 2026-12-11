@@ -11,11 +11,15 @@ on:
 
 jobs:
   test:
-    name: Test
+    name: Ruby ${{ matrix.ruby-version }} / Rails ${{ matrix.rails-version }}
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        ruby-version: ['3.2', '3.3']
+        ruby-version: ['3.2', '3.3', '3.4']
+        rails-version: ['7.1', '7.2', '8.0', '8.1']
+    env:
+      RAILS_VERSION: ${{ matrix.rails-version }}
 
     steps:
     - uses: actions/checkout@v4
@@ -26,13 +30,10 @@ jobs:
         bundler-cache: false
 
     - name: Install dependencies
-      run: |
-        gem install bundler
-        bundle install --jobs 4 --retry 3
+      run: bundle install --jobs 4 --retry 3
 
-    - name: Run core tests
-      run: |
-        bundle exec rspec spec/ff1_spec.rb spec/ff1_active_record_spec.rb --format=documentation
+    - name: Run tests
+      run: bundle exec rspec --format=documentation
 
   build:
     name: Build + Publish
@@ -48,7 +49,7 @@ jobs:
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '3.2'
+        ruby-version: '3.3'
         bundler-cache: false
 
     - name: Install dependencies
