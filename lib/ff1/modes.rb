@@ -1,30 +1,47 @@
 # frozen_string_literal: true
 
 module FF1
-  # FF1 Encryption Modes
-  #
-  # Provides two distinct modes of operation for different security requirements:
-  # - Reversible: Standard encryption that can be decrypted
-  # - Irreversible: Secure "deletion" while maintaining data relationships
-  #
+  # Operating modes for FF1::Cipher.
   module Modes
-    # Normal reversible encryption mode
-    #
-    # - Can decrypt back to original plaintext
-    # - Use for active business data that needs to be accessed
-    # - Standard FF1 algorithm implementation
-    # - Perfect for payment processing, customer service, reporting
-    #
+    # Standard FF1 format-preserving encryption: deterministic and decryptable with the key.
     REVERSIBLE = :reversible
 
-    # Irreversible encryption mode
-    #
-    # - Cannot decrypt back to original (mathematically impossible)
-    # - Maintains format and data relationships
-    # - Use for GDPR "right to be forgotten" compliance
-    # - Perfect for secure data deletion, employee termination, account closure
-    # - Even with the key, original data cannot be recovered
-    #
+    # Keyed one-way hash into the same format (HMAC-SHA256 based pseudonymization).
+    # It cannot be decrypted, but it is NOT anonymization: whoever holds the key can
+    # recompute outputs for guessed inputs, and distinct inputs can map to the same output.
+    ONE_WAY = :one_way
+
+    # Deprecated name for ONE_WAY, kept so 1.x configuration still loads.
     IRREVERSIBLE = :irreversible
+
+    DEPRECATION_MESSAGE = 'FF1: mode :irreversible is deprecated, use :one_way (FF1::Modes::ONE_WAY). ' \
+                          'It is a keyed one-way hash, see the README section "One-way mode".'
+
+    class << self
+      def normalize(mode)
+        case mode&.to_sym
+        when REVERSIBLE then REVERSIBLE
+        when ONE_WAY then ONE_WAY
+        when IRREVERSIBLE
+          warn_irreversible_deprecated
+          ONE_WAY
+        else
+          raise FF1::Error, "Unknown mode #{mode.inspect}, expected :reversible or :one_way"
+        end
+      end
+
+      def one_way?(mode)
+        normalize(mode) == ONE_WAY
+      end
+
+      private
+
+      def warn_irreversible_deprecated
+        return if @irreversible_warned
+
+        @irreversible_warned = true
+        warn(DEPRECATION_MESSAGE)
+      end
+    end
   end
 end
