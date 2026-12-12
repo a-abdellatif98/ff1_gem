@@ -160,6 +160,30 @@ User.ff1_purge_deleted(older_than: 2.years)
 User.ff1_stats
 ```
 
+### With Rails' `encrypts`
+
+If you already use ActiveRecord::Encryption, pass `FF1::Encryptor` as the encryptor and keep Rails' keys, `encrypts` API and queries:
+
+```ruby
+class Customer < ApplicationRecord
+  encrypts :card_number, deterministic: true,
+                         encryptor: FF1::Encryptor.new(radix: 10, tweak: 'customers.card_number')
+  encrypts :iban, deterministic: true,
+                  encryptor: FF1::Encryptor.new(radix: 36, letter_case: :upper, tweak: 'customers.iban')
+end
+
+Customer.create!(card_number: '4111111111111111')
+Customer.find_by(card_number: '4111111111111111') # works, FF1 is deterministic
+```
+
+`FF1::Encryptor.new` takes `radix:`, `alphabet:`, `letter_case:` and `tweak:`. Give each column its own tweak, so the same value stored in two columns doesn't encrypt to the same thing. The key comes from Rails' key provider, the deterministic key when `deterministic: true`.
+
+FF1 can't tell a wrong key or a plaintext value from real ciphertext, so three Rails features don't apply:
+
+* Key rotation with several keys, and envelope encryption. `FF1::Encryptor` raises a configuration error instead of guessing. To rotate, re-encrypt the column.
+* `support_unencrypted_data` and `previous:` schemes. To encrypt existing plaintext, assign each value again: `record.card_number = record.card_number_before_type_cast; record.save!`.
+* `encrypted_attribute?` only checks that the stored value has the right format.
+
 ## Upgrading from 1.x
 
 1. **Re-encrypt:** 2.0 output differs from 1.x output for the same key and input. Until 1.x data is re-encrypted, the ActiveRecord integration reads it as `"[ENCRYPTED]"`.
