@@ -214,10 +214,13 @@ FF1 can't tell a wrong key or a plaintext value from real ciphertext, so three R
 ```bash
 bundle install
 bundle exec rspec
+bundle exec rspec spec_rails   # boots a real Rails app
 RAILS_VERSION=8.1 bundle update activerecord railties && bundle exec rspec
 ```
 
 The suite runs all nine NIST FF1 sample vectors. CI tests Ruby 3.2 to 4.0 against Rails 7.1 to 8.1.
+
+`spec_rails/` boots a Rails application with the initializer that `rails generate ff1:install` writes, then tests `ff1_encrypt` and `FF1::Encryptor` with Rails' own encryption config, queries, validations and attribute filtering, and runs the generated migration. It runs in its own process because it owns the database connection.
 
 `spec/ff1_property_spec.rb` also runs thousands of random round trips: AES-128, 192 and 256 keys, radix 2 to 65536, lengths from the minimum domain size up, random tweaks, every mode, letter case, custom alphabets and UTF-8 text. Each run picks a new seed and prints it with any failure:
 
