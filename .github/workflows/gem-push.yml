@@ -35,6 +35,9 @@ jobs:
     - name: Run tests
       run: bundle exec rspec --format=documentation
 
+    - name: Run Rails app tests
+      run: bundle exec rspec spec_rails --format=documentation
+
   build:
     name: Build + Publish
     needs: test
