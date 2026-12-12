@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-12
+
 ### Added
 
 * `FF1::Encryptor`, an encryptor for Rails' `encrypts`, so ActiveRecord::Encryption can store format-preserving FF1 ciphertext with Rails' own keys. It rejects key providers with several keys and envelope encryption, since FF1 cannot tell which key encrypted a value.
