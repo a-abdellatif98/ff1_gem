@@ -4,6 +4,7 @@ require_relative 'active_record/base'
 require_relative 'active_record/encryption'  
 require_relative 'active_record/soft_delete'
 require_relative 'active_record/scopes'
+require_relative 'encryptor'
 
 module FF1
   # ActiveRecord integration for FF1 Format Preserving Encryption
