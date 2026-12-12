@@ -1,6 +1,11 @@
 # ff1
 
 [![Gem Version](https://badge.fury.io/rb/ff1.svg)](https://rubygems.org/gems/ff1)
+[![CI](https://github.com/a-abdellatif98/ff1_gem/actions/workflows/gem-push.yml/badge.svg?branch=main)](https://github.com/a-abdellatif98/ff1_gem/actions/workflows/gem-push.yml)
+[![Ruby](https://img.shields.io/badge/ruby-3.2%20to%204.0-CC342D)](#installation)
+[![Rails](https://img.shields.io/badge/rails-7.1%20to%208.1-D30001)](#installation)
+[![NIST FF1 vectors](https://img.shields.io/badge/NIST%20FF1%20vectors-9%2F9%20pass-2ea44f)](#development)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![SkillShield](https://skillshield.io/api/v1/badge/0d63fa59b4b42b70.svg)](https://skillshield.io/report/0d63fa59b4b42b70)
 
 FF1 format-preserving encryption for Ruby, as specified in [NIST SP 800-38G](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf), with an optional ActiveRecord integration.
