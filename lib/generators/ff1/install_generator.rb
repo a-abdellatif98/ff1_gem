@@ -15,6 +15,8 @@ module FF1
       include Rails::Generators::Migration
       include Rails::Generators::Actions
       source_root File.expand_path('templates', __dir__)
+      # Without this Rails derives "f_f1:install" from the class name and `rails generate ff1:install` fails.
+      namespace 'ff1:install'
 
       argument :models, type: :array, default: [], banner: "model1 model2"
       
@@ -56,7 +58,7 @@ module FF1
       def generate_model_migration(model_name)
         model_class_name = model_name.camelize
         @table_name = model_name.underscore.pluralize
-        @migration_version = defined?(ActiveRecord::Migration.current_version) ? ActiveRecord::Migration.current_version : '8.0'
+        @migration_version = ::ActiveRecord::Migration.current_version
         migration_name = "add_ff1_columns_to_#{@table_name}"
 
         # Check if model exists

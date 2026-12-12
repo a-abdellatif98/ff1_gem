@@ -9,8 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.2.0] - 2026-12-12
 
+### Fixed
+
+* `rails generate ff1:install` could not find the generator, because Rails derived the namespace `f_f1:install` from the class name.
+* The generated migration always used `ActiveRecord::Migration[8.0]`, which fails on Rails 7.1 and 7.2. It now uses the running Rails version.
+
 ### Added
 
+* A test suite in `spec_rails/` that boots a real Rails app, runs the install generator and its migration, and tests both integrations there. It replaces the generator specs that were always skipped.
 * `FF1::Encryptor`, an encryptor for Rails' `encrypts`, so ActiveRecord::Encryption can store format-preserving FF1 ciphertext with Rails' own keys. It rejects key providers with several keys and envelope encryption, since FF1 cannot tell which key encrypted a value.
 * Randomized round-trip tests over keys, radixes, lengths, tweaks, modes, letter case, alphabets and UTF-8 text, with a printed seed to replay failures.
 
