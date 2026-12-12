@@ -14,6 +14,27 @@ Format-preserving encryption turns a 16-digit card number into another 16-digit 
 
 > **Upgrading from 1.x:** versions 1.0.0 to 1.2.12 did not implement FF1 correctly, and their `encrypt_text` left most of a long text readable. Please upgrade to 2.0 and re-encrypt existing data. See [Upgrading from 1.x](#upgrading-from-1x).
 
+## Why ff1
+
+Use it when an encrypted value has to look like the original: a card number column that must stay 16 digits, a phone column with a length check, or a staging copy of production where every ID must stay valid in shape.
+
+```ruby
+class Customer < ApplicationRecord
+  include FF1::ActiveRecord
+
+  ff1_encrypt :card_number, :phone, radix: 10
+  ff1_encrypt :iban, radix: 36, letter_case: :upper
+end
+
+Customer.create!(card_number: '4111111111111111', phone: '201001234567', iban: 'DE89370400440532013000')
+# Stored in the database (random key):
+#   card_number  "3101323517270850"        16 digits
+#   phone        "374633632432"            12 digits
+#   iban         "UBK1DWMC6D2JBMR6MT0XHP"  22 uppercase letters and digits
+```
+
+Column types, database length checks and systems that read the raw table keep working. Check digits such as Luhn or the IBAN checksum do not survive encryption, so validate those before saving.
+
 ## Installation
 
 ```ruby
