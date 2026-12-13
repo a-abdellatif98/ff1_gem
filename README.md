@@ -1,6 +1,6 @@
 # ff1
 
-[![Gem Version](https://badge.fury.io/rb/ff1.svg)](https://rubygems.org/gems/ff1)
+[![Gem Version](https://img.shields.io/gem/v/ff1)](https://rubygems.org/gems/ff1)
 [![CI](https://github.com/a-abdellatif98/ff1_gem/actions/workflows/gem-push.yml/badge.svg?branch=main)](https://github.com/a-abdellatif98/ff1_gem/actions/workflows/gem-push.yml)
 [![Ruby](https://img.shields.io/badge/ruby-3.2%20to%204.0-CC342D)](#installation)
 [![Rails](https://img.shields.io/badge/rails-7.1%20to%208.1-D30001)](#installation)
