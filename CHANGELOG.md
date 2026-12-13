@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Destroying a record loaded with `select` that left out encrypted columns returned `true` but kept them decryptable. The missing columns are now loaded and hashed before the soft delete is saved.
+- Changing a decrypted string in place (`user.email << '.uk'`) and saving dropped the change. A value that was read and then changed is now encrypted on save; values that were only read are still left alone.
+
 ## [2.3.2] - 2026-12-13
 
 ### Fixed

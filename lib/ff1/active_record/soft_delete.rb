@@ -37,6 +37,8 @@ module FF1
         transaction do
           # Drop pending writes first, or before_save would re-encrypt them reversibly over the hashes
           clear_ff1_decrypted_cache
+          # A record loaded with select may lack encrypted columns; load them so none is left reversible
+          reload if ff1_config.each_key.any? { |column| !has_attribute?(column) }
           one_way_hash_all_columns
 
           # Set deletion metadata
