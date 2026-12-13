@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Cross-check spec: 600 random cases from capitalone/fpe, an independent Go FF1 implementation, across AES-128/192/256 and eight radixes. The Go generator lives in `spec/fixtures/generators/capitalone_ff1`.
+
 ## [2.3.0] - 2026-12-13
 
 ### Added
