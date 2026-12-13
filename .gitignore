@@ -1,0 +1,11 @@
+# Built gems: CI builds its own, and a stray one must never be published
+*.gem
+/pkg/
+
+/.bundle/
+/vendor/bundle/
+/coverage/
+/tmp/
+/spec/examples.txt
+/.rspec_status
+.DS_Store
