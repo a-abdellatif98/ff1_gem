@@ -5,7 +5,7 @@ require 'spec_helper'
 # Randomized round-trip checks. Every run picks a seed and prints it with any failure.
 # Reproduce one with: FF1_SEED=<seed> bundle exec rspec spec/ff1_property_spec.rb
 # Run more cases with: FF1_PROPERTY_CASES=20000 bundle exec rspec spec/ff1_property_spec.rb
-RSpec.describe 'FF1::Cipher randomized round trips' do
+RSpec.describe 'Randomized round trips' do
   seed = Integer(ENV.fetch('FF1_SEED', Random.new_seed.to_s))
   cases = Integer(ENV.fetch('FF1_PROPERTY_CASES', '2000'))
 
@@ -173,6 +173,77 @@ RSpec.describe 'FF1::Cipher randomized round trips' do
       check('range', seed, details, hashed.all? { |digit| digit.between?(0, radix - 1) }, true)
       check('determinism', seed, details, FF1::Cipher.new(key, radix, :one_way).encrypt_numerals(numerals, tweak), hashed)
       check('decrypt refused', seed, details, (cipher.decrypt_numerals(hashed, tweak) rescue :refused), :refused)
+    end
+  end
+
+  describe FF1::FF31Cipher do
+    def random_ff31_length(rng, radix, cipher)
+      shortest = min_length(radix)
+      rng.rand < 0.3 ? [shortest, cipher.max_length].sample(random: rng) : rng.rand(shortest..cipher.max_length)
+    end
+
+    it 'round-trips numerals for random keys, radixes, lengths and tweaks' do
+      cases.times do |index|
+        radix = random_radix(rng, edge_radixes)
+        key = random_key(rng, key_sizes)
+        cipher = FF1::FF31Cipher.new(key, radix)
+        length = random_ff31_length(rng, radix, cipher)
+        tweak = rng.bytes(FF1::FF31Cipher::TWEAK_BYTES)
+        numerals = Array.new(length) { rng.rand(radix) }
+        details = { case: index, key_bits: key.bytesize * 8, radix: radix, length: length, tweak: tweak.unpack1('H*') }
+
+        encrypted = cipher.encrypt_numerals(numerals, tweak)
+        check('length', seed, details, encrypted.length, length)
+        check('range', seed, details, encrypted.all? { |digit| digit.between?(0, radix - 1) }, true)
+        check('determinism', seed, details, cipher.encrypt_numerals(numerals, tweak), encrypted)
+        check('round trip', seed, details, cipher.decrypt_numerals(encrypted, tweak), numerals)
+        check('fresh instance', seed, details, FF1::FF31Cipher.new(key, radix).decrypt_numerals(encrypted, tweak), numerals)
+      end
+    end
+
+    it 'rejects one numeral past the maximum length or below the minimum domain size' do
+      (cases / 10).times do |index|
+        radix = random_radix(rng, edge_radixes)
+        cipher = FF1::FF31Cipher.new(random_key(rng, key_sizes), radix)
+        tweak = rng.bytes(FF1::FF31Cipher::TWEAK_BYTES)
+        details = { case: index, radix: radix, max_length: cipher.max_length }
+        lengths = { 'at most' => cipher.max_length + 1, 'Domain size too small' => min_length(radix) - 1 }
+
+        lengths.each do |message, length|
+          next if length < FF1::FF31Cipher::MIN_LENGTH
+
+          error = begin
+            cipher.encrypt_numerals(Array.new(length, 0), tweak)
+            nil
+          rescue FF1::Error => e
+            e.message
+          end
+          check(message, seed, details.merge(length: length), error&.include?(message), true)
+        end
+      end
+    end
+
+    it 'round-trips strings with random custom alphabets and default-alphabet letter cases' do
+      (cases / 2).times do |index|
+        if rng.rand < 0.5
+          radix = rng.rand(2..printable.length)
+          options = { alphabet: printable.sample(radix, random: rng).join }
+          alphabet = options[:alphabet]
+        else
+          radix = rng.rand(2..36)
+          options = { letter_case: %i[lower upper].sample(random: rng) }
+          alphabet = FF1::Cipher::DEFAULT_ALPHABET[0, radix]
+        end
+        cipher = FF1::FF31Cipher.new(random_key(rng, key_sizes), radix, **options)
+        plaintext = Array.new(random_ff31_length(rng, radix, cipher)) { alphabet[rng.rand(radix)] }.join
+        tweak = rng.bytes(FF1::FF31Cipher::TWEAK_BYTES)
+        details = { case: index, radix: radix, options: options, plaintext: plaintext, tweak: tweak.unpack1('H*') }
+
+        encrypted = cipher.encrypt(plaintext, tweak)
+        expected = options[:letter_case] == :upper ? plaintext.upcase : plaintext
+        check('length', seed, details, encrypted.length, plaintext.length)
+        check('round trip', seed, details, cipher.decrypt(encrypted, tweak), expected)
+      end
     end
   end
 end

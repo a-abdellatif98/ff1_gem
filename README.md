@@ -5,10 +5,11 @@
 [![Ruby](https://img.shields.io/badge/ruby-3.2%20to%204.0-CC342D)](#installation)
 [![Rails](https://img.shields.io/badge/rails-7.1%20to%208.1-D30001)](#installation)
 [![NIST FF1 vectors](https://img.shields.io/badge/NIST%20FF1%20vectors-9%2F9%20pass-2ea44f)](#development)
+[![NIST FF3-1 vectors](https://img.shields.io/badge/NIST%20FF3--1%20vectors-450%2F450%20pass-2ea44f)](#development)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![SkillShield](https://skillshield.io/api/v1/badge/0d63fa59b4b42b70.svg)](https://skillshield.io/report/0d63fa59b4b42b70)
 
-FF1 format-preserving encryption for Ruby, as specified in [NIST SP 800-38G](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf), with an optional ActiveRecord integration.
+FF1 format-preserving encryption for Ruby, as specified in [NIST SP 800-38G](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf), with an optional ActiveRecord integration. It also implements [FF3-1](#ff3-1) for systems that already use it.
 
 Format-preserving encryption turns a 16-digit card number into another 16-digit number, or a hex ID into another hex ID of the same length. Existing columns, validations and downstream systems keep working.
 
@@ -114,6 +115,26 @@ In 1.x this mode was called `:irreversible`. That name still works in 2.0 and pr
 
 `FF1::Cipher` instances are frozen and keep no state between calls, so one instance can be shared across Puma or Sidekiq threads.
 
+### FF3-1
+
+`FF1::FF31Cipher` implements FF3-1 from the [initial public draft of SP 800-38G Revision 1](https://csrc.nist.gov/pubs/sp/800/38/g/r1/ipd), with the same string and numeral API as `FF1::Cipher`:
+
+```ruby
+cipher = FF1::FF31Cipher.new(key, 10)
+tweak = ['D8E7920AFA330A'].pack('H*') # exactly 7 bytes
+token = cipher.encrypt('4111111111111111', tweak)
+cipher.decrypt(token, tweak) # => "4111111111111111"
+```
+
+**Use FF1 for new data.** The [second public draft of Revision 1](https://csrc.nist.gov/pubs/sp/800/38/g/r1/2pd) (February 2025) removes FF3-1 after Beyne's attack on its tweak schedule, and NIST's ACVP test server dropped FF3-1 in its December 2026 release. FF3-1 is here to read and write data shared with systems that already use it.
+
+Limits:
+
+- **Tweak:** exactly 7 bytes (56 bits). The default is all zeros; give each column its own tweak.
+- **Length:** at least the same one million values as FF1, and at most `2 * floor(log_radix(2**96))` characters: 56 digits for radix 10, 36 for radix 36, 12 for radix 65536. `cipher.max_length` returns it.
+- **Interoperability:** keys and tweaks are raw bytes, so decode hex with `[hex].pack('H*')`. The alphabet must list the numerals in the same order as the other system's, as in `alphabet: [*'0'..'9', *'A'..'Z', *'a'..'z', '+', '/'].join` for NIST's radix 64 vectors.
+- **Not included:** one-way mode, text mode, `ff1_encrypt` and `FF1::Encryptor` stay FF1 only.
+
 ## ActiveRecord integration
 
 ```bash
@@ -218,11 +239,11 @@ bundle exec rspec spec_rails   # boots a real Rails app
 RAILS_VERSION=8.1 bundle update activerecord railties && bundle exec rspec
 ```
 
-The suite runs all nine NIST FF1 sample vectors. CI tests Ruby 3.2 to 4.0 against Rails 7.1 to 8.1.
+The suite runs all nine NIST FF1 sample vectors and all 450 FF3-1 vectors from NIST's ACVP server (`spec/fixtures/ff3_1_nist_acvp.json`, taken from [usnistgov/ACVP-Server](https://github.com/usnistgov/ACVP-Server) release v1.1.0.29). CI tests Ruby 3.2 to 4.0 against Rails 7.1 to 8.1.
 
 `spec_rails/` boots a Rails application with the initializer that `rails generate ff1:install` writes, then tests `ff1_encrypt` and `FF1::Encryptor` with Rails' own encryption config, queries, validations and attribute filtering, and runs the generated migration. It runs in its own process because it owns the database connection.
 
-`spec/ff1_property_spec.rb` also runs thousands of random round trips: AES-128, 192 and 256 keys, radix 2 to 65536, lengths from the minimum domain size up, random tweaks, every mode, letter case, custom alphabets and UTF-8 text. Each run picks a new seed and prints it with any failure:
+`spec/ff1_property_spec.rb` also runs thousands of random round trips: AES-128, 192 and 256 keys, radix 2 to 65536, lengths from the minimum domain size up, random tweaks, every mode, letter case, custom alphabets and UTF-8 text, for both FF1 and FF3-1. Each run picks a new seed and prints it with any failure:
 
 ```bash
 FF1_SEED=1234 bundle exec rspec spec/ff1_property_spec.rb             # replay a failure
@@ -232,6 +253,7 @@ FF1_PROPERTY_CASES=20000 bundle exec rspec spec/ff1_property_spec.rb  # run more
 ## References
 
 - [NIST SP 800-38G](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf), Methods for Format-Preserving Encryption
+- [NIST SP 800-38G Revision 1, initial public draft](https://csrc.nist.gov/pubs/sp/800/38/g/r1/ipd), which specifies FF3-1
 - [NIST SP 800-38G Revision 1, second public draft](https://csrc.nist.gov/pubs/sp/800/38/g/r1/2pd)
 
 ## License
