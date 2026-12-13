@@ -68,9 +68,18 @@ jobs:
         bundle install
 
     - name: Build gem
+      env:
+        TAG: ${{ inputs.tag || github.ref_name }}
       run: |
-        gem build ff1.gemspec
-        echo "GEM_FILE=$(ls ff1-*.gem | head -1)" >> $GITHUB_ENV
+        VERSION=$(ruby -r ./lib/ff1/version -e 'print FF1::VERSION')
+        if [[ "$TAG" == v* && "$TAG" != "v$VERSION" ]]; then
+          echo "::error::Tag $TAG does not match FF1::VERSION $VERSION"
+          exit 1
+        fi
+        GEM_FILE="ff1-$VERSION.gem"
+        rm -f ff1-*.gem
+        gem build ff1.gemspec --output "$GEM_FILE"
+        echo "GEM_FILE=$GEM_FILE" >> $GITHUB_ENV
 
     - name: Publish to RubyGems
       if: startsWith(github.ref, 'refs/tags/v')
