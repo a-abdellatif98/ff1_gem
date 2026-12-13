@@ -62,11 +62,12 @@ module FF1
         end
       end
 
-      # Clear cached decrypted values after save
+      # Clear pending writes and read caches after save
       def clear_ff1_decrypted_cache
-        ff1_config.keys.each do |column|
-          decrypted_var = "@ff1_decrypted_#{column}"
-          remove_instance_variable(decrypted_var) if instance_variable_defined?(decrypted_var)
+        ff1_config.each_key do |column|
+          ["@ff1_decrypted_#{column}", "@ff1_read_#{column}"].each do |var|
+            remove_instance_variable(var) if instance_variable_defined?(var)
+          end
         end
       end
 
@@ -75,22 +76,14 @@ module FF1
         return nil unless ff1_config.key?(column.to_sym)
 
         config = ff1_config[column.to_sym]
-        decrypted_var = "@ff1_decrypted_#{column}"
-        
-        # One-way columns cannot be decrypted, so readers get a placeholder
-        if FF1::Modes.one_way?(config[:mode])
-          instance_variable_set(decrypted_var, "[ENCRYPTED]")
-          return "[ENCRYPTED]"
-        end
+        # A pending write (@ff1_decrypted_) is encrypted on save; a read (@ff1_read_) never is
+        pending_var = "@ff1_decrypted_#{column}"
+        read_var = "@ff1_read_#{column}"
+        # One-way columns and soft-deleted records cannot be decrypted, so readers get a placeholder
+        return '[ENCRYPTED]' if FF1::Modes.one_way?(config[:mode]) || ff1_deleted?
 
-        # Soft-deleted records hold one-way values only
-        if ff1_deleted?
-          instance_variable_set(decrypted_var, "[ENCRYPTED]")
-          return "[ENCRYPTED]"
-        end
-
-        # Return cached decrypted value if available (only for reversible columns)
-        return instance_variable_get(decrypted_var) if instance_variable_defined?(decrypted_var)
+        return instance_variable_get(pending_var) if instance_variable_defined?(pending_var)
+        return instance_variable_get(read_var) if instance_variable_defined?(read_var)
 
         encrypted_value = read_attribute(column)
         return nil if encrypted_value.nil?
@@ -106,21 +99,18 @@ module FF1
                               cipher.decrypt(encrypted_value, tweak)
                             end
 
-          # Cache the decrypted value
-          instance_variable_set(decrypted_var, decrypted_value)
-          decrypted_value
-        rescue FF1::Error => e
+          instance_variable_set(read_var, decrypted_value)
+        rescue FF1::Error
           # Values that cannot be decrypted (one-way, or written by ff1 1.x) read as a placeholder
-          instance_variable_set(decrypted_var, "[ENCRYPTED]")
-          "[ENCRYPTED]"
+          '[ENCRYPTED]'
         end
       end
 
       # Set an encrypted attribute value (stores for later encryption)
       def set_encrypted_attribute(column, value)
-        # Clear any existing cached decrypted value
         decrypted_var = "@ff1_decrypted_#{column}"
-        remove_instance_variable(decrypted_var) if instance_variable_defined?(decrypted_var)
+        read_var = "@ff1_read_#{column}"
+        remove_instance_variable(read_var) if instance_variable_defined?(read_var)
 
         if value.nil?
           # Handle nil values

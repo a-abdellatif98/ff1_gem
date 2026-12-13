@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Soft delete left a reversible value behind when a column was read before `destroy`: the cached plaintext was encrypted again on save, over the one-way hash.
+- Reading a one-way column and then saving overwrote its stored hash with the hash of `[ENCRYPTED]`. Reads are now cached apart from pending writes, and only writes are encrypted on save.
+
 ## [2.3.1] - 2026-12-13
 
 ### Changed

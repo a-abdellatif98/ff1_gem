@@ -192,6 +192,27 @@ RSpec.describe FF1::ActiveRecord do
       expect(user.ssn).to eq('[ENCRYPTED]')
     end
 
+    it 'keeps the one-way hash when the column was read before a save' do
+      user = User.create!(user_data)
+      stored = User.connection.select_value("SELECT ssn FROM users WHERE id = #{user.id}")
+
+      reloaded = User.find(user.id)
+      expect(reloaded.ssn).to eq('[ENCRYPTED]')
+      reloaded.update!(name: 'Jane Doe')
+
+      expect(User.connection.select_value("SELECT ssn FROM users WHERE id = #{user.id}")).to eq(stored)
+    end
+
+    it 'keeps a one-way value that was assigned and then read before save' do
+      user = User.new(name: 'John Doe', ssn: '123-45-6789')
+      expect(user.ssn).to eq('[ENCRYPTED]')
+      user.save!
+
+      expected = User.new(ssn: '123-45-6789').tap(&:save!)
+      expect(User.connection.select_value("SELECT ssn FROM users WHERE id = #{user.id}"))
+        .to eq(User.connection.select_value("SELECT ssn FROM users WHERE id = #{expected.id}"))
+    end
+
     it 'handles text columns correctly' do
       post = Post.create!(title: 'Test Post', content: 'This is secret content')
       
@@ -268,6 +289,17 @@ RSpec.describe FF1::ActiveRecord do
       # Even after reload, should not be able to decrypt
       user.reload
       expect(user.email).to eq('[ENCRYPTED]')
+    end
+
+    it 'hashes columns that were read before destroy' do
+      stored = User.connection.select_value("SELECT email FROM users WHERE id = #{user.id}")
+      loaded = User.find(user.id)
+      expect(loaded.email).to eq('john@example.com')
+
+      loaded.destroy
+
+      expect(User.connection.select_value("SELECT email FROM users WHERE id = #{user.id}")).not_to eq(stored)
+      expect(User.ff1_all.find(user.id).email).to eq('[ENCRYPTED]')
     end
 
     it 'can restore soft-deleted records' do

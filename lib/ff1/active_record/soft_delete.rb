@@ -35,7 +35,8 @@ module FF1
         return false if ff1_deleted?
 
         transaction do
-          # First, one-way hash all configured columns
+          # Drop pending writes first, or before_save would re-encrypt them reversibly over the hashes
+          clear_ff1_decrypted_cache
           one_way_hash_all_columns
 
           # Set deletion metadata
@@ -133,14 +134,6 @@ module FF1
           write_attribute(column, encrypted_value) if encrypted_value
 
           Rails.logger.info "FF1 one-way hashed #{self.class.name}##{column} during soft delete" if defined?(Rails) && Rails.respond_to?(:logger)
-        end
-      end
-
-      # Clear cached decrypted values
-      def clear_ff1_decrypted_cache
-        ff1_config.keys.each do |column|
-          decrypted_var = "@ff1_decrypted_#{column}"
-          remove_instance_variable(decrypted_var) if instance_variable_defined?(decrypted_var)
         end
       end
 
