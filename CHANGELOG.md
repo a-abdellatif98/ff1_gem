@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-13
+
 ### Changed
 - `FF1::Cipher#transform` spells out its three paths with `if`/`elsif` and raises `ArgumentError` for a direction other than `:encrypt` or `:decrypt`, instead of treating anything else as decrypt (from the Code Review Stack Exchange review).
 
