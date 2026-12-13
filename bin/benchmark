@@ -1,0 +1,51 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'benchmark'
+require 'securerandom'
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+require 'ff1'
+
+ITERATIONS = Integer(ENV.fetch('BENCHMARK_ITERATIONS', '100'))
+raise 'BENCHMARK_ITERATIONS must be positive' unless ITERATIONS.positive?
+
+WORKLOADS = [
+  ['radix 10 (16 digits)', '4111111111111111', :encrypt],
+  ['radix 36 (12 characters)', 'a1b2c3d4e5f6', :encrypt],
+  ['text mode (100 bytes)', 'a' * 100, :text],
+  ['one-way mode (16 digits)', '4111111111111111', :one_way]
+].freeze
+
+puts "Ruby #{RUBY_VERSION}; OpenSSL #{OpenSSL::OPENSSL_VERSION}"
+puts "Iterations per operation: #{ITERATIONS}"
+puts format('%-30s %7s %12s %12s', 'Workload', 'AES key', 'Encrypt/s', 'Decrypt/s')
+
+WORKLOADS.each do |name, plaintext, kind|
+  [16, 32].each do |key_size|
+    mode = kind == :one_way ? FF1::Modes::ONE_WAY : FF1::Modes::REVERSIBLE
+    radix = kind == :encrypt && name.start_with?('radix 36') ? 36 : 10
+    cipher = FF1::Cipher.new(SecureRandom.random_bytes(key_size), radix, mode)
+    encrypt = if kind == :text
+                -> { cipher.encrypt_text(plaintext) }
+              else
+                -> { cipher.encrypt(plaintext) }
+              end
+    ciphertext = encrypt.call
+    decrypt = case kind
+              when :text then -> { cipher.decrypt_text(ciphertext) }
+              when :one_way then nil
+              else -> { cipher.decrypt(ciphertext) }
+              end
+    raise "#{name} round trip failed" if decrypt && decrypt.call != plaintext
+
+    # Warm up OpenSSL and each operation before timing.
+    encrypt.call
+    decrypt&.call
+    encrypt_elapsed = Benchmark.realtime { ITERATIONS.times { encrypt.call } }
+    decrypt_elapsed = decrypt && Benchmark.realtime { ITERATIONS.times { decrypt.call } }
+    puts format('%-30s %7s %12.1f %12s', name, "#{key_size * 8}-bit",
+                ITERATIONS / encrypt_elapsed,
+                decrypt_elapsed ? format('%.1f', ITERATIONS / decrypt_elapsed) : 'n/a')
+  end
+end

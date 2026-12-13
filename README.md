@@ -243,6 +243,25 @@ The suite runs all nine NIST FF1 sample vectors and all 450 FF3-1 vectors from N
 
 `spec_rails/` boots a Rails application with the initializer that `rails generate ff1:install` writes, then tests `ff1_encrypt` and `FF1::Encryptor` with Rails' own encryption config, queries, validations and attribute filtering, and runs the generated migration. It runs in its own process because it owns the database connection.
 
+### Benchmarks
+
+Run `ruby bin/benchmark` to measure encryption and decryption throughput for radix 10, radix 36 and 100-byte text, plus one-way mode, with AES-128 and AES-256. It uses Ruby's standard `Benchmark` library and needs no development gems. Each operation runs 100 times by default; set `BENCHMARK_ITERATIONS` to change the count.
+
+Sample results from one machine (operations per second; higher is faster):
+
+| Workload | Key | Encrypt | Decrypt |
+| --- | ---: | ---: | ---: |
+| Radix 10, 16 digits | AES-128 | 5,945 | 7,793 |
+| Radix 10, 16 digits | AES-256 | 7,982 | 7,877 |
+| Radix 36, 12 characters | AES-128 | 8,184 | 8,302 |
+| Radix 36, 12 characters | AES-256 | 8,460 | 8,192 |
+| Text, 100 bytes | AES-128 | 1,404 | 1,431 |
+| Text, 100 bytes | AES-256 | 1,404 | 1,475 |
+| One-way, 16 digits | AES-128 | 58,246 | — |
+| One-way, 16 digits | AES-256 | 48,514 | — |
+
+Measured with Ruby 3.4.13, OpenSSL 3.5.5, on an Intel Core i7-12800H. Results vary by machine, Ruby and OpenSSL version, and system load. One-way mode cannot be decrypted.
+
 `spec/ff1_property_spec.rb` also runs thousands of random round trips: AES-128, 192 and 256 keys, radix 2 to 65536, lengths from the minimum domain size up, random tweaks, every mode, letter case, custom alphabets and UTF-8 text, for both FF1 and FF3-1. Each run picks a new seed and prints it with any failure:
 
 ```bash
