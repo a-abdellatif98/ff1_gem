@@ -92,7 +92,8 @@ jobs:
         printf -- "---\n:github: Bearer ${GITHUB_TOKEN}\n" > $HOME/.gem/credentials
         gem push --key github --host https://rubygems.pkg.github.com/${OWNER} ${{ env.GEM_FILE }}
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # A classic token with write:packages, when set; the package may refuse the workflow token
+        GITHUB_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         OWNER: ${{ github.repository_owner }}
 
     - name: Upload gem artifact
