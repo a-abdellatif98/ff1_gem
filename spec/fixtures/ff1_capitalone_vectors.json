@@ -1,0 +1,4206 @@
+{
+  "seed": 20261213,
+  "source": "github.com/capitalone/fpe v1.2.1 ff1",
+  "vectors": [
+    {
+      "key": "e3e84ee881432eef178a1ca7e414faf9",
+      "radix": 2,
+      "tweak": "e4361e3be8a653c08fed797394689b933cce95b372",
+      "plaintext": "000001011110100101100",
+      "ciphertext": "000010101011011011111"
+    },
+    {
+      "key": "f56c7118a53bd7c4cfb5e78c4fae257e",
+      "radix": 2,
+      "tweak": "698166c115e15d2533f1e09416af699e",
+      "plaintext": "01110110110101100010111001001010101001101000110111111",
+      "ciphertext": "00111000100101100001001001110111000100100101010101100"
+    },
+    {
+      "key": "eac5d2dd7ba09419331ef68bbc91fd9d",
+      "radix": 2,
+      "tweak": "d85435f7e1611d7c",
+      "plaintext": "1000011100001100100001011100110",
+      "ciphertext": "0001011000100011111000110001111"
+    },
+    {
+      "key": "16d1e8ced9a8a03eaf48f9628b379b54",
+      "radix": 2,
+      "tweak": "093a",
+      "plaintext": "1010110001110000101111010100110101000011",
+      "ciphertext": "1000100010111001011000010110100011111110"
+    },
+    {
+      "key": "f7a460baf364faedae8fafec8be84c8c",
+      "radix": 2,
+      "tweak": "d74dc75090ba00e8d8b667636b362f399709c93b14d11106",
+      "plaintext": "011000000111011101010100100001110",
+      "ciphertext": "101111110110111000000010101011001"
+    },
+    {
+      "key": "585a66d86ae6094994a5ee788bc55f9a",
+      "radix": 2,
+      "tweak": "fbc9f2e04b72fd610d7232e681293c97",
+      "plaintext": "100000101101010000100110011110010001011010",
+      "ciphertext": "110010011110010000100100010111010110110000"
+    },
+    {
+      "key": "5f89b9f9f1a34a5eebcbdbea0f700d50",
+      "radix": 2,
+      "tweak": "ecfcf19f8f",
+      "plaintext": "11011100111000010101111110111100110111000001010101100111",
+      "ciphertext": "11010110001100001101001001011101010111111011011010010111"
+    },
+    {
+      "key": "a16188adb3d10f88bba5fca9bdf94b8e",
+      "radix": 2,
+      "tweak": "e5d56b7dd3575fb4320c063e328b7832018887a4366424ef5f806db5b809",
+      "plaintext": "011011011111001111111010",
+      "ciphertext": "111111101110010110000011"
+    },
+    {
+      "key": "34a731f6a81393996444d5cc8792b9c7",
+      "radix": 2,
+      "tweak": "8e251961b599064160",
+      "plaintext": "110000100110100110011",
+      "ciphertext": "000001111010011000100"
+    },
+    {
+      "key": "b36865923f09b14df0494ca2dc9147e6",
+      "radix": 2,
+      "tweak": "c97dd08ff91ebe11aba13c9d928432bc79677007de231feba3ec9e1db6d8",
+      "plaintext": "00001010001100011100101110011011100001010000100111011110",
+      "ciphertext": "10100111001101101110011001010100110001101011100000011101"
+    },
+    {
+      "key": "650301f5a187c03fc02ed57169bbb392",
+      "radix": 2,
+      "tweak": "2628d7aa96f22ad2ddc25fca",
+      "plaintext": "101110100111011100110100001101011010111100000101011011",
+      "ciphertext": "000011100101010111111101011100001010101100010001100001"
+    },
+    {
+      "key": "6c2d76fa50983314313ba000dd473886",
+      "radix": 2,
+      "tweak": "06e4f5f90e608336e9cf4c15511fbf",
+      "plaintext": "101010000100111111101101101000010011111",
+      "ciphertext": "101010100100111011010000110001010011011"
+    },
+    {
+      "key": "f1996d7475f8e4529770f339e3c66b55",
+      "radix": 2,
+      "tweak": "54753b54410d6289a525279337c6904b5421",
+      "plaintext": "1001001010010011001111000",
+      "ciphertext": "0111011010100110111010001"
+    },
+    {
+      "key": "bfee7ecb84c98fbc3428c0064ed5d7d9",
+      "radix": 2,
+      "tweak": "ac20df6bf665d04d75e20fbf2affa0ba004189e239a1fd1e",
+      "plaintext": "1011110001111010100000001010100010001100111011",
+      "ciphertext": "1011001110011010110100000101111000100001100011"
+    },
+    {
+      "key": "7132594a590bde3ec8a08b44e705945e",
+      "radix": 2,
+      "tweak": "a2deba90c181e01cb2f78aa84ae88cb6025a0fbeb34b69223b4f",
+      "plaintext": "111110110101111100111101001000101000",
+      "ciphertext": "110101011000000101101110110101001110"
+    },
+    {
+      "key": "b29be541519f7e16afddd2794060b39e",
+      "radix": 2,
+      "tweak": "",
+      "plaintext": "0000011010100100000110111001",
+      "ciphertext": "0111110110100100111010011111"
+    },
+    {
+      "key": "ae55e5f82a7ee8c275eb9da8211b46d2",
+      "radix": 2,
+      "tweak": "36fe4df30cc809b7fc51016a1f42d92c99b0892a1355aefa0da6328b29591f",
+      "plaintext": "100001010111010110110",
+      "ciphertext": "110111110100101100000"
+    },
+    {
+      "key": "9e6b39d520dd79258c8b3519b3825ba7",
+      "radix": 2,
+      "tweak": "d2031c11de264d13",
+      "plaintext": "1000001011010111000000011000001001011111",
+      "ciphertext": "1010110101010001110101010100001101111010"
+    },
+    {
+      "key": "d64e757f06ad76deddef94ed820cb4aa",
+      "radix": 2,
+      "tweak": "1750aca7a0e93ba8ff24e4d84b3824330892f1abebeb075d83a30c949f3c414e",
+      "plaintext": "1110000100101110111001011010010110010001010011110100101010",
+      "ciphertext": "1011010010110111001011100000010010111110101100100111110101"
+    },
+    {
+      "key": "ba26b583bb68c8c0758a4f64b22b151f",
+      "radix": 2,
+      "tweak": "f636882e7702474e819fdca2fc33f9698ce28a3271cc",
+      "plaintext": "1111000110111001010001101010001110110001000001110111",
+      "ciphertext": "0100111011110100011011010111001000000111100111010111"
+    },
+    {
+      "key": "8a5b5e3c3dfcb7363b2f435119c51b38",
+      "radix": 2,
+      "tweak": "120797b60bbe1d969ede3c87c6c666e02a1cb65787f4c7bfd960",
+      "plaintext": "100101101101111010110010110000",
+      "ciphertext": "100101010110100000010000000100"
+    },
+    {
+      "key": "ab85eeaac0ad177e34f349137eb2726f",
+      "radix": 2,
+      "tweak": "675d97bba6ba323ac9fad262b28f5a94208584069739cdd50d0a13ef2693",
+      "plaintext": "11010111110101110001100001110101110110100000011011011110",
+      "ciphertext": "10001111000101101010011011100011000110100101111000110011"
+    },
+    {
+      "key": "c840f9e9dab47c9fba22eb942be2ab1e",
+      "radix": 2,
+      "tweak": "f8e72ea209e66def75bf74",
+      "plaintext": "1111111001011100110110",
+      "ciphertext": "0001000010101010111011"
+    },
+    {
+      "key": "c0d801035571e68aa2069413859a8abd",
+      "radix": 2,
+      "tweak": "45d4301f4db23403149097dd0a9db195c0c519144a82",
+      "plaintext": "0001000100111001010000100",
+      "ciphertext": "0011000100101001001100110"
+    },
+    {
+      "key": "9f23a0b8474143e9c2790e973dd602b1",
+      "radix": 2,
+      "tweak": "e61397ee28fa0318de4c24d6f54e8b49900ef7",
+      "plaintext": "00100001001101011001111011001110110001100011010110010",
+      "ciphertext": "10010011001111011110110000010110101100111000011001100"
+    },
+    {
+      "key": "555464fdc7dc8af17674aa1a68a34d2a",
+      "radix": 8,
+      "tweak": "b8c4d3e1",
+      "plaintext": "6354653615224116157013",
+      "ciphertext": "6175572572133671767307"
+    },
+    {
+      "key": "f0d89d381103a932067e79e583f4baf4",
+      "radix": 8,
+      "tweak": "60fee27820e2b3ceb2cb5ba9044d0017f8052ef9f07994437cfb",
+      "plaintext": "3663413600510522236760437376247317",
+      "ciphertext": "6774443200242700452646757214232711"
+    },
+    {
+      "key": "4c0c50c6473510a9bd9203584866423e",
+      "radix": 8,
+      "tweak": "cb2b2bb579493867b1dc86faf7776f6e10870d3671",
+      "plaintext": "706366373071520714140",
+      "ciphertext": "432462541556030120777"
+    },
+    {
+      "key": "5f4636f83b26d1dad0ed26f961dbb585",
+      "radix": 8,
+      "tweak": "b9474c45a2",
+      "plaintext": "64210565512237052251621035370544037202",
+      "ciphertext": "37277303732034507753132253254533302234"
+    },
+    {
+      "key": "ace9bbb23c635110e442e2c3b931d5eb",
+      "radix": 8,
+      "tweak": "5fd484d298419ce1b63af2da88f3ffd2ba23",
+      "plaintext": "401001100425412407512522463276105740",
+      "ciphertext": "267073776660646346041434216555765060"
+    },
+    {
+      "key": "2de4411fe9fbb8cca3aa12cd7ad54a8e",
+      "radix": 8,
+      "tweak": "e5d020128c5620f2b9bce646c5da1de36bf657e49eebd2",
+      "plaintext": "00770543024201667052",
+      "ciphertext": "22677524515451547673"
+    },
+    {
+      "key": "7f53a87cec67d53696aabd1bf36793f4",
+      "radix": 8,
+      "tweak": "c4946bfcaf3e10da1ec2c43af412044da27ad9e401ff487997e454d7",
+      "plaintext": "6664513013135",
+      "ciphertext": "2431720613535"
+    },
+    {
+      "key": "480dc35a6f522b396a7c7fe54e68b8ac",
+      "radix": 8,
+      "tweak": "a983dcf10f12e615cd8bc4cd2145462c00063ea548246bd2e6dc0eaf78",
+      "plaintext": "1376147420346055431741036",
+      "ciphertext": "7634440603555277120405626"
+    },
+    {
+      "key": "594b16d9dab81666e6da63eea480cd8c",
+      "radix": 8,
+      "tweak": "d670e9b4747e3219d579a225d70021f91aa4a4579d6e287b46dcc144ae",
+      "plaintext": "65477624230223715171",
+      "ciphertext": "70043771501306025625"
+    },
+    {
+      "key": "429dc1605ed2ed28a5c39be4d1efcbf6",
+      "radix": 8,
+      "tweak": "34e8e286ee86abdc14bb5eae",
+      "plaintext": "6567307063026664",
+      "ciphertext": "1161671305555022"
+    },
+    {
+      "key": "9d348d9451e91cdcce196688c0cf9286",
+      "radix": 8,
+      "tweak": "80200ccae90ac6ef5aee91a8a71314dfa3d1",
+      "plaintext": "102250027440375361304375674151",
+      "ciphertext": "014421223161044216670630170401"
+    },
+    {
+      "key": "92747569273cc6191365d4033e896c92",
+      "radix": 8,
+      "tweak": "f95a3b3632b9eb441aa9f57b794dd805",
+      "plaintext": "0154410322611237500073723760150040270577710453",
+      "ciphertext": "7744662175101142222317657032700706631245656254"
+    },
+    {
+      "key": "f20898ea429813e62aa5f3fa06e40b73",
+      "radix": 8,
+      "tweak": "d3ec794ca5bc",
+      "plaintext": "02123553466303044736771755731273",
+      "ciphertext": "60040100757367555032327703761562"
+    },
+    {
+      "key": "1068f3698e02201e5a5b7b7f9ceed62a",
+      "radix": 8,
+      "tweak": "d35119b525df",
+      "plaintext": "42605472653566615634121054371473343515365",
+      "ciphertext": "65642523670532672763747737047632533451503"
+    },
+    {
+      "key": "25d6be22458aa97bcef8bef945a5d05d",
+      "radix": 8,
+      "tweak": "bdb6fc381ae40002303345832d6ef38cbaf072b23f89b5",
+      "plaintext": "7506406227545000500277470017377375205724",
+      "ciphertext": "5656725170263665171353140236005527402447"
+    },
+    {
+      "key": "601ed13ea04962fb5da73a89bfb8e329",
+      "radix": 8,
+      "tweak": "17",
+      "plaintext": "3504753066353",
+      "ciphertext": "1571567621276"
+    },
+    {
+      "key": "9bedc849aa1c7e23332e68a284fda664",
+      "radix": 8,
+      "tweak": "8ceba360345e2b10739d91c9aca47a86ae46062834",
+      "plaintext": "4370327326071275167760036006437",
+      "ciphertext": "1135526557510364235113364141423"
+    },
+    {
+      "key": "1f852313a61396023aa93c649a51f0d8",
+      "radix": 8,
+      "tweak": "263f9ac9491f878eaa956f",
+      "plaintext": "2103113201222057651",
+      "ciphertext": "4047633247736540510"
+    },
+    {
+      "key": "67d6ba1c091995d9e156c9e5ee61207a",
+      "radix": 8,
+      "tweak": "a23d511a47c9d96caff06c63d5cc7ecfa93d0c36f61f8723410e",
+      "plaintext": "5151661015357705261775710610540752130471131373",
+      "ciphertext": "0612473736074114020276521332140616021675215436"
+    },
+    {
+      "key": "eb6fc34dfaf726f6eb810cac83f0bb75",
+      "radix": 8,
+      "tweak": "89",
+      "plaintext": "376432407",
+      "ciphertext": "712231554"
+    },
+    {
+      "key": "ed567d0aa4c8afedc28862005e05cccf",
+      "radix": 8,
+      "tweak": "7b1a894bf74891c3d270cd",
+      "plaintext": "3066456136342027",
+      "ciphertext": "0245031013370237"
+    },
+    {
+      "key": "fe09d48be236aab39bc7e5224a74ea91",
+      "radix": 8,
+      "tweak": "b2003b6ef224a936073eb6179affcf62e7bc38c1277c968cc802",
+      "plaintext": "1635657551362003667144561152477",
+      "ciphertext": "7614136113416154107161567102531"
+    },
+    {
+      "key": "a2fc2bd1ecd8e1a9121d010adcd222e8",
+      "radix": 8,
+      "tweak": "4dfcd5478acc4776e674abfc79533488e228281075d1183e7f1dc7487433",
+      "plaintext": "17635307365335743504524554477761567603",
+      "ciphertext": "23001071707112354106124330465515446516"
+    },
+    {
+      "key": "c6b64944f8fad640ff8659ba8dfd0bee",
+      "radix": 8,
+      "tweak": "959fadd09f6843d8d1e43fdb",
+      "plaintext": "3062036462776364365631760041",
+      "ciphertext": "0355226251424420212414777025"
+    },
+    {
+      "key": "bd3101996539ccd77c7ba9c1422dcd40",
+      "radix": 8,
+      "tweak": "569670bb9f0f1707efc996211c5e4054f87e054f4398c8894890176b0e2d",
+      "plaintext": "661306120440342407463207360427366134506",
+      "ciphertext": "505446753602607152352472267574643126611"
+    },
+    {
+      "key": "4146a8637ed6ea2baceb1c1313bc240c",
+      "radix": 10,
+      "tweak": "cdee6c5d5285a19ca55eddc62cb7cc94f9d3ed7c0c4ab7",
+      "plaintext": "106987711525311226829133",
+      "ciphertext": "435417961203844600251733"
+    },
+    {
+      "key": "e49f8a2a15162a14cd9f1a56938c6f01",
+      "radix": 10,
+      "tweak": "ce6f56e1f4a6cae5",
+      "plaintext": "316438822131339717631823375",
+      "ciphertext": "857639197458506838750143726"
+    },
+    {
+      "key": "cef23893ff73f2d9e0f731a31cf26ed0",
+      "radix": 10,
+      "tweak": "fab1086eac896c080d0a455a045b9cb2084d6826a330ae71627c8497",
+      "plaintext": "1443274461317451738808953544955483539",
+      "ciphertext": "8535074986335160676525680956311915951"
+    },
+    {
+      "key": "e6fa3e1aff91ecdd1e8f07588b787e06",
+      "radix": 10,
+      "tweak": "7d",
+      "plaintext": "21200937381921",
+      "ciphertext": "18835117702168"
+    },
+    {
+      "key": "1d54b984823301d8ed20a89be933be57",
+      "radix": 10,
+      "tweak": "eebbe5f4da5dc746562c1ee790d987d61215d208a0",
+      "plaintext": "1754155714738148277715326146428516816802211",
+      "ciphertext": "3564458879761476769942738652541834408444060"
+    },
+    {
+      "key": "49d9eef396951b3993639b70bf9f3bfa",
+      "radix": 10,
+      "tweak": "fc1f00b6ca50ac065a381ae8",
+      "plaintext": "6737382229520150193",
+      "ciphertext": "5300117376991562635"
+    },
+    {
+      "key": "10aaadb954f2d2b58faa7f9d84b3803c",
+      "radix": 10,
+      "tweak": "a9ab680a295c46fdde8b0cc7dc4ab588423ecc3d7fe0161533a6bedf",
+      "plaintext": "98626676032224",
+      "ciphertext": "71208178464996"
+    },
+    {
+      "key": "b77028f1a5b46920e47c7dd9f487b0fa",
+      "radix": 10,
+      "tweak": "f7017fafbde2d854342d5158881774b14706ce022c2774b89ee512f7d5",
+      "plaintext": "894074959014486707267",
+      "ciphertext": "897042824488564832882"
+    },
+    {
+      "key": "affeec066d6d62b2e5028bb10219fe40",
+      "radix": 10,
+      "tweak": "b1512550c494f2b9be6688",
+      "plaintext": "097192896317",
+      "ciphertext": "002607813456"
+    },
+    {
+      "key": "b328026886968319571d70f2f921f7fc",
+      "radix": 10,
+      "tweak": "016cc7ffba82",
+      "plaintext": "99107372483211187100583903525981814769525",
+      "ciphertext": "42623922042795911021077735969113447175269"
+    },
+    {
+      "key": "c06da83148e0da4eeb8514fe097d685d",
+      "radix": 10,
+      "tweak": "4aef5356b840f190d29992496e7cfa0b5706f9227ad6249b5ac027eee55f",
+      "plaintext": "445387553520367368",
+      "ciphertext": "237188687934346515"
+    },
+    {
+      "key": "018d9bedc0236b1e983362120706473b",
+      "radix": 10,
+      "tweak": "a4bdff",
+      "plaintext": "22452647124",
+      "ciphertext": "81178892826"
+    },
+    {
+      "key": "e1203dc9c537ea336987ce231664be8b",
+      "radix": 10,
+      "tweak": "bda6e300c759c4412cb2ed9ee736cb667ba53d",
+      "plaintext": "500295740997327931038545",
+      "ciphertext": "859537557985038732904048"
+    },
+    {
+      "key": "4af8bcd0aebde3a92c30045eea522533",
+      "radix": 10,
+      "tweak": "bfae1d83f7ff2f",
+      "plaintext": "80679376886427474613704",
+      "ciphertext": "25736464191658251745246"
+    },
+    {
+      "key": "a44b64480975986648c9c956aeea9395",
+      "radix": 10,
+      "tweak": "af5585b19782e8854729d72385d8b178cdec8b3cd083d0379c5e0000311e",
+      "plaintext": "151532992971455428971941936604666445",
+      "ciphertext": "364563166668926893872828097784875795"
+    },
+    {
+      "key": "5b53a42fd4f41460b0718dc96ba965de",
+      "radix": 10,
+      "tweak": "be64fc4ce2f98703a64b58d5acfd92b07c",
+      "plaintext": "40290627589283271001687717186912793004816238",
+      "ciphertext": "95143365380079899009800798872477910262304988"
+    },
+    {
+      "key": "e4f66d1235bcfb088bc97984d53bb4e4",
+      "radix": 10,
+      "tweak": "5236cc247c1fa55e0a260775d091c8887bd907b38362ecb2137e",
+      "plaintext": "825264504976",
+      "ciphertext": "538603306371"
+    },
+    {
+      "key": "59676e2b9a44ac5a5e7077381f78e4e1",
+      "radix": 10,
+      "tweak": "100f9435659b1bb4187a0e",
+      "plaintext": "2965650218913367060797882",
+      "ciphertext": "4632936491303326091840247"
+    },
+    {
+      "key": "61899f2d684c2bacd309603606a296f9",
+      "radix": 10,
+      "tweak": "c9",
+      "plaintext": "334901574915947312517796028709194134374849",
+      "ciphertext": "553039495375617218731409893378584900077198"
+    },
+    {
+      "key": "b9afa54aa1a4e92a75809998bc6166c4",
+      "radix": 10,
+      "tweak": "2cf811c2796b9702f8e440faad241d5c56d3cf37fce7fb0a78",
+      "plaintext": "868520589",
+      "ciphertext": "048895129"
+    },
+    {
+      "key": "ded608550ab339b9747ce822650440c3",
+      "radix": 10,
+      "tweak": "f3506fe110bfa8411fb29a379ad0bba4a8",
+      "plaintext": "0928735152349104947",
+      "ciphertext": "1215869291038506725"
+    },
+    {
+      "key": "4eec8df170d5791d388ba1e2fa7cc056",
+      "radix": 10,
+      "tweak": "be445efdff8cf03f3f9b061f0cda",
+      "plaintext": "4760135745936288112060429326901199160931688",
+      "ciphertext": "3966715562908531050127861359566743160352845"
+    },
+    {
+      "key": "0e59b7e18f5d67ef7968d4dd3bf5870b",
+      "radix": 10,
+      "tweak": "47f8281ba539bc2c07d8fc56b1a8e9541601ffa10cb739d4c62bbf",
+      "plaintext": "604234",
+      "ciphertext": "279504"
+    },
+    {
+      "key": "4e350911db9461da80996a52c2c9a5f2",
+      "radix": 10,
+      "tweak": "5bfe47de454c7351dcd24a03",
+      "plaintext": "3865107797866738307253",
+      "ciphertext": "9081210246435404240624"
+    },
+    {
+      "key": "44b18d846897a7036529d8cf5075224a",
+      "radix": 10,
+      "tweak": "06a39f6c85650e6636a6cb05601c0b15a161dea936db6c6b878485cae714c71f",
+      "plaintext": "24671029904965635629602836140",
+      "ciphertext": "02862708452098573781989452199"
+    },
+    {
+      "key": "c9abb5e98678ae481115b6fe416e4ed6",
+      "radix": 16,
+      "tweak": "14e63baee4ac3863e1c25540",
+      "plaintext": "c1628f3aec70ab691be37d99015270",
+      "ciphertext": "f43b6832c498b8e72c31a9144046dc"
+    },
+    {
+      "key": "a5b18a2e83f57cd2258d8c46d0317f3e",
+      "radix": 16,
+      "tweak": "b287c1136fd7a055",
+      "plaintext": "6de6604f19a0c3d0a4dcba4ec0e0d20eb6b60b2ec968",
+      "ciphertext": "8353a163fb54ed761f97db540e315a11fd7af9f1e562"
+    },
+    {
+      "key": "454401645981b1c9d567013599f8a0ee",
+      "radix": 16,
+      "tweak": "74ecb98e4ec982390faebd89d728ed746e9936b421df06232e43a6e8dd8710",
+      "plaintext": "a740f6",
+      "ciphertext": "786e16"
+    },
+    {
+      "key": "f161c7424fb87dd571271010e17ea24e",
+      "radix": 16,
+      "tweak": "2040c05300b92506c9c45e00b6e7716f5ba42300",
+      "plaintext": "acd4ae725975b4fa74cfdfc0700fd181bbf4",
+      "ciphertext": "3fd3d041954a2523cb740d373ff8a15def66"
+    },
+    {
+      "key": "8108bac4fd723b929dd661f0cb9273cd",
+      "radix": 16,
+      "tweak": "1653b91f04c07b3777b0672d8166209962049e3b36bba821d234",
+      "plaintext": "7478a7b62a363",
+      "ciphertext": "282d4d4366178"
+    },
+    {
+      "key": "95bb4cf088248f7b5f1a128634fc3a32",
+      "radix": 16,
+      "tweak": "22b6ffad",
+      "plaintext": "495eaf645dad",
+      "ciphertext": "7165e94c0a99"
+    },
+    {
+      "key": "5faf00564fad8197354c56cde51a9d33",
+      "radix": 16,
+      "tweak": "f27bca822c1317c15ef752e70a24cc2216f3",
+      "plaintext": "3633f87398ad28086c4720f360fe750ea4a24087c",
+      "ciphertext": "1cee6e86af1fd107f04c8cad21104e47d936e23e8"
+    },
+    {
+      "key": "9927a15a8457b17ec95d248248d15bb8",
+      "radix": 16,
+      "tweak": "d6d8caffbcd4002beeaf2a4b347325144b6024fe4636ab2c1399",
+      "plaintext": "272562acd842aaec022",
+      "ciphertext": "c7145e1b08145fc621d"
+    },
+    {
+      "key": "e5794be6d5baebdb822a879b0c854139",
+      "radix": 16,
+      "tweak": "998b",
+      "plaintext": "28b4040cdfe4c678ce48f9d",
+      "ciphertext": "66c51a36213d7ffd71d6fad"
+    },
+    {
+      "key": "b660d1c99b58028751ff1873a325437b",
+      "radix": 16,
+      "tweak": "0b223b",
+      "plaintext": "bb3d2",
+      "ciphertext": "b2f00"
+    },
+    {
+      "key": "de8f3514b5112e3085a082279f9b41d6",
+      "radix": 16,
+      "tweak": "1dc36c550b7b1bdc6efdbfd95e26476921986ee487d78d",
+      "plaintext": "0d17791b60f1eb43",
+      "ciphertext": "f4ae683552342a39"
+    },
+    {
+      "key": "75aaeafebb1253c2556db90c1cbfcfcc",
+      "radix": 16,
+      "tweak": "",
+      "plaintext": "23e72fa10c11de6a30d8695f7d27b",
+      "ciphertext": "740367768828ed67dd8ccf3be5358"
+    },
+    {
+      "key": "568b5f12cc9caa0ce496a0f45f4ed4e4",
+      "radix": 16,
+      "tweak": "",
+      "plaintext": "38122543b279fff7268f1b",
+      "ciphertext": "9c6d83f95e66a076828972"
+    },
+    {
+      "key": "bcb13738c0b1056e6fe462a8ae315a42",
+      "radix": 16,
+      "tweak": "1448052100cc352a8d95b713182fb017a86e76d6e941",
+      "plaintext": "a51a910c08307a1d78dc9716b3fb747fa6c78198e",
+      "ciphertext": "2fa9ad7fd931e31a320649a73c3021eba85295209"
+    },
+    {
+      "key": "e4e3d8fad4c84f11b54e60d1f25ecc3a",
+      "radix": 16,
+      "tweak": "8ceb3a766c1999f8ba9e1982ff19daa4",
+      "plaintext": "204e6",
+      "ciphertext": "19f5e"
+    },
+    {
+      "key": "2c6590d4cb57b17027c9fc42dbaefcb3",
+      "radix": 16,
+      "tweak": "fa140720de169e99d27d97abe8515a02d5130dd4ec04ac92816a6f",
+      "plaintext": "0ce4b32",
+      "ciphertext": "bcb8950"
+    },
+    {
+      "key": "cb1baa8f108af564c2e63e41aae2dd42",
+      "radix": 16,
+      "tweak": "e91cda56756281f5d94575112e6575a9",
+      "plaintext": "e5818ce1ca65c3340aeb72d9247bd87c3a7",
+      "ciphertext": "b20fe8d4a0518ab75498e3b266ab3afc04c"
+    },
+    {
+      "key": "5f769b472c94ca2817b0adcdb9bebc88",
+      "radix": 16,
+      "tweak": "ab28b2dce431c6720f8e99",
+      "plaintext": "012d74e0348ae48679a39b756b7b6bd",
+      "ciphertext": "6cc6a357904ad5f2d2125c4b88e1629"
+    },
+    {
+      "key": "da87063b5d612a7bf5c5928e5de825e0",
+      "radix": 16,
+      "tweak": "6bc8045578",
+      "plaintext": "4635d37b569f6a7ea79fa",
+      "ciphertext": "525040e5b983f0de76068"
+    },
+    {
+      "key": "d9b4107ca0c8460421a9b7b0affff3f1",
+      "radix": 16,
+      "tweak": "6264e31cf4c49ed910b5",
+      "plaintext": "07de27794cd9b",
+      "ciphertext": "282e27a48cdef"
+    },
+    {
+      "key": "25d03eeea158856f209629ba39fa4921",
+      "radix": 16,
+      "tweak": "1de45841c28925acbc40",
+      "plaintext": "0f45eb8fdd53b0fc2e4f",
+      "ciphertext": "35ca6c193b542e23fece"
+    },
+    {
+      "key": "3879a4af0a09f426995643d71aeb7b16",
+      "radix": 16,
+      "tweak": "85684eb04b59568d4b1c06ac461c31a2a98896",
+      "plaintext": "4cb5fe4708761d",
+      "ciphertext": "d9d7da82dca35c"
+    },
+    {
+      "key": "7a5d2cf1a008bb364d76be8f1b9e7718",
+      "radix": 16,
+      "tweak": "0981174357ed1e861ecc9df73192e43cadf2f4fc4834da",
+      "plaintext": "3e08b05b8b4168fe7401b8b28a3beba",
+      "ciphertext": "b7fa25981240d1239a1d4bceb798a23"
+    },
+    {
+      "key": "7808aeeaaabd3ff1ba1895c5135f0b78",
+      "radix": 16,
+      "tweak": "",
+      "plaintext": "bd1d345c39bc79256aa2809e6",
+      "ciphertext": "3969f387aded3b81c161374f7"
+    },
+    {
+      "key": "e974ae19336afddd8fc9dd0057a74bc3",
+      "radix": 16,
+      "tweak": "20c47374bbee0161cf9ac931c3a2bc5085b26e7b",
+      "plaintext": "5972294d20a6792",
+      "ciphertext": "1afac938d5e5f85"
+    },
+    {
+      "key": "82192ea6ae1dbaa689f6b82a205f1f58",
+      "radix": 26,
+      "tweak": "5e7c27b415eed0b9d816f390eb8bd481cd9274ef86",
+      "plaintext": "lnn7ii4h6ffgn3ano9l7k4gklmh5jae6hm",
+      "ciphertext": "e9od5fmffbknm23ad23b525fbdoa192fg4"
+    },
+    {
+      "key": "986fcb9aa5db7158c44194bbc947a92b",
+      "radix": 26,
+      "tweak": "e527b49fa712e79cd941d0fabe2e6e33cd6fa3d5d87306495308ae5dcfbd",
+      "plaintext": "k18d7el3hi52p3e9ek3m",
+      "ciphertext": "6pmi1993l7ckhl2booo2"
+    },
+    {
+      "key": "5d5237cddf992718e4e9447f63d299ee",
+      "radix": 26,
+      "tweak": "55522dfe07c8a408f16bd5a8093221ebbf2420c1b2",
+      "plaintext": "a8a8jd7in300l6kphchdb2977ko4npjnbm5kpdf9",
+      "ciphertext": "oa97ma3hgen0c2nllcbhjd7d9j414260jk2p63dj"
+    },
+    {
+      "key": "9bcbc5f019839ed29ff59d920282e139",
+      "radix": 26,
+      "tweak": "23e11caabc",
+      "plaintext": "f02jj",
+      "ciphertext": "4fb5m"
+    },
+    {
+      "key": "40c9c32551bfeeb5c5d2c7249dc5f5e4",
+      "radix": 26,
+      "tweak": "d681b45e74b1599ce2882b2b8af9026b4182fb2e54e9",
+      "plaintext": "m0idd2dhe8a4mna3jchhf8",
+      "ciphertext": "aad3mhjgn1p8jp5468n31l"
+    },
+    {
+      "key": "8913671f36324b77bd29f48907227fba",
+      "radix": 26,
+      "tweak": "",
+      "plaintext": "854jihh9d5pd3ijo331cb7de7h",
+      "ciphertext": "gm3h7j19im168ik4p683ln5i25"
+    },
+    {
+      "key": "92fec0e64a93fcd33f94ba38610e78ff",
+      "radix": 26,
+      "tweak": "d9993d",
+      "plaintext": "paonfob5l65i87kl7cg4a9bnb2",
+      "ciphertext": "i8ijn1fo9p0718mbkjkkdl688p"
+    },
+    {
+      "key": "96cd85d81b5b380a2b9f5ecf44d6c7f5",
+      "radix": 26,
+      "tweak": "4c6d1f",
+      "plaintext": "kp57ie4gnae5aaaga93of1kn3kgd6gm10",
+      "ciphertext": "6di0a9l0iaaahkllaeogplg93akf6hf45"
+    },
+    {
+      "key": "6a7fe0dbcad7e02a4769fdd5f6421149",
+      "radix": 26,
+      "tweak": "aca68c2562",
+      "plaintext": "119afij1p5m2cc10c8gp2c9cc6jmo95pi26o1m82",
+      "ciphertext": "065llgn8c74jb2ei79bd9m843cgpch3jfcjbkf49"
+    },
+    {
+      "key": "6c697caf992f524284335fe5bdc48759",
+      "radix": 26,
+      "tweak": "ae2572b1ec580657a12287",
+      "plaintext": "5lol3ahg1b1fdi858ddpg4207olmhel0bmbgl670cf",
+      "ciphertext": "eonhpnlb3j9daffh052looeh0cdnp1k6ecc05p7okh"
+    },
+    {
+      "key": "84c4a563616b95790ec23fa9639274e7",
+      "radix": 26,
+      "tweak": "aa22bf8e1d425fb245a255",
+      "plaintext": "p3347e98jlj5le6b7lhgco67icgh5an2d8ph0g7",
+      "ciphertext": "m33f4fkd2bfmid4gf153lb0fc7k351adkfg3849"
+    },
+    {
+      "key": "1c171abcbba4b0f79d2af6f46b72b3f3",
+      "radix": 26,
+      "tweak": "70e1016e26",
+      "plaintext": "lohcog9b2mmdah7l2256",
+      "ciphertext": "22ln54gca62i3na9ik6g"
+    },
+    {
+      "key": "5afd6c9b2cacbef54e6e9ca95ed3fe7c",
+      "radix": 26,
+      "tweak": "eaa5d123d74c2fd0",
+      "plaintext": "ef7bnlif7lib68620152cmjimaaam36p",
+      "ciphertext": "6im5ln9bj75bdhm1171l86ll4ffhdc50"
+    },
+    {
+      "key": "814a60fc4d68581b6b4e11400564fc1b",
+      "radix": 26,
+      "tweak": "7c36833cac1612",
+      "plaintext": "31jmodp1pb1pkobnh9a5ibc21j7",
+      "ciphertext": "b3ecbfb7jalm8peifgpaka05k6j"
+    },
+    {
+      "key": "30bade3af0623de5f763998b0d91c4fe",
+      "radix": 26,
+      "tweak": "cbc14b712bb4a28a1ae3104a",
+      "plaintext": "72mhoj7d14n0el",
+      "ciphertext": "lbkkc98dgkm179"
+    },
+    {
+      "key": "c142f0dfd6cf4ff239a559e473475ebd",
+      "radix": 26,
+      "tweak": "6807c661e37051d11149aacbb579088ceecb7acd11e9",
+      "plaintext": "7653nc043i6jm622m3f7l2o6m2g3f82d",
+      "ciphertext": "lk54b5fmcl2ic6i97774c9l26869914b"
+    },
+    {
+      "key": "295ec62700ecbe3bef67ad0cf286d2ff",
+      "radix": 26,
+      "tweak": "197c",
+      "plaintext": "173gj77i56eal2mo86840",
+      "ciphertext": "a30ddolh3b983nma69ggg"
+    },
+    {
+      "key": "73825ca9c55886e892a95d66e3cce245",
+      "radix": 26,
+      "tweak": "c078c62c09b06c37ac371b7bbbe631a732a505d2",
+      "plaintext": "785fd364f8nlld7m5fa5p1",
+      "ciphertext": "pj70f1208691199hl06im5"
+    },
+    {
+      "key": "db37244dfecf28cfb4403dbe6052dd35",
+      "radix": 26,
+      "tweak": "9d050275b0b2b8430834",
+      "plaintext": "78o2n4di3fl4kpkpca85e33i9i4nbf0h8e7",
+      "ciphertext": "0eac7ah7fl615o9g449blk3pf9cihmckmda"
+    },
+    {
+      "key": "ae337381058840ea81f9d98a3efc3bff",
+      "radix": 26,
+      "tweak": "4f8c998c8b455ee48f4e3273da4b8b851092ea52",
+      "plaintext": "p4mkc5bh4oo78llo2f2lm9a583e529j4b23h5cljfad",
+      "ciphertext": "ohic6723i3ob9i7h8k065k0db4p1nc7goa4o264jlmi"
+    },
+    {
+      "key": "eb7496d71243d7177d34812915cc916a",
+      "radix": 26,
+      "tweak": "37c8b0fb79",
+      "plaintext": "2bfac4i03k",
+      "ciphertext": "gf0145k09o"
+    },
+    {
+      "key": "1be975aba9448625bd5e0088a68c949a",
+      "radix": 26,
+      "tweak": "b4c7f821d899de7236986286f4cf3086bdc18f8fac4a9b935cace9",
+      "plaintext": "pjpem02k0dbg",
+      "ciphertext": "meekd0o4iom9"
+    },
+    {
+      "key": "5e647a38163c97fadea10d2a4ab74341",
+      "radix": 26,
+      "tweak": "9cfba544543b26da1beedf7d80c0c50815314b859564e8fc323f7980fcc7",
+      "plaintext": "3a9glnndlca1oe5im",
+      "ciphertext": "l0mahbngn7ejm0akp"
+    },
+    {
+      "key": "43d1d93a901bb4bcb12a0fc92cbec418",
+      "radix": 26,
+      "tweak": "b1c89a37c57dd6b5805c0784e6d0e2bc51da59ca5c19b1",
+      "plaintext": "hnpcii2c4lhe16dj422pnho1km5idkj75",
+      "ciphertext": "2663j98f6fol6ojkd951j68885j66i9c6"
+    },
+    {
+      "key": "998f60884f5699e253e219b5817ffbf6",
+      "radix": 26,
+      "tweak": "2b74314f178322597ff8",
+      "plaintext": "872jkhm447gg4oea3o7o00o7ef945g6fpokl3i",
+      "ciphertext": "7ck7pd9b2lliclffce75c43hhlg28n600bdhaa"
+    },
+    {
+      "key": "f5a595c3ccb6c982ac37bfa164119766",
+      "radix": 36,
+      "tweak": "fba3d0b766f7d2c6",
+      "plaintext": "spld9zbviy4de6qn9cfcagghe8xvn0sqrnr",
+      "ciphertext": "t9l095h7rp3uam97pya933d8c7mg3dw1tv1"
+    },
+    {
+      "key": "a81818f7b440cdaa1dbbb1794df2f12b",
+      "radix": 36,
+      "tweak": "7bbcd96bc57418c56082d0b8911019c364abe4bdd93baf",
+      "plaintext": "ufolytrp9jcocsc",
+      "ciphertext": "8nchogbct37e2bm"
+    },
+    {
+      "key": "61c3284de3991a9caa8eba61f1e66a44",
+      "radix": 36,
+      "tweak": "222507d542de3c0139",
+      "plaintext": "hglhj3p5vzp2pvm9o8qnm5fg",
+      "ciphertext": "3hl00f4vfslhoiee4r9qb53r"
+    },
+    {
+      "key": "5db95528b226a102a2414e1a9047f95b",
+      "radix": 36,
+      "tweak": "f8bcf265e113fc32a79cddf2bbafc23718ef676b8db1f038",
+      "plaintext": "a28k3y7t6xjj7rcogrc0587zwdtlcci9uaev1",
+      "ciphertext": "nt81x243xd4obxou0ars2tt1xiifoo3ghvpw0"
+    },
+    {
+      "key": "da88d5c3f55edb2433008bb79db5cf3a",
+      "radix": 36,
+      "tweak": "8cd3130c2592760eaf83",
+      "plaintext": "7jda8ss",
+      "ciphertext": "a8sinjc"
+    },
+    {
+      "key": "bdb71d22b7991cbe6a010a72515a620a",
+      "radix": 36,
+      "tweak": "47290bf3188a93fcd825cbd83683d59739433cfe6c90e0",
+      "plaintext": "700jcxu7lt3ootba86jce4a3ny",
+      "ciphertext": "72mqia72uuk36efegawfqemr0b"
+    },
+    {
+      "key": "a12ccb1c2a390e3320a20e4bde961883",
+      "radix": 36,
+      "tweak": "0ecf8260d5c051260069aa89e4",
+      "plaintext": "q7d34re7jvz",
+      "ciphertext": "kz5nl9hy6pi"
+    },
+    {
+      "key": "00385de941916ce6ba14a27df67ed2d0",
+      "radix": 36,
+      "tweak": "a8d2ee1382fe",
+      "plaintext": "0bl5o78ng6k",
+      "ciphertext": "cmjk9lwe380"
+    },
+    {
+      "key": "755d3193da91dc2bcd73aac92b6fe46d",
+      "radix": 36,
+      "tweak": "e9404405cb165238",
+      "plaintext": "jj10b9y0",
+      "ciphertext": "7w3ase3l"
+    },
+    {
+      "key": "4ecf8652c26f398d3d2e995267606c39",
+      "radix": 36,
+      "tweak": "3e38cfc91a5cb7a2d2269bc8a72fe8dea35c0afe96f6a379600c",
+      "plaintext": "dn83tuoz4bk87re7wbaeb08t6jodoatcywt2jhm",
+      "ciphertext": "5fz9tnljoizabi1mhpfvj1wissynvbbefcc6eo8"
+    },
+    {
+      "key": "6fc94b547a64e2aca77493523c3e4d18",
+      "radix": 36,
+      "tweak": "8d92b7f2ad42d4e7db",
+      "plaintext": "m4uz7mjobzqx48odfmshrry",
+      "ciphertext": "4rebxjk2mttw6jjsxywv1h2"
+    },
+    {
+      "key": "26aae4d17c82efb1f717dac4523fc45b",
+      "radix": 36,
+      "tweak": "230d6450518f22eb60cbab46a927c4d267",
+      "plaintext": "lrak03md8hjie9w1opzbftd3vo5dyyy5oqxk2sfu",
+      "ciphertext": "ck1jbnqsyfdtev3fikwhi74b5fbyusn7heyt7tu5"
+    },
+    {
+      "key": "4f97836a180e09f8aad363cf3c3a09ba",
+      "radix": 36,
+      "tweak": "17cd197f42e26090fc254cdb8ecca8acf89b9e68a3642ce45c661e8d",
+      "plaintext": "6y6ci7mx4aznyi9yx6y8qoeejb",
+      "ciphertext": "1w8ppqgz5y3dzk2mf1hzq3dhgv"
+    },
+    {
+      "key": "5cd9ff85387b952407aa07fab396b6c3",
+      "radix": 36,
+      "tweak": "7c8f4fa54cafc6829cde2694ead884e9b4e2b05cfa2fbc0b74a3e5ecad33564f",
+      "plaintext": "oarl6xypfpawrebb67",
+      "ciphertext": "2tqe1m1oxf6u3okbdt"
+    },
+    {
+      "key": "cf4f0b751e109b0f23930a9af40d159e",
+      "radix": 36,
+      "tweak": "bd488bef630b67d0de0505c67ac1e9444f3023f8416571c10b677db2209269",
+      "plaintext": "dmei6be6kcspr87r7nn",
+      "ciphertext": "sdr3lma5dfpi4rwi6an"
+    },
+    {
+      "key": "2948959c0bf2beaf826054131976d010",
+      "radix": 36,
+      "tweak": "ef4ad2dc623c2ce845fad8",
+      "plaintext": "cgdjugnn",
+      "ciphertext": "ouqksdya"
+    },
+    {
+      "key": "29c0d6322dee366a528822da5ef5652f",
+      "radix": 36,
+      "tweak": "e207bbb8a1f5",
+      "plaintext": "sm6frtqe3sqn0qp2m1som2057ykzcp",
+      "ciphertext": "m72tumk3qsknfgu2qj5h8ez3ado0rg"
+    },
+    {
+      "key": "8ad025b288d0e69c9176263bf238c4fc",
+      "radix": 36,
+      "tweak": "71614e",
+      "plaintext": "qyspu3um552",
+      "ciphertext": "r1leegde52a"
+    },
+    {
+      "key": "c5dcb58fc72752ee965cd280247a64b1",
+      "radix": 36,
+      "tweak": "9380552e6e37ec07937119d7c356",
+      "plaintext": "t4ctt4zxm1cg",
+      "ciphertext": "gqh9ze56764a"
+    },
+    {
+      "key": "27ad955f45df3581f6655e631e398fa4",
+      "radix": 36,
+      "tweak": "9dc8f3e181a936a2df92ab5de06cda031dad3249a4cf4e26ba2dc0e9f14192",
+      "plaintext": "zgqdtzgoczbeq9k00o3f98hyq",
+      "ciphertext": "2ls2hxsot6uh079uztrioplim"
+    },
+    {
+      "key": "49ebd4a00961ccd3c1a3770076dfcc73",
+      "radix": 36,
+      "tweak": "",
+      "plaintext": "mjq01bdzd3f7t0mr7ugw5",
+      "ciphertext": "yojztsuw7hb15bzewv80w"
+    },
+    {
+      "key": "b8d86192861fb76673258a55a5615168",
+      "radix": 36,
+      "tweak": "28d0f6fc6ff510c72eaee169",
+      "plaintext": "jgt9u3wfn2nmwti8wo5e735mnzbfn2s31xsohqiww3k",
+      "ciphertext": "dfuyxwxrczespqy123dotakvgztlrmtbfb3506ikbu3"
+    },
+    {
+      "key": "376e1cfce3c5e0913e4451938b3f3cc7",
+      "radix": 36,
+      "tweak": "20a93fd16b7ce991449356217d6f0c1bb503a1e461ec",
+      "plaintext": "9edh6apcrme",
+      "ciphertext": "1znr8lpzjhi"
+    },
+    {
+      "key": "384469ff22b056c02d20f3395a2f9215",
+      "radix": 36,
+      "tweak": "1a",
+      "plaintext": "zui4p5eye44g7h3qnzi2nwq7fa",
+      "ciphertext": "ob3a8quoly1e0i3qj3aq9sv77j"
+    },
+    {
+      "key": "4f1128430434102c77bdf1bd77591596",
+      "radix": 36,
+      "tweak": "981f730df0713efecd4d2535e56df4a65caba674b925df52",
+      "plaintext": "nr36zqfray8nk02beu2avc",
+      "ciphertext": "kbnnso22mlyq2s0qfi1swa"
+    },
+    {
+      "key": "e53c431069e41fb133d3d8ba64b81294",
+      "radix": 7,
+      "tweak": "3d39852d4fbeb3d460b6602935",
+      "plaintext": "3506352432662500600564421403564",
+      "ciphertext": "6644311663052615466422026516254"
+    },
+    {
+      "key": "6938376996de2f70b039bc4dfd6316d2",
+      "radix": 7,
+      "tweak": "ed40438520eb2381009755ab1a02cba45eb6",
+      "plaintext": "340623355366626012201603452251525434054",
+      "ciphertext": "612266141111264166415652614340425261036"
+    },
+    {
+      "key": "3f5c5c8928ac02e1061817ff946f8753",
+      "radix": 7,
+      "tweak": "5b51",
+      "plaintext": "354146404362205340164150431126566636633115565",
+      "ciphertext": "042111421534045225454421022152136004443546116"
+    },
+    {
+      "key": "3ff6b7fef8cc82d6fc6297f71ab75b74",
+      "radix": 7,
+      "tweak": "e3af2674602a99",
+      "plaintext": "2133211654652421661002323602151233246644",
+      "ciphertext": "3521012025315504021060322430561443311151"
+    },
+    {
+      "key": "b40bf2b5875e76db43dbb2a7b18396bf",
+      "radix": 7,
+      "tweak": "aa5a052b011f",
+      "plaintext": "14426353205441",
+      "ciphertext": "04025454155024"
+    },
+    {
+      "key": "99ac26e34967e6d5615021087020c01f",
+      "radix": 7,
+      "tweak": "a36cfe",
+      "plaintext": "23236646422113211016405104",
+      "ciphertext": "05326420510422431422063531"
+    },
+    {
+      "key": "7a33ecafdb775bf37d2677936a172aed",
+      "radix": 7,
+      "tweak": "538920f5af7abc7a194692968dc27d4989",
+      "plaintext": "1025025153541651323326362121100421144021",
+      "ciphertext": "2240232431435606602635413126232630121424"
+    },
+    {
+      "key": "1bb5f517bee377e1ce5c439b7dd1ffd5",
+      "radix": 7,
+      "tweak": "bf89b18cbaca0379",
+      "plaintext": "460643303432",
+      "ciphertext": "562424265156"
+    },
+    {
+      "key": "e2073890b24cc5a07cdaa3831087266a",
+      "radix": 7,
+      "tweak": "f35516f2e2dda29314c552b07044b6e9f76d20e772e0496936",
+      "plaintext": "1046000052224140654234226",
+      "ciphertext": "3524243443464362303660424"
+    },
+    {
+      "key": "e705a0e91088ddd067d84c6c465927b3",
+      "radix": 7,
+      "tweak": "52fe94a15665fbf0dd0d483f33b6f78ef0250b00957f9babffa08b4d0185a887",
+      "plaintext": "052334126411423",
+      "ciphertext": "012441451200355"
+    },
+    {
+      "key": "053001d9f55a383a7e9c52fceb63bf10",
+      "radix": 7,
+      "tweak": "5b185e68bbf8f146b505288d03d0c6b8",
+      "plaintext": "0446540405422546462354624025255",
+      "ciphertext": "2615126030030513641022060565006"
+    },
+    {
+      "key": "e3df63022f97247c64fa2805bf1bd9c9",
+      "radix": 7,
+      "tweak": "721b015cba105bbdb6175301b3b99948",
+      "plaintext": "63545452045565316132",
+      "ciphertext": "45303260265644505306"
+    },
+    {
+      "key": "f230a4c0671f63f2f4bc9790ac465089",
+      "radix": 7,
+      "tweak": "8976329029ed9084feda4b0cf89c640f0ce5c088aa4a6fbfbc0041",
+      "plaintext": "256446104165624315465633",
+      "ciphertext": "155035054465145534601611"
+    },
+    {
+      "key": "783a2b2241ac7a3f4fa0e2b68c4ca0c8",
+      "radix": 7,
+      "tweak": "40fb53562f8f0902",
+      "plaintext": "34402515560022030021032215253145410",
+      "ciphertext": "34000345651434165623302521333240504"
+    },
+    {
+      "key": "633e4155ab05581e0a9f1baa00914bb6",
+      "radix": 7,
+      "tweak": "d2605c72a647f7d15780a867bce1bb4c4a88c67801d18c04d8f49a11",
+      "plaintext": "2560202446215104014125142435041",
+      "ciphertext": "1352644522034242011352464651306"
+    },
+    {
+      "key": "72633dda9acaabdf393d88039c7d6a0f",
+      "radix": 7,
+      "tweak": "e89c4627620c6b31aa67f215cb17711c0ec1fe38035fe3b070486da06348",
+      "plaintext": "302265253425312542026532243623566436462365",
+      "ciphertext": "300516165202102522054460330321354466226446"
+    },
+    {
+      "key": "ff0de03da85ae355e1d6b95704ba2074",
+      "radix": 7,
+      "tweak": "4c71d1b0c9a9ecc1d67cfe57ac42ec70e5",
+      "plaintext": "6125353453644135415564200151",
+      "ciphertext": "0502021321462043363412441246"
+    },
+    {
+      "key": "403469e4038d17e418612eaa9c4cb0b0",
+      "radix": 7,
+      "tweak": "5c4051d2a236f335038f7feddf7f83316a539af2cd5c8eac3e",
+      "plaintext": "22352424603522644411023631306154516",
+      "ciphertext": "11453541562344404206250303255443253"
+    },
+    {
+      "key": "4ff386efa124437ff0ddd74e1ebbd7e4",
+      "radix": 7,
+      "tweak": "9204e2fab5e35ff16d04b4",
+      "plaintext": "113065143",
+      "ciphertext": "102562501"
+    },
+    {
+      "key": "e5319058241b97f0d97d02e091e44d60",
+      "radix": 7,
+      "tweak": "6ca40b3f79f3c19b4a6e1527",
+      "plaintext": "0511652032143132246",
+      "ciphertext": "3512034424211443056"
+    },
+    {
+      "key": "d43fe28e72156dcd4f1377852dbc27ac",
+      "radix": 7,
+      "tweak": "98a7bbf624c1794c39",
+      "plaintext": "05306250100055",
+      "ciphertext": "32100305332440"
+    },
+    {
+      "key": "0a68290be2bb9a4d789e8c86554a93ba",
+      "radix": 7,
+      "tweak": "2c37488a9ec9db9ec115b95f5a4aa9bd38d4a8432aa1fb6ae4e75c4d",
+      "plaintext": "605222506540",
+      "ciphertext": "656041564132"
+    },
+    {
+      "key": "cab975052ca18192f55221644c625a61",
+      "radix": 7,
+      "tweak": "11e5235e9783c84798b3272046b81d4eae1f27de5d63ba",
+      "plaintext": "5201642522431322622325641641030053114411",
+      "ciphertext": "3623526225414054013212416431035466664065"
+    },
+    {
+      "key": "a47a9c18d8621fc5142557db0a267c1f",
+      "radix": 7,
+      "tweak": "4a4fae233678db",
+      "plaintext": "23023226046",
+      "ciphertext": "61262342116"
+    },
+    {
+      "key": "f68049f9c0ce3caad7aa525506372014",
+      "radix": 7,
+      "tweak": "",
+      "plaintext": "26643155360613014030164",
+      "ciphertext": "20224665500115245062546"
+    },
+    {
+      "key": "e2f58a0ebd328f56b2d402ab2c9ed77c",
+      "radix": 23,
+      "tweak": "ba84cf15c4af46dc7b23f36ec474591e4090b391",
+      "plaintext": "05bmm8eg9jhedm02501kb13ha",
+      "ciphertext": "81i8ai68591d5h3ijm2f3ilkg"
+    },
+    {
+      "key": "8caabff2a516ed0d7bf1c30d89a558e2",
+      "radix": 23,
+      "tweak": "972a72c685745ac2caf4a3a2ddf15a04bccf8773",
+      "plaintext": "34fh8d16i7cb0j0cb5c",
+      "ciphertext": "l80ld1a17kc7jgcm06d"
+    },
+    {
+      "key": "2310d92e7b3aecd05a1cfec7a328d689",
+      "radix": 23,
+      "tweak": "927f93535c97969e4baaf442b74f2a58483a2c32685cedbc0f",
+      "plaintext": "aef486d7lm",
+      "ciphertext": "2mm9209mca"
+    },
+    {
+      "key": "2e9a18dda4f3dbbff8b9fedb0321be5a",
+      "radix": 23,
+      "tweak": "d283f613da66e1d8096c31d117bce29ef387c6b974e9cf751c",
+      "plaintext": "5chfi58410bh",
+      "ciphertext": "76a8mfc7dffd"
+    },
+    {
+      "key": "e86367b98b718fcad1af0a786a314650",
+      "radix": 23,
+      "tweak": "d460a0b0619eb85f57e3a41c",
+      "plaintext": "hea070ll2m2ii80k7mb2i61bljahedli",
+      "ciphertext": "54b4ga56jlhkg783j6klc3djja0e07k9"
+    },
+    {
+      "key": "1420e3ea4dd3d1dcb6c89a7332cc0bb2",
+      "radix": 23,
+      "tweak": "a8c8ad7a976b1ea24a9dd24ec93ffb2cf74aedc6e0f54e1425812a381023",
+      "plaintext": "5m219k6b",
+      "ciphertext": "c9mejkae"
+    },
+    {
+      "key": "0a117a06e70641fa6694966b01c7bfc1",
+      "radix": 23,
+      "tweak": "6a643e8a09b53e286618d52c2d28e03f",
+      "plaintext": "46jd2da4if9mh",
+      "ciphertext": "h4k81a3509hlm"
+    },
+    {
+      "key": "de69e0c6d8faf6c3e605c2bd5f7b854d",
+      "radix": 23,
+      "tweak": "",
+      "plaintext": "6ga40efi5jf3mj5iiilfjld6hb0e5113g",
+      "ciphertext": "i0bcdm89ha9e82mk01emgdc6c30f9fcd8"
+    },
+    {
+      "key": "ed579d93f8e376d239daddabf50d4933",
+      "radix": 23,
+      "tweak": "cc6cce77e506e0340fcd82a6c274a792f61688b157f4db192d",
+      "plaintext": "ff20417k0ga5lj2feiml59c0aegedjhbal7f3b5jj0",
+      "ciphertext": "i893469092i3fljid13jeb28h8kcca83l4flkj5fb7"
+    },
+    {
+      "key": "113d01af811bb6002ee038c4394e2e0c",
+      "radix": 23,
+      "tweak": "4d67f4880b9dfb8e99e20a122e",
+      "plaintext": "2671bdalcem360melab8dmildm9jg920dall4dkl",
+      "ciphertext": "f7ji1a1hc4ick1jmgdamla06jg120k2ia5j27gc7"
+    },
+    {
+      "key": "285e297e3c208d9ea5254907c52b8bc3",
+      "radix": 23,
+      "tweak": "ed15cebc6b0c0e2386f6bffc20bf235ce9ad974ace90210decd9f7",
+      "plaintext": "0lfg4e7d17b",
+      "ciphertext": "3kmi2eehai0"
+    },
+    {
+      "key": "4ae33194fe4a7b3c14efdb96d0ee0f1b",
+      "radix": 23,
+      "tweak": "1a3a83b6407add33d5567043485360566cf6171f75",
+      "plaintext": "ed84dd7mcdm1ff4h42abh5d4365fh5hbf27dl7",
+      "ciphertext": "214b5die55dk945k7ie2kkga83m7eafc24fjl2"
+    },
+    {
+      "key": "4862ce23d47a3de4bf3a21e91eb42cba",
+      "radix": 23,
+      "tweak": "61840256e9f711",
+      "plaintext": "1lifmkec",
+      "ciphertext": "15g70450"
+    },
+    {
+      "key": "3f7b7bf1739814cf2b45959f272c760b",
+      "radix": 23,
+      "tweak": "bb70664adbbdff7de35e1e4a0f",
+      "plaintext": "aacf01jg3788e1l2dcm555j",
+      "ciphertext": "8k4e018kl25db337dhif0c0"
+    },
+    {
+      "key": "63ccbf0cdfdd56749aa8583cf801f6ea",
+      "radix": 23,
+      "tweak": "3ad8fa50ee80b75d93b369899237729556c85fce8d7496b6d186",
+      "plaintext": "27icb9ek02dmh",
+      "ciphertext": "b2ihdm4bl2664"
+    },
+    {
+      "key": "e631db96bd566becb992cb970d7974ae",
+      "radix": 23,
+      "tweak": "2342ec2ddfd2b3603db63c35c80f7ca06b1b73a0ac",
+      "plaintext": "h3j39b3848l3d3b",
+      "ciphertext": "l43gihce25je2g1"
+    },
+    {
+      "key": "206040fedb35f988163b23a24472c211",
+      "radix": 23,
+      "tweak": "473a9d6204e201d448d2b9686ffb6781ba8ed9907e8956eaefd997eebb",
+      "plaintext": "70eaiafgh4ec814h81jgb725i95i",
+      "ciphertext": "57c9058bd0h6m6lmeff68122b1d4"
+    },
+    {
+      "key": "12648d48b4791009ab8da9e1c14ddba7",
+      "radix": 23,
+      "tweak": "b448a0a71a47291af4a3",
+      "plaintext": "86087i8hjma956khj4a3c0559082lhib9i70ad5c",
+      "ciphertext": "04h773jb005g795l1fhf5b7i8i73386beecm122i"
+    },
+    {
+      "key": "1207ef5f218154f758cc12e78c10368d",
+      "radix": 23,
+      "tweak": "74e8",
+      "plaintext": "bjclgae0jgajjfcc7lb0d6km7gk2g7",
+      "ciphertext": "bcebe6efm2bb19c4cel6cama2c3l52"
+    },
+    {
+      "key": "a34cc497eab5348942581b8e19b95b76",
+      "radix": 23,
+      "tweak": "ba676995a506196bb6cdc9714cfc2873ae7877fd567705a7e334cab283f87c",
+      "plaintext": "94cfe65a2e6deh526lbamab044e25115g3",
+      "ciphertext": "07l8g7ghf3e3a5al74d79chcecim0mdl1c"
+    },
+    {
+      "key": "ecd2cbc88b0cbbf0dad58a1500539198",
+      "radix": 23,
+      "tweak": "041078c5f7e6c8a691ae17226f3a118883f7a368c017a6622f70987e83c2295f",
+      "plaintext": "kem4bk11kb19hh5j1b2e0c",
+      "ciphertext": "fj72l31kdlh8659mf8e578"
+    },
+    {
+      "key": "792a3e765d5aa5c799b8e8e35a0ad0d4",
+      "radix": 23,
+      "tweak": "2eb2",
+      "plaintext": "2a6ld218lh3k4",
+      "ciphertext": "m38h1hl8509ll"
+    },
+    {
+      "key": "b3f463e9c9875ae996a9d16fbba875ef",
+      "radix": 23,
+      "tweak": "d8a83d520e54de",
+      "plaintext": "h752c6if80g",
+      "ciphertext": "7cdhfd4i31c"
+    },
+    {
+      "key": "4e4424aff9e50b07b86f34eada4563b8",
+      "radix": 23,
+      "tweak": "e1ec04766be9f174a4004b05d477d7689ee26162b74b156d54a7344019",
+      "plaintext": "d3ajdm9i58h",
+      "ciphertext": "42d0d9limi6"
+    },
+    {
+      "key": "1b08a320d74f86c133e8133262487111",
+      "radix": 23,
+      "tweak": "e2f9",
+      "plaintext": "1f13j49",
+      "ciphertext": "a5fddd1"
+    },
+    {
+      "key": "aae1f11fe56ca77da4fa3e8fd927c244cb24d52d8a5056c6",
+      "radix": 2,
+      "tweak": "e01b7eb84137905c34a8c2b2a0ded05bf3a1bb0876aa66",
+      "plaintext": "11110010100001001110110010001111100011010010001110000100001",
+      "ciphertext": "01111111110010111011100100111100101110010100111110010010101"
+    },
+    {
+      "key": "e627d930dd3c5038d08deda9641a939cdc0cfd0b17e6647d",
+      "radix": 2,
+      "tweak": "5805a3",
+      "plaintext": "000110000011110010111001",
+      "ciphertext": "010111101101010101110101"
+    },
+    {
+      "key": "b171232f2c181022e444f432e948db69c8d99193659bffc8",
+      "radix": 2,
+      "tweak": "8a7b4667326c4538",
+      "plaintext": "10001010001001010111001010101001111000010111111111",
+      "ciphertext": "00110100111000100100010101101100001001011110100111"
+    },
+    {
+      "key": "8e56a091380aa8bff02fd896ce30c114b80c54a594d3eb2d",
+      "radix": 2,
+      "tweak": "3e2a25913dbf8a11979122f855a0dfe03cb32bb0ad5a51d3809ec69ef492",
+      "plaintext": "0001011110100001000000",
+      "ciphertext": "0011100000100100100001"
+    },
+    {
+      "key": "516c5361b3ef8357c20eb4309b74961b2bee39a04f49408a",
+      "radix": 2,
+      "tweak": "ab28ef9ab70d16d4e48bc2",
+      "plaintext": "11111001111001101110000101011000000011100100011000111100110",
+      "ciphertext": "11101001101010011101011000011111000100000111101111010011100"
+    },
+    {
+      "key": "9c8ff182ab779bfec84a96bba1c3b5269f65ebb630c1438e",
+      "radix": 2,
+      "tweak": "9557681ae7ce77ef9db40daae354",
+      "plaintext": "101101010111101010101010011100101011011",
+      "ciphertext": "011100001111011111101100111100000110001"
+    },
+    {
+      "key": "25581e0d17ec3ebe1b19b050eaab7a3a1bdae462b673c87b",
+      "radix": 2,
+      "tweak": "843155a7a160ed0c21a5329f5baec81403ad404525d3955a45fb864fd51e",
+      "plaintext": "01110001100000111100000110",
+      "ciphertext": "00111111001111101010000010"
+    },
+    {
+      "key": "51d6b789a40b94eedf409ba65f1d5cba5eb5034af7442fb2",
+      "radix": 2,
+      "tweak": "1f3059d37f3567424e44757d0fa83993f3e382608b98842fa1306067a4f07492",
+      "plaintext": "0011000111100011110100010",
+      "ciphertext": "1111000000010100110011000"
+    },
+    {
+      "key": "74861145a999dcb48413ec1e9689532080e18a67e8e41b82",
+      "radix": 2,
+      "tweak": "872f500039ac0039ded8109cebb873902616c20d2a0a5bbc18abbb0d6d",
+      "plaintext": "101101101100101110011001000",
+      "ciphertext": "001111000011100010000111000"
+    },
+    {
+      "key": "9749b3fe7923b5fb320075d296179027fe35cde2e0e6fd7e",
+      "radix": 2,
+      "tweak": "52ab9a96",
+      "plaintext": "1000100100011110111110000011100011110100001111000011100",
+      "ciphertext": "0101101101000111101101111010100011010111010010100010111"
+    },
+    {
+      "key": "4f95acdf6ff4ed71e54e6c3b4ef18a8d2181dd6cdd458607",
+      "radix": 2,
+      "tweak": "87b1318b",
+      "plaintext": "0001010011011111101101111111000000011111110110001101011110",
+      "ciphertext": "1101100110011110100011101100001100101111011000011000011011"
+    },
+    {
+      "key": "14e9b0316bdb419420df34d8633bb568daf70788daa10d45",
+      "radix": 2,
+      "tweak": "ba7677d345b378a3b8f27db5a9d6f687ef439a66e62fb9fad4b47ae7",
+      "plaintext": "1101000001010000110011",
+      "ciphertext": "1010110001011010000010"
+    },
+    {
+      "key": "0f99f19a827e7376896156512c34918c908173ceec911782",
+      "radix": 2,
+      "tweak": "e4701551ac",
+      "plaintext": "101110010000001010101",
+      "ciphertext": "101011011001101101011"
+    },
+    {
+      "key": "49dd89e3835bf27e69571127965938910ba42f5924e90b81",
+      "radix": 2,
+      "tweak": "e24f1fdfc58fc9f6066df47ed402",
+      "plaintext": "01010000110010100111011010101010101011111110010010111100001",
+      "ciphertext": "10101010110010110001011100101001101011000100000010101000001"
+    },
+    {
+      "key": "b8404838fbc735b48a03fbbb929ff21b462eae3f08227910",
+      "radix": 2,
+      "tweak": "73824a3a6198745f895f96894a074c90992b77b190f823",
+      "plaintext": "0100101000110110011010",
+      "ciphertext": "0101000100101111011001"
+    },
+    {
+      "key": "759cdcee925fbb5b02fabb9ee85ad18965315ad196a35fb3",
+      "radix": 2,
+      "tweak": "87fbc159bfe8bb70d1d5183d014f05a2e485fac612a1b6",
+      "plaintext": "01000100010000101100101000011111100110100010001001110",
+      "ciphertext": "01000001111111000100110011111011011110000100101111100"
+    },
+    {
+      "key": "4e52afaf852d16e32937ddfa8f8625c301bd45d3619a0dcd",
+      "radix": 2,
+      "tweak": "48c730fa65293223f017631ee2",
+      "plaintext": "001111100000001001010011100010111010111100110111000000010",
+      "ciphertext": "100100100100010100111110101111010100110111011001010110010"
+    },
+    {
+      "key": "a69f9bb95cbd01f331917186ecd79d6918c1d6d468cf840b",
+      "radix": 2,
+      "tweak": "d08893b2856c73c12da7087a8bb87514662377e561c69538ee40f1af3613c5",
+      "plaintext": "01110110011010010010100011100001000000111",
+      "ciphertext": "01011111000001101000000101100001110001000"
+    },
+    {
+      "key": "d25fae79417d28b080a8583d03083e317cf281174b0ceb2f",
+      "radix": 2,
+      "tweak": "c001a80b69ba6e73cc28a8abe3e43b104e8fb4c3fe9e75bbc80c99e8e0a9b8",
+      "plaintext": "0010011110010001101011110111000101000000110101",
+      "ciphertext": "0111100100111101101110111010010111000010111110"
+    },
+    {
+      "key": "b5a2f229f9eee04ab5eb4cc57a5d847d038042194a406a96",
+      "radix": 2,
+      "tweak": "1f5fd8306de64932916c1af0923d53",
+      "plaintext": "0101011001000110010000111000001100001101100101010101",
+      "ciphertext": "0100100110001000100110101111011101110100101001011010"
+    },
+    {
+      "key": "3d41faa6a1df1c1164ac64dd2af84622f13b1fda6f2b64ca",
+      "radix": 2,
+      "tweak": "1cd2bec5df624a770867e9dc5739ae1f62730250fe70",
+      "plaintext": "1000100110001101110001010011011111101101010001111001010",
+      "ciphertext": "0110100011100011110011000101110000110110111010010100100"
+    },
+    {
+      "key": "dc98503133f181cc00286b57442fb4e9341aba393a3fc1cf",
+      "radix": 2,
+      "tweak": "7bcb901d64c8eb3e98dd9a1627b813e37c2aa57a",
+      "plaintext": "011000010010111001011100001101",
+      "ciphertext": "010011101111001111110101111011"
+    },
+    {
+      "key": "d421f44ccd51b1bc7d516faf79143dba901f33548b05ba3e",
+      "radix": 2,
+      "tweak": "13a5933836",
+      "plaintext": "10011001101101111111101000010",
+      "ciphertext": "00101110001001001110110111111"
+    },
+    {
+      "key": "3a0d5b5d90d027bae3e151ee449983d17c514e0d163be52a",
+      "radix": 2,
+      "tweak": "42eab98916775b692367023121",
+      "plaintext": "1110100011001001110011010011",
+      "ciphertext": "0110101000111101110010001000"
+    },
+    {
+      "key": "38ef26f447ccbebe8576d8b67bd2fbeb895fc702e76350c4",
+      "radix": 2,
+      "tweak": "6b543a5225abb74f50b3c469a0",
+      "plaintext": "1001001111111001011000011",
+      "ciphertext": "1010000010000011011100111"
+    },
+    {
+      "key": "0d4e9bf56c1f871cecc5b5150eddd833f4b597bbe218625b",
+      "radix": 8,
+      "tweak": "1f8e7812f7e5ddfc9b1101bf23959fbb",
+      "plaintext": "24462713756434756331360201150",
+      "ciphertext": "32335252615051415227024640535"
+    },
+    {
+      "key": "0dbd353e46d78f548d736f0a8b5206c8f7c0073379f26057",
+      "radix": 8,
+      "tweak": "42a6a6480bbcf32d4725b26c3cea1c65307c",
+      "plaintext": "757301253064451563203445042",
+      "ciphertext": "177753505600777740240662035"
+    },
+    {
+      "key": "69a998511d188b121716c34568d4f110a848f7fa9edefff2",
+      "radix": 8,
+      "tweak": "548bb1b4564e369e156a3deb8b36a7a1f5a245fb9247ca2c11",
+      "plaintext": "23101053615167713473227623525163122003",
+      "ciphertext": "37453615110423477557116370510405736146"
+    },
+    {
+      "key": "8d368440a2f1d71a570a7d8f704e310080a3214a6e55ec03",
+      "radix": 8,
+      "tweak": "2f9e3b9f0b7604",
+      "plaintext": "0501765266531231755042462504",
+      "ciphertext": "4156676747100367504060204402"
+    },
+    {
+      "key": "742fc28120f6e7378df1b660be4c1d2a80388a3130b0b583",
+      "radix": 8,
+      "tweak": "22e0c433d0ed",
+      "plaintext": "167426706736621",
+      "ciphertext": "401226251004675"
+    },
+    {
+      "key": "7d00265d9f6a0d8d3bba037db8df871a79c7aa48d2b362d6",
+      "radix": 8,
+      "tweak": "",
+      "plaintext": "303644126400277130154241041",
+      "ciphertext": "442271606145667416300563663"
+    },
+    {
+      "key": "7d5f150f21b9f3ec59f2bfbb49b3d63085f365276b227db1",
+      "radix": 8,
+      "tweak": "9fad9efb5e8516ec87a170e5",
+      "plaintext": "35077077522771",
+      "ciphertext": "20123214775315"
+    },
+    {
+      "key": "fb67cfd57442b6e8ef78f2c937d6570d0eb9ec25ee0017a6",
+      "radix": 8,
+      "tweak": "5132575f8f543e27634b58c44fafc57d48f9309f",
+      "plaintext": "203004202027543534553234021606075350311",
+      "ciphertext": "201011645076156340764756337415546150542"
+    },
+    {
+      "key": "b1167b39d51a01db3152c88048ca11de7ae8a7260a636ad3",
+      "radix": 8,
+      "tweak": "0e80e3f6ad13aa729b1c90de7b6a22e180a9b6f5f2fca2ad5ed353243ddd6d",
+      "plaintext": "20232174254",
+      "ciphertext": "02256414706"
+    },
+    {
+      "key": "ca1c82d123f872bb89ae9833b93f251cf65f1644637c7c08",
+      "radix": 8,
+      "tweak": "7ac9b69203b5",
+      "plaintext": "0324030322407657266106015650",
+      "ciphertext": "1660511460717731606664726651"
+    },
+    {
+      "key": "3b0d37cb76699409bf04601f4a89403c0b74b97b1ffd486c",
+      "radix": 8,
+      "tweak": "e59284aa0477dd0904d0",
+      "plaintext": "06162376705554203515671003566",
+      "ciphertext": "00452404075760675676247142371"
+    },
+    {
+      "key": "7f3373fce8cbb3688cda8e9b6e1361541a63ce598ca1d232",
+      "radix": 8,
+      "tweak": "701d9f332e165cc9cb102f912a1723aef65b7ef63aee38a2ff119ec1af",
+      "plaintext": "44636404",
+      "ciphertext": "20367514"
+    },
+    {
+      "key": "69042957b8d3b4ae81e5543bae9420aa0177c26e36e2ee53",
+      "radix": 8,
+      "tweak": "ba",
+      "plaintext": "06546156233342177534424231516041013606170",
+      "ciphertext": "73516461477615074726420636052264354233727"
+    },
+    {
+      "key": "895cff65fd3fc4ade9d35551d52d09618af9b25815f59f1c",
+      "radix": 8,
+      "tweak": "ecfcfc58956d62e8df0a36e50b7a510215257a",
+      "plaintext": "0770073400316636376707167551631247741551",
+      "ciphertext": "6631142235161247035103777077770153054740"
+    },
+    {
+      "key": "897eb6fe606a5a09c8769436499a08ce8307e86240e8d28b",
+      "radix": 8,
+      "tweak": "8826d50be0f2bd90",
+      "plaintext": "12166315564",
+      "ciphertext": "53521670731"
+    },
+    {
+      "key": "64596f7126bd2ad432f8507d40e7a530e159b003c13a39ac",
+      "radix": 8,
+      "tweak": "57e89f269e6b3b6fb55582631184129edaa9b385a4ce953f",
+      "plaintext": "03670237267352541163545406643014226",
+      "ciphertext": "15317605712252156667114344531156453"
+    },
+    {
+      "key": "1a854fd366e3780910d208d19e8e39e17c127b58551539da",
+      "radix": 8,
+      "tweak": "3632a38a6be1d8",
+      "plaintext": "23221713244302224",
+      "ciphertext": "22674607113325425"
+    },
+    {
+      "key": "d53d8d2244d6674a3ff02a96c9a9fa9d82ebc546d90aa71b",
+      "radix": 8,
+      "tweak": "cd4ddb508c6b7bf233f03921c373d220ae945182c6",
+      "plaintext": "5163447",
+      "ciphertext": "7703746"
+    },
+    {
+      "key": "eecf3b1603ae7a079631fae2c58b10ba4b62185e8d60c7d6",
+      "radix": 8,
+      "tweak": "91d8",
+      "plaintext": "126011124242543052601406134230532624",
+      "ciphertext": "306471143527045624447552457475123036"
+    },
+    {
+      "key": "78aa9903e074f0c6cf46ea5f3cd066a4c06269b8b0778a8c",
+      "radix": 8,
+      "tweak": "e218a3379e86fe9fc96428",
+      "plaintext": "644654163701573",
+      "ciphertext": "376117662522602"
+    },
+    {
+      "key": "d5150013cba3be52c0636e0c74edeb1d59849e9bb5692976",
+      "radix": 8,
+      "tweak": "ee1cf82bba1944237affc0f703aed8eb78811aec582ad4b97d",
+      "plaintext": "343447376615336370026001351663135002312715",
+      "ciphertext": "523415743453252351300274222105452307270245"
+    },
+    {
+      "key": "7ab7c587e6597ee351e6e2df2fca8bff13c363b81307f487",
+      "radix": 8,
+      "tweak": "692d6fa08e288c95f5f7b4093e31e8",
+      "plaintext": "06116453367",
+      "ciphertext": "67333362534"
+    },
+    {
+      "key": "c94a20fbf4daf9100715c174a330fb9c5cede1445581db1a",
+      "radix": 8,
+      "tweak": "127e2b",
+      "plaintext": "1023517137004504176423516552261222360302",
+      "ciphertext": "6641005130167453305445324411611756056265"
+    },
+    {
+      "key": "e614630004f0891384cb6a0bc916ac4ac502294d674d123d",
+      "radix": 8,
+      "tweak": "d682a1ec375d3caaf52c408180141822e3a4c9ecbe",
+      "plaintext": "0345663506771004103720637153",
+      "ciphertext": "1547240315704054631015314330"
+    },
+    {
+      "key": "850f44323fa42eaa1263807ca31a43e4bd02f5ccef1101b5",
+      "radix": 8,
+      "tweak": "cbccf46c36bc917ed46f053fb7636ca3fb19671b01649b8a5939db",
+      "plaintext": "76143142323455171673172321757131",
+      "ciphertext": "47031062744644260762666114772146"
+    },
+    {
+      "key": "8a8193623a74ffd17291b575032c161997e04f4cd0d94a55",
+      "radix": 10,
+      "tweak": "9b9c1e1ef344cd",
+      "plaintext": "39776900566716111414841322932666418608384",
+      "ciphertext": "53510089899216882802025734395360606826088"
+    },
+    {
+      "key": "bdfbba23eb73eac835eac14874b651745c633e6a263ab668",
+      "radix": 10,
+      "tweak": "7b9578ac6302163c",
+      "plaintext": "644367581671343545530449508628600915",
+      "ciphertext": "329957411847016440091754099759228619"
+    },
+    {
+      "key": "cdce57f02f68e00fa7a80245e347a30a9681eedb8de11a04",
+      "radix": 10,
+      "tweak": "d1",
+      "plaintext": "38835091869273",
+      "ciphertext": "60850606045526"
+    },
+    {
+      "key": "6ae724392d9d212d9019edc929fffb60e3ae4e2ec2c6ffd6",
+      "radix": 10,
+      "tweak": "efb37a63c65ccff2c431ce1bd7",
+      "plaintext": "4006629817451306774638100422452891160523009",
+      "ciphertext": "2269998855287479558167084847188923503642510"
+    },
+    {
+      "key": "816368b93a910302d194df695a2adea42f18ee6b604cf097",
+      "radix": 10,
+      "tweak": "316ce8900093",
+      "plaintext": "89656756547013522744003883013993817163412813",
+      "ciphertext": "48640421779254335258205224008578970384855420"
+    },
+    {
+      "key": "2bfc4aff5e89d66b858aff3a21a7c5a7ed326edce9d71e0a",
+      "radix": 10,
+      "tweak": "1ef51801c065449c846f0aef9328",
+      "plaintext": "59490078925",
+      "ciphertext": "27125355228"
+    },
+    {
+      "key": "d9008c2ac5ffe2a4a118ef19ca33084a7cd38df0a26f4ecd",
+      "radix": 10,
+      "tweak": "e732b8268cb22650",
+      "plaintext": "373080727",
+      "ciphertext": "672691066"
+    },
+    {
+      "key": "c1afaf72170b002cb54b96f19da920dfe03602515d5befff",
+      "radix": 10,
+      "tweak": "70a3",
+      "plaintext": "175512940790594324",
+      "ciphertext": "030999740730389834"
+    },
+    {
+      "key": "677ebf9ea80756ade2752b0a728d0789333576fb8b659f91",
+      "radix": 10,
+      "tweak": "d32b059f4de5c6148e4bf811704d3b69faa7faab58b165",
+      "plaintext": "9200438963626",
+      "ciphertext": "3621832334336"
+    },
+    {
+      "key": "e0624a5f22bade872494df60a1936c32c7bbb3950b92c28d",
+      "radix": 10,
+      "tweak": "",
+      "plaintext": "0395911012939",
+      "ciphertext": "2572804298681"
+    },
+    {
+      "key": "4f23fcf225f55e0247b5e71d78afd4dc19d17927ae1bc70f",
+      "radix": 10,
+      "tweak": "952dc90719fe0f5888d6e381178ebc",
+      "plaintext": "2268136868812734386526",
+      "ciphertext": "9989512853718460724404"
+    },
+    {
+      "key": "d111ea4c487c0560429ddb7f65aa898b279b03c59efde06f",
+      "radix": 10,
+      "tweak": "ce16394a4c11a496a1b58852cba3717894eea3039b3797975a0b7b5d5870e2",
+      "plaintext": "6535285248235360742",
+      "ciphertext": "3633613011513629093"
+    },
+    {
+      "key": "53c5c53060cb77301278c443e366f07a773011bf41ed6054",
+      "radix": 10,
+      "tweak": "9ec7b48ca85ada4f281c6db925f8e47f5c7b1bd3",
+      "plaintext": "7753162103638387273951027845463792759288",
+      "ciphertext": "8308399129887603174006257868825262750121"
+    },
+    {
+      "key": "17c0084dacc1c03a5c6c9b4ee70a60fb4e007255dece5762",
+      "radix": 10,
+      "tweak": "981c66df501b86fbbf12e45690a9b321a63f7292d0b92ba3",
+      "plaintext": "6301708698021415800778248899807122118871918",
+      "ciphertext": "6967291556294017728744934474993586766257755"
+    },
+    {
+      "key": "fced8513cd0d810f66e2343348404699bbe122c6456c0315",
+      "radix": 10,
+      "tweak": "91e9bf3b7e7e063ef74ca8ed31df66a2c52ba990cb",
+      "plaintext": "93679217470378346430547204310570554360618501",
+      "ciphertext": "00473962632761575816817342611557099528488887"
+    },
+    {
+      "key": "c5be2b6f4ea7f76b44a304289d9f0fec11d2e62faa044aee",
+      "radix": 10,
+      "tweak": "1ceee15c66bdc7e9b068a5a83da912949e3458a02ac856c3af498556",
+      "plaintext": "2599922736826363288594119",
+      "ciphertext": "0998536725924720727945916"
+    },
+    {
+      "key": "3b0b0fc2058623b2384c45130533fdef18e755ed34fe69a1",
+      "radix": 10,
+      "tweak": "b8c0357094eb40399001d0d8760590acde87ff20744fc08744",
+      "plaintext": "9808059139909799890390311730980151",
+      "ciphertext": "6454593892622709156753775300534020"
+    },
+    {
+      "key": "08fc37a4d2df86e86833a3c38817c31033b0e105e277648a",
+      "radix": 10,
+      "tweak": "d9702cee4fa6b470169e",
+      "plaintext": "5025495605752713572",
+      "ciphertext": "8752048076998518373"
+    },
+    {
+      "key": "467389b34b74de6a8e9790c371e932f65c64ae6f2b9a874a",
+      "radix": 10,
+      "tweak": "021a68",
+      "plaintext": "5976223307",
+      "ciphertext": "4235706019"
+    },
+    {
+      "key": "5e35441c94657907bf97656b2a7afa74987f2cd131cf2083",
+      "radix": 10,
+      "tweak": "f53a487ae10b9ccc87558bfe9e783053",
+      "plaintext": "225947918562781922641445790101",
+      "ciphertext": "729289435467442981239852096837"
+    },
+    {
+      "key": "c4cac48d588c746d288ec0501dcc0bbacdde5cc6da65a35b",
+      "radix": 10,
+      "tweak": "767992777f0131305779a8de90faa7",
+      "plaintext": "19887796528181804811",
+      "ciphertext": "61952991943704364703"
+    },
+    {
+      "key": "3a9e6d0389849f2c945e7742e5faf31ea22b19ce9e1b251d",
+      "radix": 10,
+      "tweak": "e492b527877709",
+      "plaintext": "1493038624619",
+      "ciphertext": "6950718517624"
+    },
+    {
+      "key": "c0e4aed2356f28900019a5b1aa5846e1dc8e23ac6b9be1cc",
+      "radix": 10,
+      "tweak": "1d914c07",
+      "plaintext": "410971735916846688110014947",
+      "ciphertext": "268350017596768898634668328"
+    },
+    {
+      "key": "a61b5e5b39619e51925811528114b963a89284c27a6e3ea0",
+      "radix": 10,
+      "tweak": "0a655f7a64775cfaead0102a33b557214880401558",
+      "plaintext": "65256403953753",
+      "ciphertext": "32211875133845"
+    },
+    {
+      "key": "ba2cc72a065ce19f72c34946798c31d67ffa239bf4526064",
+      "radix": 10,
+      "tweak": "8ba6de06a2f19c79a8b584459c811c11f6d49fbc",
+      "plaintext": "0830054647539505404050911439",
+      "ciphertext": "6595089474775723381463911821"
+    },
+    {
+      "key": "738058e8815027c51a992d973ff9ccd3ba5f1f9a09e46df6",
+      "radix": 16,
+      "tweak": "0a66f4929a4ed5f9b5cb29785ef1488fc7ad3a",
+      "plaintext": "795a277e7527e461131c9dab6c60025cef",
+      "ciphertext": "ec56bae74ba40f641e4eeb087e2ae1493a"
+    },
+    {
+      "key": "02bd4407c4edfd88b57179c7ad38b7240c793ee760b3556c",
+      "radix": 16,
+      "tweak": "fba2",
+      "plaintext": "a51823100",
+      "ciphertext": "b310c7e01"
+    },
+    {
+      "key": "5fc718f63e9ebd3c349685da2d19095c732fde84419aa816",
+      "radix": 16,
+      "tweak": "",
+      "plaintext": "e9ad2ae59c9ee39c97ebc2f3e74837",
+      "ciphertext": "a7595621c932a03aef9ece953d91c7"
+    },
+    {
+      "key": "cd4ed27854824c6609a59a336b64148b6134a12afa6f7702",
+      "radix": 16,
+      "tweak": "5f791731f8b59df964e7fe7c1e",
+      "plaintext": "c8bbdaca18f488c22",
+      "ciphertext": "a4e93a163dd9d689b"
+    },
+    {
+      "key": "9ab8b77dbc6e8c776859e438e87a5d1e12cea232d309ffd7",
+      "radix": 16,
+      "tweak": "bf6680",
+      "plaintext": "09b17ebdc8d",
+      "ciphertext": "b05a5c4b87a"
+    },
+    {
+      "key": "8bb53719767c799cfd0a24d88511bf2f76d96f97af2b4673",
+      "radix": 16,
+      "tweak": "4b7acee0e27233b548725c51364f8580ce1d1eb72c46",
+      "plaintext": "7cd7eef24fe31a7d3b4c99a2413f8cec0dccdc885617",
+      "ciphertext": "d62f3e96068a7561aa98da9c7585948bf5d4d86fa576"
+    },
+    {
+      "key": "d252db26b76c96df3eec9b24e111ae40b34c64435323c640",
+      "radix": 16,
+      "tweak": "f9da8336ae8c582944f1a4dd9cb5b10e33",
+      "plaintext": "91746fdf1489fe3",
+      "ciphertext": "2088af7a6fe8d75"
+    },
+    {
+      "key": "6f18adbd4b1b07fe4e7cb80d6a3ac92dfcc76da544ae17de",
+      "radix": 16,
+      "tweak": "8e5153bd3b6b644c72fd3939c134f4",
+      "plaintext": "77f78cd48f5163a9587e0898d90c7c13",
+      "ciphertext": "b278d1198f540714efb58113f1373c8f"
+    },
+    {
+      "key": "c10d6c835b2c610407b12f3f51519b09c1fca9f31c8ec871",
+      "radix": 16,
+      "tweak": "c836002d860ccc6a7d4690cf9fe6a2147e006c3930b4a1a88aef4bed",
+      "plaintext": "41e327c6b932fbdc2ec322556f935c0d14dc74",
+      "ciphertext": "b79a180a48beb609abc4de6d0dee64aef2ebb6"
+    },
+    {
+      "key": "53ed81b27c7def4a01dec63c412d4a6663fe203597c520c9",
+      "radix": 16,
+      "tweak": "8f155c1fed939f3ad24ce933d96fe08c489b38bb5780f55efd",
+      "plaintext": "af3fcf1a88566b4",
+      "ciphertext": "809ee02be860883"
+    },
+    {
+      "key": "5859926a3240357b388a1e36fb77b8c6586fb2c0907a73dd",
+      "radix": 16,
+      "tweak": "48ca2c78ca38d507681c35c345b6d6bf4dee0d45c94caecee10cfa976ac326",
+      "plaintext": "c7fb6363fba157c8f3b83e8",
+      "ciphertext": "59baa64f69d016427c628c2"
+    },
+    {
+      "key": "4f2f5a32421e5fafc8af5b92f9cae83d89f8984015277647",
+      "radix": 16,
+      "tweak": "3aef2727f7a357835e045ee8b58e0576055c3c09772610f80f",
+      "plaintext": "6e363d585ee63ae54f",
+      "ciphertext": "ed5145212142333399"
+    },
+    {
+      "key": "556322a86e3688d85d0a45eb707b8c077fb2da677d413396",
+      "radix": 16,
+      "tweak": "79134353fe3075137d73a15ae0f5b4aaa77df78007d9d0c0",
+      "plaintext": "2036633665478ec1875a7",
+      "ciphertext": "e73d79a1be3f591a800f1"
+    },
+    {
+      "key": "160c6d9c936531fc0b2bf1ac52b7aaeebd9aa0c916acfcbc",
+      "radix": 16,
+      "tweak": "67981cfbf537d556ca52b5d5faf00b7e32f6850d2c20",
+      "plaintext": "aae7d0e09965a637a7f216d4e00c2bb6ef",
+      "ciphertext": "8e7a3fdcc556cf9c302e15a26f53a31e09"
+    },
+    {
+      "key": "a3d081887beafb3a5f4978f1ed8c6e074ea44092b166c49d",
+      "radix": 16,
+      "tweak": "730c217717b42fec94606ccdb46495cee49aa8252da4a9797d2cbc4c33c5",
+      "plaintext": "809b7086221e98f35733c66de34166e79a1974d06fd",
+      "ciphertext": "fc3ad2853c0988203ded73d887d94be9bb274c91b90"
+    },
+    {
+      "key": "eb28f457141d4f083d5e9ca75a9e8b9e9e50a60439305d91",
+      "radix": 16,
+      "tweak": "3640f9",
+      "plaintext": "32157993ef01ce21d1dce2d1688c7f9aaca38",
+      "ciphertext": "1df0f7e1db02a48bacca55eb9321feda25d3f"
+    },
+    {
+      "key": "30de9ec3168ab212798e8bcc680585800df72acb7b984a2a",
+      "radix": 16,
+      "tweak": "940d04734a1adfc2d27cc10fed1a6ebc0a3bc8a2c293",
+      "plaintext": "a345933ee3a7f868f333f81cace0",
+      "ciphertext": "9d4beb745df8f4ac044d9b52498f"
+    },
+    {
+      "key": "ffe22e6150b6c6582823513b50db25edc05938c58f5c50a3",
+      "radix": 16,
+      "tweak": "3ae26c6fb481fe",
+      "plaintext": "1e46156",
+      "ciphertext": "b322507"
+    },
+    {
+      "key": "a386640fac2cd1fba9a5ce2184419efedf11b92edbec443e",
+      "radix": 16,
+      "tweak": "8b39cc71c8f3bc75ad7d992bb4ed2bc0f276033c5aa25c0607ad",
+      "plaintext": "8a599199ae5da53026e123b1fd363811f32e5",
+      "ciphertext": "458cdca6f36b9b1725d7b10840935b39ce001"
+    },
+    {
+      "key": "f5bd5e5d5e2fe9dbc7fd3b1c8081bcc59c89477cd98f6a0e",
+      "radix": 16,
+      "tweak": "352e30d0f0b2750e6f5d6d6d9e5960bade016ba14bb553ad74a3ae1c4638eb81",
+      "plaintext": "0882a0aa3014b56f5ef5",
+      "ciphertext": "f5ee924e37c10788d23f"
+    },
+    {
+      "key": "8523335f5a9bb198a1cda735c978f7773ab94f0b59663eea",
+      "radix": 16,
+      "tweak": "9a715634a3",
+      "plaintext": "f85f48bd41479ecf2927eb81800433a0b2867f44b",
+      "ciphertext": "e334580fb1bb25bd1323674e92dec730402f6af82"
+    },
+    {
+      "key": "26f1a3a7c83d93f48397b09d4b8e167241abd9f2cf2acf53",
+      "radix": 16,
+      "tweak": "62d65ff6c9dd911c82",
+      "plaintext": "9acef467b770d65854407602e11b9adc6",
+      "ciphertext": "5424992d4a064ce6c183f918f5905fdec"
+    },
+    {
+      "key": "f0c5b6efae7555e39910104d238b74de2a31e334eeb77375",
+      "radix": 16,
+      "tweak": "35c4c9f35d5cc372be9dd3",
+      "plaintext": "6a21712ae59919150fd",
+      "ciphertext": "29db81d7499a325ed20"
+    },
+    {
+      "key": "562c24689dbe4d775e8d6fd0f3cf1bd239b636374e561a8a",
+      "radix": 16,
+      "tweak": "87fdc10f97fbe604cf175561",
+      "plaintext": "557b600be429cf6ac50e7e66f72f37ad127477d4f59",
+      "ciphertext": "59106604d4e277f171ff8e31e20a7e95c8cf7c31557"
+    },
+    {
+      "key": "7ff2b0f9ccc1502e2d0dfbf0384605401fbaeafca774645e",
+      "radix": 16,
+      "tweak": "2a8300",
+      "plaintext": "7618c1df589bf5ab9f77e236558ed76bfc62e4d46c4",
+      "ciphertext": "74e1a32fbb5692f78f4baff3f2c0135af7467b7e67f"
+    },
+    {
+      "key": "1eee6b382801dc31b887163f1a9eaa670020e9c140fdac36",
+      "radix": 26,
+      "tweak": "16ed61051718c62a66e0960f4ac33b30b17e6170f123db112b1ffd",
+      "plaintext": "53j6837k598b",
+      "ciphertext": "o26ce62l87m4"
+    },
+    {
+      "key": "9d546fff40e374174d6af86fb260c70816aaa0fb9608c891",
+      "radix": 26,
+      "tweak": "52c03819e86a5327",
+      "plaintext": "46d2l02gbj0g6431a64cie4dea9nhlj023bkda6",
+      "ciphertext": "hg272cani969fim67667f293kap67i8ii8iekn8"
+    },
+    {
+      "key": "6ae774bfa4b1851fd66b791af988fb73f11513566d31447e",
+      "radix": 26,
+      "tweak": "918f",
+      "plaintext": "no175mnkmo4lo0fmc2pd",
+      "ciphertext": "j221kccp7ffji44g72g4"
+    },
+    {
+      "key": "23f9770bca4cb1a2453e829f24a1318e5a85593eed6bf4b6",
+      "radix": 26,
+      "tweak": "ac77a46e3d43499f81cce1a463a5f96afc1ac5f22f2433",
+      "plaintext": "4ogo507hbee08b66pp0d40kibh3iecb",
+      "ciphertext": "6mf69j5eh9b0pjoi01mo66n1hh6g7i2"
+    },
+    {
+      "key": "0038bf8c3faa6519264ac4100c07a8d9a7f012aa2d5fdfe2",
+      "radix": 26,
+      "tweak": "6f3d12b652251e104646",
+      "plaintext": "o6fbm4md",
+      "ciphertext": "hhca8pah"
+    },
+    {
+      "key": "d6cc2c22af960412da06d68cee574b0d296ef9340be5e9d3",
+      "radix": 26,
+      "tweak": "a94ab40a278bf290c7ab3ccc28335805fa0586b992cc8671ef",
+      "plaintext": "ni2d6ijfd9fl6lc5ag6o14hi6288di15npg2187bik6",
+      "ciphertext": "k2278efl4c6fmko1mke05f5ahgpjpfmo5mem8ecp8kk"
+    },
+    {
+      "key": "fcfa64f265e6e0f92c7f78c326f943cb56b9721a3123ba23",
+      "radix": 26,
+      "tweak": "48d5e1943b8c8ba558bd28",
+      "plaintext": "m87j03fhnj0",
+      "ciphertext": "49m8bdk1j9i"
+    },
+    {
+      "key": "4fa8dccac21843c956d08f5251f8c0f82c96509411ea94c5",
+      "radix": 26,
+      "tweak": "85f2c9b4a4e74abd9fc6043b17566c3c5097",
+      "plaintext": "m7lh2cle4en487",
+      "ciphertext": "m1mm95ap3dnnch"
+    },
+    {
+      "key": "7cd958a58e5c7117c29799213732ca778e94325b287d2e9b",
+      "radix": 26,
+      "tweak": "3cb32091c09c58cd2fd7fa03bb09c171ca4814",
+      "plaintext": "bd9gnp2hf929k3g4ph6227b9",
+      "ciphertext": "97if3if13mc0lfb1n2db5gfc"
+    },
+    {
+      "key": "d60b6fa6184ad51c1f1c544748c67e3f65c531ab1c66d911",
+      "radix": 26,
+      "tweak": "975fba54f8",
+      "plaintext": "0hlbpb5e82i8oon9i3014dkj601i3jjagi",
+      "ciphertext": "cp332562op7bp580f8mdi00m24h6ii0pkp"
+    },
+    {
+      "key": "a9ec443478684b5e2792f8aa79f3e06379ab5a0ee21f251c",
+      "radix": 26,
+      "tweak": "f576965dc23ee53ab47cf151d2abb4cab0ee0a7c5871a5",
+      "plaintext": "1b1lnnd1jcfp1kd29oap2b4169h28c96n9",
+      "ciphertext": "6ogplfagoen684mocc80gf4g7giif87pgb"
+    },
+    {
+      "key": "1a81daf772cfff5d2f5b6e50ba4101eeeca65a1b3627314b",
+      "radix": 26,
+      "tweak": "6a8ccf9f54ec2453c68fbe0d73d0df8621bad3197825d10b7b",
+      "plaintext": "ka8mkbf2mdbo6ej7m7539f",
+      "ciphertext": "ehmi09pd9ip3kf8hkch8c7"
+    },
+    {
+      "key": "cf39b8f5a201f4b061ce2f7f1ce41e20c06f65f6cf22e21a",
+      "radix": 26,
+      "tweak": "f4bba2b9a781f4eed592a3e2215cb0",
+      "plaintext": "2133b58b188kmd88",
+      "ciphertext": "j2dpjdbpecdo60mn"
+    },
+    {
+      "key": "ac3a81141ab146dff04070d4965ed7d740d7e2a76745d0e6",
+      "radix": 26,
+      "tweak": "857d21c2e74549f10376c504aa6d810f0b3c0fa609",
+      "plaintext": "cf7kcgko6oje1ll1c6lo17aie3gm",
+      "ciphertext": "boj97g7pj3e1dgo196kfmac7h88j"
+    },
+    {
+      "key": "91facfc7ca343801a2d3e3a94985b3e8808e244859127b01",
+      "radix": 26,
+      "tweak": "f9c318dcc6877bb1",
+      "plaintext": "hkb553590bmih9fcibiaj30ff6pken4j7l6nddne76e",
+      "ciphertext": "6dd38h1bch2ipa0jcp7cgonmmgjm56f8j8ga5dfe7en"
+    },
+    {
+      "key": "30cf159fbe17c8dbe8e9834494a2432aa3fc813bf2d14f18",
+      "radix": 26,
+      "tweak": "75b33f2ce6c315be1e00c27814b0006aac829d966cd469fd18",
+      "plaintext": "4ai1aca206je8i8527a1p4ajkbgmle3j7njk3ndg5",
+      "ciphertext": "59n7h65f48ad8n4l2gka2i97b6dh645hflaacfi22"
+    },
+    {
+      "key": "aee9a04cb2d69927323974b47da3e71e821fddd244e640da",
+      "radix": 26,
+      "tweak": "4f9360d9e63b1a90ceb1606471",
+      "plaintext": "f0o753i5npk5h",
+      "ciphertext": "a8mcc6f7okiib"
+    },
+    {
+      "key": "024b731a8cd9ef92b93889f4e7184e59ad19a33679652730",
+      "radix": 26,
+      "tweak": "b82a55",
+      "plaintext": "2iak0pdan5n665",
+      "ciphertext": "c233cccp9fj96f"
+    },
+    {
+      "key": "10c21bb4f01559ab56718b0645b65ec3cfe5375156ab710f",
+      "radix": 26,
+      "tweak": "8187ff55803e034ec73fd21c8230",
+      "plaintext": "ala9gbnl289n1065ocn7",
+      "ciphertext": "2mcmaf37oafh44c3p6h2"
+    },
+    {
+      "key": "001fcab080f76db9107e2c1978968acdb3292c947c1179c8",
+      "radix": 26,
+      "tweak": "5414397a4b10eb9e898d31e86d1791559f39a60d1ffee3744b92bc7bbafc",
+      "plaintext": "m6c6i435m71fgo2odhnd5dhf44aikk",
+      "ciphertext": "jd2napc5dko8o6fngdcih5e94f96i7"
+    },
+    {
+      "key": "3ec7f8d334f6aa279257f709c37590b4aa843f1242037b6f",
+      "radix": 26,
+      "tweak": "",
+      "plaintext": "jm0hi4g7247e6jjhf093gb67kagoja6ggc7n2c9",
+      "ciphertext": "n3920ik0eno5op1p8mj3lbpn984ha1ngkmbcmin"
+    },
+    {
+      "key": "aeac808813e22aa75cdb34a51220fb2c6d91ea41d954edcf",
+      "radix": 26,
+      "tweak": "c9cb4cf377c4335d2729cb730ef63f18c305ece199ab253c7c7cc49c54fa6e",
+      "plaintext": "g72mh6flll1c556j793ikob8oomjeg65kc1bdjo44851",
+      "ciphertext": "nkmb0d3o0ih5j96mfch9hemm9pa8a93odbpn8n457ggb"
+    },
+    {
+      "key": "3edc8670874768a0565733d9e0c9913698450040960edc3a",
+      "radix": 26,
+      "tweak": "00189719980418578b",
+      "plaintext": "ljg92hl8amk5j",
+      "ciphertext": "8fg6nechgclep"
+    },
+    {
+      "key": "2c906bd57f71d3c076b03b1c66df3e14bb9c22db0d085d14",
+      "radix": 26,
+      "tweak": "3eee0e0e6e16c84bb1325673455a6e2b24292e",
+      "plaintext": "f2igac9k02gj1nn5f92h7c22m9i4cm8nkg",
+      "ciphertext": "5fhjkcd38661hd0d8lb9k4lg9djlh9o5f5"
+    },
+    {
+      "key": "788094b0cc9e24883d4b1fa574ae2ef4a7f8738819ae2012",
+      "radix": 26,
+      "tweak": "7d361a2905b62ebeb71715968dc2696b1315e7b49b2820",
+      "plaintext": "ff1cgcaf51115mb94ddmihobpl6jehhhm9jfn",
+      "ciphertext": "0lk67e3njj0j50bl4gpg5i6kad80j95j68kp3"
+    },
+    {
+      "key": "52b6d5eeabfd695a61e873f0dd2230c0193b7bd132e487c8",
+      "radix": 36,
+      "tweak": "57fab8b62718c0436d62f51b40c209aa807b76aa95dead9a",
+      "plaintext": "gm3vb6waw",
+      "ciphertext": "azz2g9q48"
+    },
+    {
+      "key": "b9502fd0a113e0971c857eee000b5b8db6ae1d179b5f1d38",
+      "radix": 36,
+      "tweak": "87c692d8e30c207d6257ddcb31449118b4fef0f7b9e4",
+      "plaintext": "qx2flupsodztc2ibyricve6ab",
+      "ciphertext": "umyztqct5518nf8nk9bh18ent"
+    },
+    {
+      "key": "bdc7dba1bf186998da4827c2e20e105fdf185baa35de5f51",
+      "radix": 36,
+      "tweak": "8921f56a8eca248e59d402acbac90b6f6d8bee",
+      "plaintext": "05c4m7nkfz8xx2nu1",
+      "ciphertext": "0d0n2c4n8k5942qb7"
+    },
+    {
+      "key": "ed50f0940905a6522883682d5f26f8562ce460168e3a9f15",
+      "radix": 36,
+      "tweak": "e7",
+      "plaintext": "3c6v157dh06y3n5uho",
+      "ciphertext": "tl67hr41dwqmps211g"
+    },
+    {
+      "key": "c694ecc1a674030350f9aa3ee334b99dafcd4507dce6a517",
+      "radix": 36,
+      "tweak": "826de04141e82e816ba54d0947c17a5d",
+      "plaintext": "wcgot48e0rmrrby8zkbj5e63oyjdi23",
+      "ciphertext": "15frryfene8pky8kje3348yc73l0r95"
+    },
+    {
+      "key": "32ded01939a60862244fbd8921c6a3e9fffa807c8b6652c0",
+      "radix": 36,
+      "tweak": "a3c265de",
+      "plaintext": "2ws4z5h",
+      "ciphertext": "4dan8k9"
+    },
+    {
+      "key": "2ebd60d1bda7cf054427e8c249a0cb0328f2c55a3c179789",
+      "radix": 36,
+      "tweak": "05f1022e",
+      "plaintext": "kmt2y9tnbrx6cogqouyaa0po3o1h2j0a6yz0dq",
+      "ciphertext": "ala4e7dubf1q62yosom6ilivsh523bv5e7u8on"
+    },
+    {
+      "key": "d26146a337ecea21e3b26d78915093915c93dfc58faec39b",
+      "radix": 36,
+      "tweak": "d872389585a23912b88ff5284020fdc14dae4206f5382030fccd9bc8298ef8",
+      "plaintext": "p51xxp2qbpmp95mepunj172tkyqyt4pcocue990f33x",
+      "ciphertext": "xdar6z1xn3hd5fd77ocoa7vdgbbhwf2vwfak8k5eol6"
+    },
+    {
+      "key": "a666bc41204345dae3263ec82b9e44665489d4fca5444fdf",
+      "radix": 36,
+      "tweak": "600fdee835c1c3e3c1123215414253193626fd5f6e0cacd81a384b5a1f5fe6c2",
+      "plaintext": "dyr494yy1s919w546m2l3j",
+      "ciphertext": "t7u787i79b28nmj8lco2s0"
+    },
+    {
+      "key": "0ca4a2c43817da0376df9c5c598b7b99169d1f583bb17d0b",
+      "radix": 36,
+      "tweak": "0dfa1151d702512eee34d0d4f9025d6588bd1ae7c7dc0c0ff1b057f1d2b37f63",
+      "plaintext": "jo58v2dhnlcn316dujb8tgc7n0vz",
+      "ciphertext": "q6sazfxqq818ge8qgdsn56evgl7w"
+    },
+    {
+      "key": "9392f209aa945fdf414d5122ef368b8ce0e0c7aa4b3770c7",
+      "radix": 36,
+      "tweak": "c5b8eedf91c9c8bfe767d0c364841aaaa9",
+      "plaintext": "dwswv9tkvz6zcgal2xkedqtaz0uvt75f6yvqpg9rgb",
+      "ciphertext": "qb14jnuj786031fz7mhr8qb0b5nserbaarb2wynh3p"
+    },
+    {
+      "key": "d3c124900d571c281a007241595cd0bbc2830dd55a718869",
+      "radix": 36,
+      "tweak": "608627b9f30396",
+      "plaintext": "qsl4e6obb8wweldichw47p25zd4k5gede1fa5ivfp",
+      "ciphertext": "8pvcaq67cd9ncba1tqerrmjx2pr0lxzjot8uk6ka6"
+    },
+    {
+      "key": "2746de105163c26128f80595a6da24b78053cbc6d8b46253",
+      "radix": 36,
+      "tweak": "07aaed2639c5de7358768635de9f6787ed271d3e53dff4f7d3601a90",
+      "plaintext": "vdjiwhs558057jpyo",
+      "ciphertext": "oi8s806sxi5wotp5v"
+    },
+    {
+      "key": "2f0faf29ecaa2d749ac9a47641e10687ff53b1f5fc7a350d",
+      "radix": 36,
+      "tweak": "ec8bc2810eccf4d711e4089d078fdc7bd57e8d9526ae12",
+      "plaintext": "6kmndhhayzvfbrrx9s7dz4w",
+      "ciphertext": "aqnuqr75syoo3ak8dpl3r6t"
+    },
+    {
+      "key": "b74a20550b20ef9ee3aaabab31f5775713977b0da22d7cb3",
+      "radix": 36,
+      "tweak": "5429e4f5fc6bc1c22d091c63f2866d695d7606d68d20f323de29f446c4",
+      "plaintext": "besmwh0sd9mgrqvgxrtwev6phsd",
+      "ciphertext": "z4disq4klpfu9xjnl45v51476nl"
+    },
+    {
+      "key": "82b186aa3e93c440a3784c59992a2ff45dbb554ddcefef1d",
+      "radix": 36,
+      "tweak": "3711b949f6c23fbbd5eebe",
+      "plaintext": "tqaz40",
+      "ciphertext": "vqufpn"
+    },
+    {
+      "key": "faaf56126bc4f1f58135d454470a1709d2fb0539e802f2a8",
+      "radix": 36,
+      "tweak": "4de95ca46526c728b0fd16eb2ce3b95635",
+      "plaintext": "m5jidnn",
+      "ciphertext": "37djp6q"
+    },
+    {
+      "key": "2e69a13d1e9494ccf7e921b355fb3cafc1a7d5a98c92c930",
+      "radix": 36,
+      "tweak": "724c6d6053b8165a3795b2",
+      "plaintext": "bpow6xu2xvnsktu8r9p2sjx6hfjabozde3m",
+      "ciphertext": "sa1rw2cyk1sfd263nzd2g2olqynynxuk6s9"
+    },
+    {
+      "key": "62a906594fdb6514247deb2c1f2174e1691c5352c5ff5710",
+      "radix": 36,
+      "tweak": "d7b4dcd5c11de7edc72207a6620721089a99b48d",
+      "plaintext": "wd4zr3tco64hzfv3",
+      "ciphertext": "s1q1q0b4f4l37dmq"
+    },
+    {
+      "key": "e5c2d2f4ce5805dfae0984b22e1fd81ee7d887d5a8c82271",
+      "radix": 36,
+      "tweak": "666c273d9f07bdd35c8e24e8ad347a",
+      "plaintext": "wiyzizn9owq1c5b030m",
+      "ciphertext": "y7p8v00mpvokd47q4m8"
+    },
+    {
+      "key": "a30a53e91f710918b0a7b2e00b5f9b55f559bd467e39fe0b",
+      "radix": 36,
+      "tweak": "93a133a0766b",
+      "plaintext": "kh9gn3xsir26t37i2il0wax74wf264",
+      "ciphertext": "i27t5pwakqdabjrhjvt1fa0ndwxfxy"
+    },
+    {
+      "key": "f4fe8ced7605a388108c58f840b262940d07eb0c775763aa",
+      "radix": 36,
+      "tweak": "feb05ac081703bdfa2f7d98541bd071e96ec20eee041fe5ddc21c15343ecbf",
+      "plaintext": "rqh5",
+      "ciphertext": "go5v"
+    },
+    {
+      "key": "ba5acc2c5071264fe6968d89d2261cf7d2f3c5206a15fa7c",
+      "radix": 36,
+      "tweak": "0e8f95",
+      "plaintext": "w84x3oyiga3czx1jm3n9gkdp9jgslqdcl9k1nxnde5",
+      "ciphertext": "ft2kw1por03wgidjwdt3f5lcgeidm9gtv52pmi0bdo"
+    },
+    {
+      "key": "5e8df0e6131c3aecd03bd44921799e577f099a092f136dee",
+      "radix": 36,
+      "tweak": "32d7afb3afd464247b9c0496305f9a19",
+      "plaintext": "evl7b0bh7c0z07",
+      "ciphertext": "yi36jr7uz2kyu0"
+    },
+    {
+      "key": "246873f61d41f3378e6ca9491b627ce981558de852a60081",
+      "radix": 36,
+      "tweak": "3f0f35",
+      "plaintext": "xckez2m6dwvi5z4koiq36znvlms346186av",
+      "ciphertext": "hpf44xop91hqccn486m9jlob9gxr6ztntf9"
+    },
+    {
+      "key": "1a367a408faaae748736bc8e0489311ba5469e0660b204b9",
+      "radix": 7,
+      "tweak": "2608c08d1fcc44bbfdc9c8138068900c48d64088",
+      "plaintext": "054530413250",
+      "ciphertext": "604130565410"
+    },
+    {
+      "key": "7feb0b6a46e94fa34b64b079f11e925eff80fcfb1304f52f",
+      "radix": 7,
+      "tweak": "",
+      "plaintext": "1231242542",
+      "ciphertext": "4354034113"
+    },
+    {
+      "key": "87beb8b5a452b01b81b948e00edf80b2e14aa7e2f2e46cbf",
+      "radix": 7,
+      "tweak": "48a899dd",
+      "plaintext": "03561201433252445200",
+      "ciphertext": "31166020265011152454"
+    },
+    {
+      "key": "e0de64dd51793af91523ac3d91d454a9a9fb13084532f4fd",
+      "radix": 7,
+      "tweak": "f2a4d1676236cd2832f4414eecc9d527779dc3a686b6b63d7fca",
+      "plaintext": "2523314040653230001460234411552",
+      "ciphertext": "6161605312213113164420621302612"
+    },
+    {
+      "key": "0b4fabc22cc37961d09bdc68a7210cb023280411350fc81e",
+      "radix": 7,
+      "tweak": "d37a9da2d9eca2c2420aee166c2ccd",
+      "plaintext": "0442412543523",
+      "ciphertext": "6511161113120"
+    },
+    {
+      "key": "35a23048737a595bc3ee206b570acf69bb897af2eb165eb6",
+      "radix": 7,
+      "tweak": "73320204047c0f",
+      "plaintext": "4102300436635215111452140362",
+      "ciphertext": "6002565200010021613340451206"
+    },
+    {
+      "key": "a0d2e4b66766cbff794b8d0f2e7e69cfc25ad05f84f11896",
+      "radix": 7,
+      "tweak": "89",
+      "plaintext": "516430432164301351145563551520133160",
+      "ciphertext": "154414316314464526516301661462140445"
+    },
+    {
+      "key": "a95614fd888d9d1ef16b638dea37f24cfdaf61bd73046640",
+      "radix": 7,
+      "tweak": "306ea008d1b583f5cee46a",
+      "plaintext": "06141651",
+      "ciphertext": "50006333"
+    },
+    {
+      "key": "5e181437a46f2ea969a1d186bd3ab5b79b14bdeb6b463ecf",
+      "radix": 7,
+      "tweak": "39de98b9d939bdcef3e666ec00ad59b7a97a730bfbff4b",
+      "plaintext": "440264010435220463602364001013203",
+      "ciphertext": "010000114103242114152544353344214"
+    },
+    {
+      "key": "bc0c351865b32490fa515dd8c1db0e62d69bd9a1af61a4a6",
+      "radix": 7,
+      "tweak": "5571f7cc09eaba67c42ef364be92",
+      "plaintext": "62343122452232403335016423262535244236426101125",
+      "ciphertext": "53526046334612405142424630063234552046632563264"
+    },
+    {
+      "key": "7a908d3366fcf6b8a0dcd13451c128659b3ed89086012220",
+      "radix": 7,
+      "tweak": "ce5ed53cbc83fec4a9ad1137",
+      "plaintext": "1356523515663004425333156465531260106",
+      "ciphertext": "6312660066451443664614651541445425035"
+    },
+    {
+      "key": "3b4729287fc95dcb17b659b9aabaa981a99113d756b79b5d",
+      "radix": 7,
+      "tweak": "74224310b046962ff64e464d2c211a291f7a25dd3afb7cdd13af110c02a3f5",
+      "plaintext": "54603616640440100513644051562343632",
+      "ciphertext": "26651110141346430005101113225604145"
+    },
+    {
+      "key": "a848f2903618cd396cf2dccc93d93d2d87c0acd9d7744227",
+      "radix": 7,
+      "tweak": "25e7a3453131dd820d259bcf9f63a35253",
+      "plaintext": "660654242602046166460146402511204005515034611",
+      "ciphertext": "401213503313613422245135525040236052134162460"
+    },
+    {
+      "key": "7d10949a713bb85a2ef24e333e59435f6e6a511e06a9ff31",
+      "radix": 7,
+      "tweak": "6256629822083a479c",
+      "plaintext": "23063102260452045433",
+      "ciphertext": "05650110045012344213"
+    },
+    {
+      "key": "55e6da9087ffa0fecb0dfc84e142381a9834d1dae0289afb",
+      "radix": 7,
+      "tweak": "b019874ea582839a6c020f141ee0368d8fe4bfd96ad113ba764395",
+      "plaintext": "44166140543",
+      "ciphertext": "43300113514"
+    },
+    {
+      "key": "4b1856165804d3fc2dbda13717f7e3acd8b1b1f52d9bd842",
+      "radix": 7,
+      "tweak": "469fc4df8d5249702a32d51e9beb973d",
+      "plaintext": "661111422344251256402",
+      "ciphertext": "640325531434663466534"
+    },
+    {
+      "key": "56ec2130fb42a50d5b64760c08a9c33e25e6eeca5f5c1c75",
+      "radix": 7,
+      "tweak": "fc6cc358038f",
+      "plaintext": "4355014236",
+      "ciphertext": "1115604023"
+    },
+    {
+      "key": "ab3f8b134dd94b7290788b93aecb92e05a9c3e61ae269061",
+      "radix": 7,
+      "tweak": "6ef9ab449998939d506a07134243291cb8249a2f431939c7",
+      "plaintext": "0613244406201",
+      "ciphertext": "2542543144616"
+    },
+    {
+      "key": "55fab0bd5c5d8004b25ca9108cd69778d0279e6ffe6d65c2",
+      "radix": 7,
+      "tweak": "7742c5c0da7ce0880a993613ef5a004c891054e70d41fa8c521807228d71",
+      "plaintext": "11336333055521205006313614154452",
+      "ciphertext": "06220063451426026442202046131054"
+    },
+    {
+      "key": "a077a4f78a4e1989c677f92aef9d6b85150270f123f7b0eb",
+      "radix": 7,
+      "tweak": "5a8b799263",
+      "plaintext": "6323020645413555613351016604564246264305660325",
+      "ciphertext": "1445430105450036233533663221212315365566314200"
+    },
+    {
+      "key": "3718ea298047ddb6f5951fe98f69dd505af6cfe174286a79",
+      "radix": 7,
+      "tweak": "c078735b1072dcd5bad4a2092f112b54dc7d98b9cafba05fd9d06948",
+      "plaintext": "435331453052424631154310416",
+      "ciphertext": "411306641251602324513001406"
+    },
+    {
+      "key": "3d37c7418b7fc6e5518c3f2a7c20ba1b99537c5127d0dde1",
+      "radix": 7,
+      "tweak": "90f4daad4210b4decc6444",
+      "plaintext": "16345424133321234052666625206421161",
+      "ciphertext": "55611565001513651665002016546205514"
+    },
+    {
+      "key": "aac897f9a1a4f51eb978032459e6c08b6d1b2e095f0c2482",
+      "radix": 7,
+      "tweak": "a44fd451d41ab1eede9761",
+      "plaintext": "44023444105202425010224112500412666",
+      "ciphertext": "00211563456124146401013025530540620"
+    },
+    {
+      "key": "e87c4f5f4dcac444e57eb924bc31b3a312f3ad75d82da504",
+      "radix": 7,
+      "tweak": "952ae08d7f7862ed65be965cd8749d",
+      "plaintext": "301111616361416405350626121221465264662224663",
+      "ciphertext": "403243021066006553326405446362513536425611353"
+    },
+    {
+      "key": "c75e8305f6fc4b457cc3a3da28689be998ec97b2d1db4ce3",
+      "radix": 7,
+      "tweak": "34f777f788e217441a480801077fbc28327206",
+      "plaintext": "30313504145233440026",
+      "ciphertext": "50342355614030305110"
+    },
+    {
+      "key": "3adfbabee3b07ae0d5d51ec507e279f9c62360d82de38e31",
+      "radix": 23,
+      "tweak": "57ce3218c8e22a76ef063bdd0292e8578b187594e0",
+      "plaintext": "bgb92e8a7d6989g2d42j37l2953b9cif08m1",
+      "ciphertext": "hi2g5g008e54g7ihi9mc95lb9gjbj4hhca0f"
+    },
+    {
+      "key": "d8a0276c095c10fe3b4dd508cdf5764d67dbdd562dc9042e",
+      "radix": 23,
+      "tweak": "b43cc8b42f747efba6e0",
+      "plaintext": "l5lcf46mkj1892l820",
+      "ciphertext": "laabhgfggehm7ic02c"
+    },
+    {
+      "key": "0303e79ab2eea8dae03ea1fc80814c329fd641e715a52bc9",
+      "radix": 23,
+      "tweak": "8620da7bf8c5e781d719405ce98bf73c08194975cbb887",
+      "plaintext": "edgic2hgb2a2548940k3",
+      "ciphertext": "69akfe7gjfdhc508f4l0"
+    },
+    {
+      "key": "717d72eb6b66b83422b17e001409ad4ccbaaf29c760be39f",
+      "radix": 23,
+      "tweak": "8e5a0933",
+      "plaintext": "73cij4kfm77kkhfmjebj35",
+      "ciphertext": "5adm0ji71f51je443329jh"
+    },
+    {
+      "key": "63903f6f2d04541c64aafead358cf92df59dd51898e4ca38",
+      "radix": 23,
+      "tweak": "5afc3d8d41ca5f69d039a1df281bda1f8a456df63b37eaa1044d",
+      "plaintext": "c62224fgc3eca2",
+      "ciphertext": "4c2c5c3fd6ld5l"
+    },
+    {
+      "key": "1a3a45ad7af33c0947011dc2ea8490ee58dca676ac7d2d0e",
+      "radix": 23,
+      "tweak": "6e80ebf4adfe2024d1d500571c5c3741984b191d3c79a0a9c974d41a",
+      "plaintext": "8jf96h4a8l14g48be78e7gc17j",
+      "ciphertext": "2hjb14e91k6e824925e2i1g2mh"
+    },
+    {
+      "key": "4ce22464872855930fe9ae49a34a3abe1ca1029d3950cf19",
+      "radix": 23,
+      "tweak": "81b2ecc0828a7ba9bb0dfc6306",
+      "plaintext": "ed5j5kich98lh77de3dm98j543l5j1h5368",
+      "ciphertext": "lm4klb3mbj46c175jmigm7fcmm3dil2m2c6"
+    },
+    {
+      "key": "ae6b125c95d51c6570797900e7605f783509c9957eea5a73",
+      "radix": 23,
+      "tweak": "22c97f257e0feebb317f3c34befe9830244301c1452c58b1",
+      "plaintext": "abgeahe6f0flkgm5f06f7be0emek0215",
+      "ciphertext": "5471j8aea2dc6620l4il514had423a7f"
+    },
+    {
+      "key": "99c41f3bd10084ac620a400f8976f7929c21464711b161a7",
+      "radix": 23,
+      "tweak": "f040bdc7ecd427aea53572ee98",
+      "plaintext": "ijf1ahii6dhf7fjmf2e962l09kb4339lle",
+      "ciphertext": "mej612h146hc8bjgjg70jl70ca01g16921"
+    },
+    {
+      "key": "378d0f9748b00e368b6cf4c7e133aac5a0a9b7696c53c44f",
+      "radix": 23,
+      "tweak": "9ed7e257bb7916601c1831987e859a3491",
+      "plaintext": "faji1fbmg",
+      "ciphertext": "6e49mjilb"
+    },
+    {
+      "key": "63db2bfe5fb7ca92aa1188eb5a652450923fe21baebbe2ad",
+      "radix": 23,
+      "tweak": "6fb6514b",
+      "plaintext": "k0a2191gc981lgfd1ijlg0a2g2g7jf",
+      "ciphertext": "k9b3960k8l2382jl18j092eea1hlik"
+    },
+    {
+      "key": "8a7f7e87335f06edbdaf483b6f5ce3120791e722899f6621",
+      "radix": 23,
+      "tweak": "cd646346d4eca58f",
+      "plaintext": "e0ihe0jkh42dfbgm52d3mdj95fl4622m75gma",
+      "ciphertext": "5am84f3dh8m8eglfb6376i8lf2e6f88mkb3jh"
+    },
+    {
+      "key": "b86836b018e065b7317fbb425c10a9e6421f259099a7e803",
+      "radix": 23,
+      "tweak": "b02b0c54ab40c15286df64860a5a0417a5023d0b54e18894d7db",
+      "plaintext": "1864hjh0lkd0lbjgem036k2",
+      "ciphertext": "3mifl81lfbe8ihc7gd8m88j"
+    },
+    {
+      "key": "495d7026fae2700c0e98cb30f0842000c34fa5b036ee51eb",
+      "radix": 23,
+      "tweak": "dcb796146c024f",
+      "plaintext": "2ml1m05khdj8che02",
+      "ciphertext": "ijdhjgmei62i6a730"
+    },
+    {
+      "key": "b861361ab885db02083610c620263903c2abb654bbbca661",
+      "radix": 23,
+      "tweak": "ab33e33373",
+      "plaintext": "b8mhi7151jdcc",
+      "ciphertext": "888jl1390l6d4"
+    },
+    {
+      "key": "7cf5acdf532c4c495a52432bf831deeffea6894ee9391eed",
+      "radix": 23,
+      "tweak": "2f6f9a71a5e9bdaa4d453d7b56030ac17e8b15e3c041e6e8ad",
+      "plaintext": "8k9cedaafm4b5fm75kdgha981e6gjm01k3abbal9899",
+      "ciphertext": "gh9h4j795bl65g74h6jm7k0fgd3l7323ha38170lg6a"
+    },
+    {
+      "key": "67e20d890c6b93988ef4da55c8f9ce0555fd936987cc9402",
+      "radix": 23,
+      "tweak": "da0afbe1a1a6cefff72bde4a364d697ed0",
+      "plaintext": "djj6hm1ak611faf37030icciifeflkd",
+      "ciphertext": "h2alhh11mggb2h491aif318m9lmcj0j"
+    },
+    {
+      "key": "1af226605d2fe45017ef6d54948f6bcdc169a5646d748c1c",
+      "radix": 23,
+      "tweak": "8a2b2a7e36517cf35548299217c30d",
+      "plaintext": "l434mlj45f1ee5gfhj6laif1al8",
+      "ciphertext": "k9ikmk9mkilhbefbbl2hhj80fc4"
+    },
+    {
+      "key": "e35e1d3218e4f00e090e487de7fc6752def77553f814d7bc",
+      "radix": 23,
+      "tweak": "4aef90fa922fcd5f4559fa3dd6f6ecc8",
+      "plaintext": "347el19g47m70k4kicl1il706e37c5573fk0h0iem2j",
+      "ciphertext": "lh237ie0alhc6l21lhe3l5h452m5hem9dee8ff4fbkj"
+    },
+    {
+      "key": "78135b086214babdd38ac1628685b9d23228427eebb9ab4c",
+      "radix": 23,
+      "tweak": "9998af437045235f898173fc19099cd6b4bd",
+      "plaintext": "a5db0e6meg1g4e9h9ak698iel2mb1d5",
+      "ciphertext": "75d723fdl5bgligm9fim49l5dka6882"
+    },
+    {
+      "key": "ce764ac63cca25986bf68206f1027038d18a06ad5a2d0bac",
+      "radix": 23,
+      "tweak": "d5b4ee8a6173a51cd0537fe7a14c81ea78105e13f8dc058aa51876907c221615",
+      "plaintext": "59l7dd0gk0k0el90fk947agi7h6b82mie",
+      "ciphertext": "4j2mk5djmkb57fdi8dk0glgdi0h64h2i0"
+    },
+    {
+      "key": "f83b9408de33edf126d8da2905c3d9f964f3aeeb88d60dbe",
+      "radix": 23,
+      "tweak": "a1173ac7eb115c2301",
+      "plaintext": "a4aa72fk5e2kk0",
+      "ciphertext": "76ajc8f7cjg726"
+    },
+    {
+      "key": "83f8831178416a8092953d4622aaaaad6eff825f44a9ff34",
+      "radix": 23,
+      "tweak": "4bcb69b4b06f8cade290745bd7",
+      "plaintext": "3jkmh2le715g1f",
+      "ciphertext": "g170cjh9gd1a0e"
+    },
+    {
+      "key": "d80cd76c165bf0a27288fcbfe7bff17e6ddea3a4175bc5b8",
+      "radix": 23,
+      "tweak": "d716febb2867624305b33a4f2b12b72419",
+      "plaintext": "dikdfldl5451b8le67",
+      "ciphertext": "cke7idlc9b17f66k47"
+    },
+    {
+      "key": "48daa960fe20d163e935b525fa80569fa2d7722c6bbc43bb",
+      "radix": 23,
+      "tweak": "533d",
+      "plaintext": "1l9492",
+      "ciphertext": "3c7e17"
+    },
+    {
+      "key": "755c227e1827f85baf4afd64c9492b18c347de196463d75fb75eed3eee83f8ef",
+      "radix": 2,
+      "tweak": "82eb752e0089",
+      "plaintext": "110010001001001001100100111100000110111010110000",
+      "ciphertext": "111001011110010010101010110110001100101100101110"
+    },
+    {
+      "key": "beb1bc24d7d33734a0f0dcc461a7e45592457d02ea6050347d37fc3deccaa878",
+      "radix": 2,
+      "tweak": "8bbc0825aed6f5e26f2b8d32",
+      "plaintext": "100100101011010011110010010000101010101100110110",
+      "ciphertext": "001111000001111100011111110000101010010010100000"
+    },
+    {
+      "key": "da40772f0e0c05bbee2a0ffe67b0ed06576e663e3343308778fc0f26e1cd9e02",
+      "radix": 2,
+      "tweak": "053cfc244a92976a3e2d9c11",
+      "plaintext": "100011000110100011000011001001111011110001101000",
+      "ciphertext": "100011001001101111001011011111101101010001100101"
+    },
+    {
+      "key": "c74930aa86ac0e871328ea42b095242cb251a7c37f5e0617c681abe2a1911182",
+      "radix": 2,
+      "tweak": "d54eb21870ab412b35",
+      "plaintext": "010010011110100010100",
+      "ciphertext": "100101000001101001100"
+    },
+    {
+      "key": "7d8c90d83e4870dfd6268f3db40a7962eb7139ac238b445644ab7e1c9b035164",
+      "radix": 2,
+      "tweak": "5ea92ab32e62dcf2835bc0471a656acf8da7ebdf8ee3838d47",
+      "plaintext": "0101010011100011001010000100001",
+      "ciphertext": "1101110010101011010011100011110"
+    },
+    {
+      "key": "a5c96f06e248bcf72b3d94f19af513e41fcea729e568cca69bff887229380dff",
+      "radix": 2,
+      "tweak": "",
+      "plaintext": "1001100000010111000101110011111100110100100110010101",
+      "ciphertext": "1100011000100101011001010111010111000111000011001000"
+    },
+    {
+      "key": "8c862e3d6423896661e15b9aa295f7a0fce46691ff381bbc741c76960bc846e0",
+      "radix": 2,
+      "tweak": "ab8f3cd8c67504444fbf5c7ad91afd1ff3cb0059f70276ce",
+      "plaintext": "1011010001001000100001100001001100110111",
+      "ciphertext": "1011001111011000011001000010000011110001"
+    },
+    {
+      "key": "d50d83f470278f1ba7bf80bdc14c3d14d55a8b5b6b43fcfdaef726a055adb274",
+      "radix": 2,
+      "tweak": "5d82530fac8aa4cccd0475bf6e9aa56074",
+      "plaintext": "1110100010100111011110",
+      "ciphertext": "1000011010111110010101"
+    },
+    {
+      "key": "4e8daee790a7e8dfea2992878ef00a093000a457143936b02e2dd1b0cba321de",
+      "radix": 2,
+      "tweak": "32f18e1e9a814b26235efa89",
+      "plaintext": "100110010110010000101000",
+      "ciphertext": "010100000001111111110000"
+    },
+    {
+      "key": "94657108392cb5e3865b5a4886060d3d72ce38ac1c73ad14ca16e2ff8479b224",
+      "radix": 2,
+      "tweak": "60fd17258eb6",
+      "plaintext": "1111101000000100111110011111011010000100001111",
+      "ciphertext": "0100110000011010101101101110111000111011110101"
+    },
+    {
+      "key": "6baa14bfc44bffcfa2c16fde9ffa49e5c4bc8a176dfc5916caabbeda12fc6719",
+      "radix": 2,
+      "tweak": "b3bb6bf0dbb44fb6386ce3d0b540655e6c97eb3f45c6005c96d6cc2f05",
+      "plaintext": "0111010111000000010010111111010000001001",
+      "ciphertext": "1010001110110010101010111000010110011111"
+    },
+    {
+      "key": "1f4ede7825e8463259b871f90d3a4fea84e136199484834078e57d45fe2e8d15",
+      "radix": 2,
+      "tweak": "cb",
+      "plaintext": "1011100110111110111011",
+      "ciphertext": "1101101100110101100000"
+    },
+    {
+      "key": "b5b1b8b1ddb10fa57d96adf0b84a55fc0e7e78c6c2bc97b1ee8f5f69500db05f",
+      "radix": 2,
+      "tweak": "3622f39b664ce3",
+      "plaintext": "101011101001101110111111101",
+      "ciphertext": "001111010010010011000100110"
+    },
+    {
+      "key": "bd0d346bcc250f931ec01eca49f6b808e7ed34978e45f1585fe53f764c0b479f",
+      "radix": 2,
+      "tweak": "be3295266510acc0",
+      "plaintext": "0000110011011111111001100111011100001000111110101011",
+      "ciphertext": "1010111001000110100110111011111000010110001101011001"
+    },
+    {
+      "key": "a73e124eb6d04d5ea00192ac2699923deaebe5099927f2bd62529fc981ee532f",
+      "radix": 2,
+      "tweak": "10e989f301afa9",
+      "plaintext": "1001101110000001011011",
+      "ciphertext": "1111110101000001111100"
+    },
+    {
+      "key": "3dddd3be797128d021cb346900566095c53be01a626f19e01038fb28f8ecfc69",
+      "radix": 2,
+      "tweak": "c5d61f481938",
+      "plaintext": "11101111010110111000110101110010011",
+      "ciphertext": "00110011001111011001101001101101101"
+    },
+    {
+      "key": "57f2bb86b94d46d7517d8d0e30c035120ce088faf4d7f20d7f9ea3af9bfddc3f",
+      "radix": 2,
+      "tweak": "0e",
+      "plaintext": "10100111000001111010010011",
+      "ciphertext": "01010001110101111000111100"
+    },
+    {
+      "key": "affadce1b60dc0ff3a3a5365a1b460ea8221bdf40dd4810734e00063d2019c73",
+      "radix": 2,
+      "tweak": "489c083891",
+      "plaintext": "001111000101010111100011001001101110010000",
+      "ciphertext": "000110001000001101001011000110111100000110"
+    },
+    {
+      "key": "01735837db0ee592e887595bb460fab1b61e8ebc5a0a4dc54616dd2b36a90024",
+      "radix": 2,
+      "tweak": "3a36fc26cbe1e4bf5dde0cb8c897e08f",
+      "plaintext": "101000000110010111000101110100010100111000100000",
+      "ciphertext": "000000110111010101100110110100100011110000001011"
+    },
+    {
+      "key": "e82d566f2703629f5295c010cdea6dcb7b38ed72d11b64d5f29ce65732494613",
+      "radix": 2,
+      "tweak": "934f4e8a6cdfa467133355bf55f636ab",
+      "plaintext": "00110101011001111111011111111011101110",
+      "ciphertext": "10101110101001011110010000001001111100"
+    },
+    {
+      "key": "873c0413af9dd91d86115d5f203deae9e87565ead4c4826289758db09553c5ee",
+      "radix": 2,
+      "tweak": "e35de1c3bfd9810aeb045604840b43f0517eef38bf2606557600bcc1b40a8dba",
+      "plaintext": "111110011110111000100",
+      "ciphertext": "111011010100000110010"
+    },
+    {
+      "key": "1e9ad0082bfaf63af85646ddddc3bea66731b472673c61d80376707ce801e172",
+      "radix": 2,
+      "tweak": "e4fdac167c3568b8fc61",
+      "plaintext": "110000101110101011011",
+      "ciphertext": "000001101111111000110"
+    },
+    {
+      "key": "649f1aaa551ce4811b2fdeb31c3f03aeb95bd3ae42cd9a6abba08a8deab09ea5",
+      "radix": 2,
+      "tweak": "088812893a90a9debe71f04643",
+      "plaintext": "01011110101010011010110111011001010111100100000011110101010",
+      "ciphertext": "10011111000000000010000101101001101101100000001110111101000"
+    },
+    {
+      "key": "45c11a0c63ffba94084888afcbc242317308b7ab967a5cfb295f5acde3cb44af",
+      "radix": 2,
+      "tweak": "74c06a4a5ebd60",
+      "plaintext": "000110000011100011010100010000101",
+      "ciphertext": "011100101101111011010001111101000"
+    },
+    {
+      "key": "15118cf719edbac3c418a2e9eed8c69e9226bfd94220143290f083a2d193e01c",
+      "radix": 2,
+      "tweak": "42c39b7dceaf4c8fd41ca358b797",
+      "plaintext": "01000011101010001111101011101101101010111010001001110000010",
+      "ciphertext": "10001011111000011111001000100000111110010000000011001010110"
+    },
+    {
+      "key": "3aa2ffc6cd500c883fa5a3a706ac8bd1b371c8b0fa19eea953c15f6a494f883c",
+      "radix": 8,
+      "tweak": "8603b68198",
+      "plaintext": "6006466260443125201233502",
+      "ciphertext": "4700745240251722362660002"
+    },
+    {
+      "key": "2ab1a79475b0000b80fd7b3098033ff74025fd99e4092eda433acb069bc34cfe",
+      "radix": 8,
+      "tweak": "230953b117c8e2",
+      "plaintext": "11645544525266624642446633",
+      "ciphertext": "73326365316363116133276007"
+    },
+    {
+      "key": "247c16eb74262f9177810c8bfd9fa830f1dcd11711c5d25caf0a0f5b97b2eeaa",
+      "radix": 8,
+      "tweak": "da78d23dee8b29027fdd155dd1d09b79",
+      "plaintext": "35331273526357224435711611367",
+      "ciphertext": "66600135623303075143062622731"
+    },
+    {
+      "key": "94071fd98d8fe58570acc466d008c7f1975f456926ccd6c5c5b2be0d96d490e0",
+      "radix": 8,
+      "tweak": "62d7e106d7842bb0b2753d9adc512fba6839b0e0564ef96e62ae",
+      "plaintext": "750620253375653362011504507106255270",
+      "ciphertext": "550301635701210354260043446040323163"
+    },
+    {
+      "key": "8b8a3738b212f4d28188791d9aa3aba5523ea8a718ef29ae6c43cc41af9b45e9",
+      "radix": 8,
+      "tweak": "0cf964999ad8e62659f9c1bf65736053c626a8862f721014181371",
+      "plaintext": "56520311412071",
+      "ciphertext": "35172777553276"
+    },
+    {
+      "key": "e9fac6b7eac574b151462ad364a1e42cb7e54f6b25171d98420170ab2e13d6de",
+      "radix": 8,
+      "tweak": "6b7aebcc3414",
+      "plaintext": "113567255407521563341410761576340",
+      "ciphertext": "753706626567602643445512704647011"
+    },
+    {
+      "key": "c49d52c4752992fcbad7d9fb76ded0d192a5ddd6f69bca27fa1d318fd364ff97",
+      "radix": 8,
+      "tweak": "6e1e5459ba503e4d5937d43bd7dcd7b7dc14031bd0ccfa435852690a27621d",
+      "plaintext": "332664773",
+      "ciphertext": "204571764"
+    },
+    {
+      "key": "d958873a1b75bf21a5ef868dd8042c0f57abb488479c32b5a827cdfeb6df88fb",
+      "radix": 8,
+      "tweak": "73c07eb2d816295a85f60ccd3efbf5ddbf0d70e4168308",
+      "plaintext": "762670131444704746264415204404",
+      "ciphertext": "200253160710217625014106510610"
+    },
+    {
+      "key": "f8da0f531a56b3b4def7febca640c83a66a84ff51751783271efcfac26ab624b",
+      "radix": 8,
+      "tweak": "d5dd6564ad6b412c9d1903b325",
+      "plaintext": "7261445167577713615",
+      "ciphertext": "1542131027425676310"
+    },
+    {
+      "key": "1a710e324f90c7dcfbc24f9a7de9056dba3f59724c3e8d1dd30a546a42e3b23d",
+      "radix": 8,
+      "tweak": "227c4bac4d48c5325ba312c5d41feebd8f0d9743bfce7c7b",
+      "plaintext": "42351373556142054314457",
+      "ciphertext": "10365345743001755031743"
+    },
+    {
+      "key": "c61ac8b2d79b6d35a785d354f2ee5e0c54d7ecdb057cbe0a52b76df92ac8cb68",
+      "radix": 8,
+      "tweak": "ba4d80bfcd2cd693735f6c4d3405b9f54b73c7e7b28c43aee50dd2",
+      "plaintext": "55646411652424213111053504347473715010367",
+      "ciphertext": "64276067664157216461251407355636443053114"
+    },
+    {
+      "key": "a64958c5a2496faee1d65cc966ab2b23ebbaabeecacdc0b2a470f307a738f176",
+      "radix": 8,
+      "tweak": "f812168f7c9def0a8b4a6160004f3c",
+      "plaintext": "636446665600222333740035",
+      "ciphertext": "425534060131104732440525"
+    },
+    {
+      "key": "3f76d1b19cf4b71c4d86b9b1c1b4ca9d0768b91ac8bc3b627af992979202d2df",
+      "radix": 8,
+      "tweak": "556e185affd3f1773fcf7ed52f22c1483f9aca4f1748",
+      "plaintext": "453220611202",
+      "ciphertext": "163562477506"
+    },
+    {
+      "key": "064d718c91b926a370a987f861e087d50e5570a3f5d2ed38364422e902746e81",
+      "radix": 8,
+      "tweak": "2d4d42fcca08b4f4cfee98437095e3a9b6898ce6da14856164",
+      "plaintext": "2316441424054050014076506712",
+      "ciphertext": "5500600311233623613246224562"
+    },
+    {
+      "key": "6ea5da813d9ed1d6674fa6afa6fe7755950cf8e48780ce1ff5990186e903187c",
+      "radix": 8,
+      "tweak": "bed9558ab145ee59dda677783125095575934d447298",
+      "plaintext": "71753413256215225520",
+      "ciphertext": "23542471546772467607"
+    },
+    {
+      "key": "8819eebfabe99052f7d03eca0c142ef39c6489e2251c7dd231ce4d95be1b4004",
+      "radix": 8,
+      "tweak": "3d887964b23b3ad6eb20522487",
+      "plaintext": "650123725726433115",
+      "ciphertext": "331216623152720225"
+    },
+    {
+      "key": "12ca3171afb78fb0fe5c9dde9512b6888f41e039239d57d28983a3cc985bf4a6",
+      "radix": 8,
+      "tweak": "0f1a0e000c9549",
+      "plaintext": "1224355160511522732314750722776627",
+      "ciphertext": "3745130644520543332731522302727417"
+    },
+    {
+      "key": "6ad745efb7a106d33866f0e29dda2785772d05de22d64416d1d85ff931f986aa",
+      "radix": 8,
+      "tweak": "4d04034f70eb65c71eda2ded0b7a2ecf020dae8e7f90b637ee101e9399",
+      "plaintext": "225271603042010355003777557372024565566",
+      "ciphertext": "321254024763161752026055276755257127055"
+    },
+    {
+      "key": "23a25f748ad1b2b881e74f96966ebf488d754f930dbf7d0ee6681f7aa5f85a8d",
+      "radix": 8,
+      "tweak": "2d88e4a1c757697e6c3475",
+      "plaintext": "7471352335",
+      "ciphertext": "4070074414"
+    },
+    {
+      "key": "d460aeac7f43b1533931d5e8dfdd0c97c4c239101741ea5bfdd88d71886335c4",
+      "radix": 8,
+      "tweak": "5e261efe98f5652545fe6bec6c75",
+      "plaintext": "46311651544652642",
+      "ciphertext": "34220024172101536"
+    },
+    {
+      "key": "71b79b8615c2714701597f4953c8783f307c844a31a12174fd91a83228615d6d",
+      "radix": 8,
+      "tweak": "1accaaa161e2dc60cafadd5fc7847e2067fd",
+      "plaintext": "40576652345630225",
+      "ciphertext": "15462416555627247"
+    },
+    {
+      "key": "6901f683de07da51b70492bc8b86839ff1f1bf1dcf29af0a929d699386307748",
+      "radix": 8,
+      "tweak": "a10237",
+      "plaintext": "6144450021175032422751511274402600700",
+      "ciphertext": "4340102206626212035252656755123370330"
+    },
+    {
+      "key": "0a7be968b22ce1b981b4bca314b76a56100d8f3cd941d65f2f0a731ba19127a4",
+      "radix": 8,
+      "tweak": "e3d4d4fbd96394fcaafb5d553e10f93bf9",
+      "plaintext": "00453171770670",
+      "ciphertext": "04645731226457"
+    },
+    {
+      "key": "27717b123a95fe0af56edb52411c4d24ba74340e608dd4ae8560ea81bb445fb0",
+      "radix": 8,
+      "tweak": "ef32f6fe",
+      "plaintext": "765367375215604111342360514756",
+      "ciphertext": "777432444245234547621625025642"
+    },
+    {
+      "key": "effb0a2b86b047a2cf5d31201b599dd188334772f5f74f2557b2dd50f53fd254",
+      "radix": 8,
+      "tweak": "bd330a93556bcff38f2ca2cc6d585593f17a297e4853d0",
+      "plaintext": "14424710705353640757117550235026736214532460",
+      "ciphertext": "54476041047560212753000412516141126165725616"
+    },
+    {
+      "key": "a70e687b24c5d683f67f6e52373ac7d99c4f60810dc7a33ca23a43017a9ab546",
+      "radix": 10,
+      "tweak": "af",
+      "plaintext": "9629379963722",
+      "ciphertext": "4336364706334"
+    },
+    {
+      "key": "5e27fd63d026adbdf8b558f7435f554bae8062c3acc79c2d3c236af84d9d12d6",
+      "radix": 10,
+      "tweak": "",
+      "plaintext": "9962330046924815062407182792262",
+      "ciphertext": "1743047249763291258026759963353"
+    },
+    {
+      "key": "1bde860ff86080682eed5119183a9ad2bec14d5bbf1f51445cc303663492881e",
+      "radix": 10,
+      "tweak": "9f38728bdc29739a0b642bb84d",
+      "plaintext": "69562516053222893865847581",
+      "ciphertext": "66026007468825538703532536"
+    },
+    {
+      "key": "6679509096c7a75059557b31d4f6320765f1b98d2b17ef95e79555166ea5477a",
+      "radix": 10,
+      "tweak": "11cb92c951d5132897d44603f2c05d0b51",
+      "plaintext": "1745944761279617911542242542681613",
+      "ciphertext": "8867708055856283832256049228606136"
+    },
+    {
+      "key": "6535367db68756f64ed9f4b279329656270f620ce47f8c29be51ff20f3c24bd2",
+      "radix": 10,
+      "tweak": "920289639c15506885966fb3323692e774",
+      "plaintext": "771756075097899606994958340641187343917402730",
+      "ciphertext": "980534971748769497907373505737027855354913321"
+    },
+    {
+      "key": "7e8d9dc746ddb7cfd548f204e3bb8ef3675af304b12c4880dbe65d6895654b90",
+      "radix": 10,
+      "tweak": "7fa5a2f365ff5620cdbbf5faf03d8ef13d92ece59a032709a53f8fd36758ba",
+      "plaintext": "01560423384",
+      "ciphertext": "18013272570"
+    },
+    {
+      "key": "8778a3beb8b3a1973f8bd1decffb57a273d2c113d3512d618c607f176652f2a7",
+      "radix": 10,
+      "tweak": "591a22821ffc39c39e032e7c660b3c9a3b2f8ff4",
+      "plaintext": "70807940127808",
+      "ciphertext": "61617997677400"
+    },
+    {
+      "key": "1e1bad9ad644e768c5602e970042fcc18659e8d4015f57e6fc4b1225cbd05a0d",
+      "radix": 10,
+      "tweak": "717e396c",
+      "plaintext": "89410916241628784590728487596328454913",
+      "ciphertext": "81232025665680970202780056212388062146"
+    },
+    {
+      "key": "166acea32937d1d7bb2fd2367a3802651bfe91f85301a6e7627bbea649fe174f",
+      "radix": 10,
+      "tweak": "f06ae064e2fa9c",
+      "plaintext": "712664597553528748808607464804888462",
+      "ciphertext": "870944817877145534817447090945843816"
+    },
+    {
+      "key": "4817d4a8d19c57cbcda4269c08d3cd465de39d1c68d9071b553835483a170f9d",
+      "radix": 10,
+      "tweak": "60",
+      "plaintext": "916360622160456545",
+      "ciphertext": "477146457151417604"
+    },
+    {
+      "key": "7befa55986db720a955d524910fa91afaa1b8721439af75e17f32c1b27388f92",
+      "radix": 10,
+      "tweak": "6ed4ef6e1dc7734743125edc0a7a56462d81",
+      "plaintext": "0781537722396560782757123091053942625765781",
+      "ciphertext": "5065144932085504699340683573854900711441393"
+    },
+    {
+      "key": "78a7b2408ebbdcf8e20f7b69df4cd6d39e868214f1c4eb445e266e2af9cadf69",
+      "radix": 10,
+      "tweak": "19f1d414c8585dfde2a8ba87249eff79c30108e6a84d22bca06e7cf67d8c0024",
+      "plaintext": "339063435620727771070019017935094",
+      "ciphertext": "346214889516003861601813812858281"
+    },
+    {
+      "key": "6018b96df9d09e872daa9e6d5a3da5785bb2b037c4a53ad82105e76150460490",
+      "radix": 10,
+      "tweak": "006c72dcb0b31e677dc1abf24094d563aa49b094",
+      "plaintext": "9102867491637",
+      "ciphertext": "0057849891385"
+    },
+    {
+      "key": "91578330c1f2f1a29fd644725e3189519e1f7bd63c2bbd95abd5ce5463aae86a",
+      "radix": 10,
+      "tweak": "ddca69eee1eb7401125b49537665370527cc5e805cfcf372950e833af4e2",
+      "plaintext": "129212558206796993493",
+      "ciphertext": "670680926424706642210"
+    },
+    {
+      "key": "e9cc9e1d48b486e2ebf775c2a0b43813e742af6db8bd877c45de5d23314950e3",
+      "radix": 10,
+      "tweak": "40f6b802d12109bbe9f237b4e4b78a24f7f1",
+      "plaintext": "53341813532728384461038619501018820",
+      "ciphertext": "01601412668350057572114828557453011"
+    },
+    {
+      "key": "1d14abc20fb35fdfff8bc98875693025696964e7174f5423059f77fa49187098",
+      "radix": 10,
+      "tweak": "84d5a161aa7a",
+      "plaintext": "25553133214393262463903874042854557",
+      "ciphertext": "26508430621688707893984281219854260"
+    },
+    {
+      "key": "358c2c6668e74a116ad9976068935de763d6d28f4a8e2c3af2eb55a359d084b1",
+      "radix": 10,
+      "tweak": "cb2efddd2b902c6242",
+      "plaintext": "78275121876747399412622788162481534",
+      "ciphertext": "26801050082409246615395753504817673"
+    },
+    {
+      "key": "84c415ad3e1c70e0cdf260c1f03a6b1a28a3a60042e131a3baf9a0c16716a3ac",
+      "radix": 10,
+      "tweak": "c6f9bdbcc6c56fad",
+      "plaintext": "1215454558",
+      "ciphertext": "6500524759"
+    },
+    {
+      "key": "827c8a3c0425380f00a141accf13d306acef38e652d0a2cdfc406c5252cc8422",
+      "radix": 10,
+      "tweak": "7612cc4ee80ba3e595aa134d733eed4fe2682032",
+      "plaintext": "48495611",
+      "ciphertext": "98295951"
+    },
+    {
+      "key": "f7cd6c16e2abc960ff80e5ffc35831bda3503cb5e372b16cb0f74ba867d9d4fe",
+      "radix": 10,
+      "tweak": "179926196e4341bd4a08dabddcf92227",
+      "plaintext": "226281",
+      "ciphertext": "077495"
+    },
+    {
+      "key": "1363761fbfe65312ccddc10c166c54b5872cd35f8905640f3ad365d60926e73c",
+      "radix": 10,
+      "tweak": "d406ab5622",
+      "plaintext": "7317621266020056911987728165149341",
+      "ciphertext": "6120732839923473750261117154952294"
+    },
+    {
+      "key": "8a567975b2ce1f6aa8cba532e2cc28fa31bcda83a5876ac4d13b3453e95329b6",
+      "radix": 10,
+      "tweak": "858c008ce39991994cb536cfd4",
+      "plaintext": "6672321662187494011",
+      "ciphertext": "4604502004653512483"
+    },
+    {
+      "key": "ced114761387ddf86009c09809c3fd9319aaa715205f8c9405334d69b139c302",
+      "radix": 10,
+      "tweak": "4c7dfeb9793f2f8097876f7b501a5c3a49e39de087875ff1d54249520afc",
+      "plaintext": "579374978562947249241156723456583786798",
+      "ciphertext": "374923816498802771665286589772809238926"
+    },
+    {
+      "key": "bfd3895dd86b17988fc02fec6cd4aab910cffaf84e51ae9d15de190df0292880",
+      "radix": 10,
+      "tweak": "",
+      "plaintext": "5213125705464464140602860",
+      "ciphertext": "5822931819108819426077822"
+    },
+    {
+      "key": "7f64fe8a49f4e9f4e7a22099fa42d1abb8c2310a664ceb8dec9445033783ba31",
+      "radix": 10,
+      "tweak": "96d850f4451756c161d606a4991dc1df6c68",
+      "plaintext": "07242199412319",
+      "ciphertext": "64398420808270"
+    },
+    {
+      "key": "cce4c0cd369b1267344341bd52d64da67d0541ca7998c22b7a7ac43bcc01f907",
+      "radix": 16,
+      "tweak": "25a3ea41f5d6389e59d6c1da9356313b40f466b6eb23ec",
+      "plaintext": "246fb5090da62",
+      "ciphertext": "5f18a1267811f"
+    },
+    {
+      "key": "b6a9bc91139c0c807b2ab850e6cf2923fcb72182c4058bcc1519d545c4d60c3a",
+      "radix": 16,
+      "tweak": "fc6860fc431ab8e6a0e490c93e33ce24bc3fad491f3a329c35fb7363d3de",
+      "plaintext": "4bae63f6",
+      "ciphertext": "170031b5"
+    },
+    {
+      "key": "5ba00414d1ddeabe502d2da5d3ea2b004a5b98c96362a0b8dfae1deb2ac4e1c6",
+      "radix": 16,
+      "tweak": "285658d0b0accfedae08393bda0c55216d",
+      "plaintext": "a7baa7f",
+      "ciphertext": "48d6e15"
+    },
+    {
+      "key": "d265fcf19c7e839260db6ba010ceb40a47bd9550710fbee6c1f4a4da261d566b",
+      "radix": 16,
+      "tweak": "a2c736edef59",
+      "plaintext": "7771406",
+      "ciphertext": "837eb6d"
+    },
+    {
+      "key": "cea1f5616f26123ace1b3158331ceac374d08ff0f0afa61aafe9af9b51aa9af6",
+      "radix": 16,
+      "tweak": "ea50ba676a9a39da6920e5fe5e437637f2bdeaa20fc2ef94c89eb8",
+      "plaintext": "f68d798c9599f",
+      "ciphertext": "dfeb740555d6a"
+    },
+    {
+      "key": "aabc1117d2e69b13bb560bf58a5e7394178f831b2be0dd22842a4ee7797cb21d",
+      "radix": 16,
+      "tweak": "7ba080e6b99ef0cdf0ab2e4ca64134d4a46d",
+      "plaintext": "24abed53b0261689d0833f4",
+      "ciphertext": "45231c13497ce9cff2122f3"
+    },
+    {
+      "key": "985237165c289567d41ca6fc66b809be3a47d8532a00c63df199c220cc2daca5",
+      "radix": 16,
+      "tweak": "261dee3100e3abb822aba9",
+      "plaintext": "0b5c7a9abd0112aa3665",
+      "ciphertext": "549a3c1df8776ffc9a75"
+    },
+    {
+      "key": "8fe73e46ee305163e79d6db27bbba500f9e2e6b665a4e7713e276ba83579d5da",
+      "radix": 16,
+      "tweak": "d4",
+      "plaintext": "2b4aaf6067888c9ec56c306dc744c96a69f8c9e",
+      "ciphertext": "8e91bb99c053c69e089ddb88f7144c5df32485a"
+    },
+    {
+      "key": "e0cb76558e1b730af2e49d3358cf60449689e3600b91a94adfd91860301f352b",
+      "radix": 16,
+      "tweak": "f486fddb295a6ec98a168988b49b483173ad8c02dc4c8250c25d752adca1",
+      "plaintext": "2cfd3694aa1b96d9f026",
+      "ciphertext": "eafab5db4d23388daf91"
+    },
+    {
+      "key": "8854c8fedc0e5186c1fe2ab76248ec38c34838b2c609dff9d618ea5c3a71c2e5",
+      "radix": 16,
+      "tweak": "491df1cf90",
+      "plaintext": "25c71f1f3dc793cb28983d57a5",
+      "ciphertext": "40167b018e5570fda8fd391c9b"
+    },
+    {
+      "key": "bb0b3742cdac332869061e99eb4e79dfd615ad95a9aa4e6c245978f3a6d8a9ef",
+      "radix": 16,
+      "tweak": "ca65289541c44253cfeceb858e1a50924a38e7",
+      "plaintext": "187993baf281",
+      "ciphertext": "d259c96d1969"
+    },
+    {
+      "key": "554b3514485451b40e68d8a2bebdc6c4096650c10fb2d8d38eb475eb3d027bc3",
+      "radix": 16,
+      "tweak": "65b8e5c1a6161d82ae0b710f9626",
+      "plaintext": "d74f2614801991c0af338b8084fe09ebfd7e",
+      "ciphertext": "9b05676528b7ae326e57fae94d9f1cc3d0e2"
+    },
+    {
+      "key": "36017fac66d20f84d93c6a0d0018c3fc4db1e40a32d7779cead517f0348164c8",
+      "radix": 16,
+      "tweak": "25073d97334f864485",
+      "plaintext": "03b8bb9ad67e37ea88f4eb3635a4ae9303b434",
+      "ciphertext": "4ce52d2a9bf47f80f3be8f89dc5b1464bdbce9"
+    },
+    {
+      "key": "77f0d36345a6071bfc06328ef0ec6704f340e5eec35b08b1811ccc41480bd303",
+      "radix": 16,
+      "tweak": "47e3f1",
+      "plaintext": "666d765163",
+      "ciphertext": "30c1909a0f"
+    },
+    {
+      "key": "ce8f9588c34bc7b2d6f9ffa02d53961f6a4d00c21d00d38fa871f92122a9f454",
+      "radix": 16,
+      "tweak": "cf40ab1d266c97101d85fe11f21021cb3476b8aaffe616ec2630acb576",
+      "plaintext": "a14fd5",
+      "ciphertext": "59e7f7"
+    },
+    {
+      "key": "d7ec92ebe687799c867d6c2d1177d3d3e5d707fd27d71d6b7e881662cc75d3aa",
+      "radix": 16,
+      "tweak": "77caa89acc1b400c2341950b6c9b0fb840dc55b99fdab975e1d4e44177",
+      "plaintext": "76e06f5e1c30cf5121ce21bb6cd",
+      "ciphertext": "44febbc45ee539dbae4afc714a9"
+    },
+    {
+      "key": "08b9b5f5de73d26ac107bb12c7d526e1ec13f1f9663b2f561f078b4bd853fe9d",
+      "radix": 16,
+      "tweak": "a2c025815a43a8d950203f7ca682a15a6866118557d31e",
+      "plaintext": "a1c720",
+      "ciphertext": "fd1633"
+    },
+    {
+      "key": "d14ed5bd709c8efd52fef0d1454028f9c4422d49a371bbbb0c75db0935cd37df",
+      "radix": 16,
+      "tweak": "a1524eb3e55670f34d2819981aa2",
+      "plaintext": "1bcd48b",
+      "ciphertext": "15a54bd"
+    },
+    {
+      "key": "8b7460b65afaac24a822d569d21706427e16bae8c9b12c5e7f41f92416e8fa93",
+      "radix": 16,
+      "tweak": "aebf",
+      "plaintext": "2bc431f229fef8d7c",
+      "ciphertext": "7f92e834c8c3e11d0"
+    },
+    {
+      "key": "0244a874fc459a2cbf70e05c04105cba37fac12d03e046a62e5af78c0cd88758",
+      "radix": 16,
+      "tweak": "39069981e4a9747304e8f75aba",
+      "plaintext": "73ffd24bb6b32842aaf377fb08d1ed8ad34",
+      "ciphertext": "f65261d8b7ccdf7e65dbda3ab0ba39ec516"
+    },
+    {
+      "key": "e33e91e83116d7d0362b2d5eb062c926acee1f9671d580231f9dad98c50d81f7",
+      "radix": 16,
+      "tweak": "53e43ecede89daa7b16b3fd97f53da58897f8a66ad2713c2",
+      "plaintext": "fb9176d3aebddec6a4d8f846b6b",
+      "ciphertext": "ba04798895fbf4da16759676571"
+    },
+    {
+      "key": "2c8ff33acd8d97c7a508fd47bd12c6ff48f2404059f1bd3c54de1b9dea68e88c",
+      "radix": 16,
+      "tweak": "ae9e",
+      "plaintext": "486051f8d9a9f6adac06d5d244ee0c1ced7c5eb",
+      "ciphertext": "24ae8f86e53c0ce321222ea65a1d40ad10e6fb4"
+    },
+    {
+      "key": "f5548f40463ac026541a513130ab8668d06da3aa25bfd8a29862a82c4b2d86f2",
+      "radix": 16,
+      "tweak": "255347e214ea543992017c6a247fc19e610cba",
+      "plaintext": "624ef9e4a1105429f81e9",
+      "ciphertext": "efb549e2f13e927fcb8b3"
+    },
+    {
+      "key": "3d18a8ce2c5363005d9f3250fbfbf9cf1a41fab61260f4eb3cec91dc47b30881",
+      "radix": 16,
+      "tweak": "8b0e1664e44a00f8f500a546aa0dbc57b020",
+      "plaintext": "7a4428b21beefdf85432b5ed80275f95060ebeda7c",
+      "ciphertext": "d1c618ae752779eca167dbd5a116700a04cc8bc55c"
+    },
+    {
+      "key": "1df798f55d46f9c666b3383b77022d9ae03a1d99d0ab4c396e94e2d3df2c8e20",
+      "radix": 16,
+      "tweak": "1697c602e828a737",
+      "plaintext": "a8da3745d456dd01d916a8e01d8e2",
+      "ciphertext": "1c4dcd5e696b051d256adb5badb2c"
+    },
+    {
+      "key": "c78ffea226587339042b3f27e4a8bfe9afbfbe15bfbbbdd490d37d04a840d45b",
+      "radix": 26,
+      "tweak": "f87f03a0f340ce29abe4d696928d9b5766738ab353e7c93ff1a3",
+      "plaintext": "8l5aek3b989ed03de7e5a3ef10lnbc8p59mg7n402",
+      "ciphertext": "81kb29e430j0em43ab3kgfmf6bf9ja6h8lna6f30f"
+    },
+    {
+      "key": "8d5a5d31c871dac0391d34622b58086c60cb80b5b09a069450459a4bb1006f16",
+      "radix": 26,
+      "tweak": "380bdf8462f4acdc951920",
+      "plaintext": "3nh5ff4hl7n2a7b2ifmej78ioh2",
+      "ciphertext": "60acji3miknogff7c24h67hhlac"
+    },
+    {
+      "key": "bf80daca0ded08e5653308098b85eefdb4d8934f01dcd6c5bb19fbe2b2f16a73",
+      "radix": 26,
+      "tweak": "c37100a1eece73516461",
+      "plaintext": "a0ikhplj5od7i75niaphgnm3oham42709kh5",
+      "ciphertext": "ek3p5ehm6bgk8inc5dh2ng1nommj251720ac"
+    },
+    {
+      "key": "3e2f05254538146d98939c574b96a7559045a8cbcfd63b595e7eac47a5d169c3",
+      "radix": 26,
+      "tweak": "542a",
+      "plaintext": "17g286gfa9n",
+      "ciphertext": "9ej8nap0dpk"
+    },
+    {
+      "key": "994b9586dd9828f847af6b96e05991d75c0dee3405e9f73247f2c734d5a1b42e",
+      "radix": 26,
+      "tweak": "3130828ffcb877ae2b08394e61",
+      "plaintext": "6ongo5fkh",
+      "ciphertext": "291o4goo3"
+    },
+    {
+      "key": "823e99a30f221c441c483e4fe4952ad2ec27df1b3b3793cd9a9df9cfac601f4e",
+      "radix": 26,
+      "tweak": "f7bfd303ff095617c2b7509e68afc2720e65d496a4384fcaed6f3903417a1d",
+      "plaintext": "d451ep",
+      "ciphertext": "lfjlfk"
+    },
+    {
+      "key": "ab9a14d657b66a3dc9ff31c3fe4cd6bfa501a7ec646f11f489ec0842ac716f68",
+      "radix": 26,
+      "tweak": "5df80e6f9c2b317affcf85ba6465",
+      "plaintext": "i2dljg0ded2amf2b1pd058aaogj301jf2i",
+      "ciphertext": "8m6epdj7hk6omk4n4m06dacih8nmlhnh3m"
+    },
+    {
+      "key": "42dea8da6823a90af60ff19eb68f46d6fe037a0fa27ad30f517a4761a1306418",
+      "radix": 26,
+      "tweak": "24267e6ceb8edafc3b0c17bdf99d78c8e51cf5",
+      "plaintext": "cippdhio5f0m0lhp14k9ome0c0",
+      "ciphertext": "g9enhmd5nhcebo8fchco6ml361"
+    },
+    {
+      "key": "81857ecb16018ff0d86e1a7a8bef08dde27063ab97a871d2b4bd8a1f658bed17",
+      "radix": 26,
+      "tweak": "f12b",
+      "plaintext": "cbg89hjngoi5p23khcdbdd26i2ho",
+      "ciphertext": "i757ej0bjom5pok8p9p600702680"
+    },
+    {
+      "key": "e4a932d0bf267ef714028b88b027cccc910372702c80140da9cca52b9239faf3",
+      "radix": 26,
+      "tweak": "01aace800fdaabfaef",
+      "plaintext": "o42ml1j32ble21c9ac1",
+      "ciphertext": "3gc0k6135aoifdgde60"
+    },
+    {
+      "key": "19bfe3bd715e7592b282badcaa446255fbcedbb102bafe5f61abcec9c3276d40",
+      "radix": 26,
+      "tweak": "5cfa4af84190d3952c3a095eacf6a633f81c7d9638",
+      "plaintext": "fpd3hbgb",
+      "ciphertext": "ec5pocig"
+    },
+    {
+      "key": "5107d846d7c881352d1d534051ae1b33808a8b7e7a583080f95b3636f733884f",
+      "radix": 26,
+      "tweak": "ba38cc66a864ba76303503",
+      "plaintext": "33dcai3h59pljj7op49f5",
+      "ciphertext": "i9m5n9nemlefhhmf833h7"
+    },
+    {
+      "key": "5ebd59814cce7ed584f2edf66683fb43cbadf72685876fd8f97a64dd39a7bc8b",
+      "radix": 26,
+      "tweak": "42fbe0bcc13063c4d02f9bc87f73cc77f780cf73af98f6",
+      "plaintext": "e1c77l6dn8cmhloai5mekldp4okjbc4g",
+      "ciphertext": "iddgenooadh97084el4fhoh6e8ah926d"
+    },
+    {
+      "key": "9b9b3f2ffbc726b67d392a8f1de4d8316d53848a625407fbbc4c9669b43ddb39",
+      "radix": 26,
+      "tweak": "7f8cc63c5d",
+      "plaintext": "o3b8gbbpo01a",
+      "ciphertext": "90gkdda9i9do"
+    },
+    {
+      "key": "4d822334d13c1f39af37a1dccdc7e3a577f4c66282ce905cc760166bff97fc03",
+      "radix": 26,
+      "tweak": "20ff9bfd89952ece8cfd31",
+      "plaintext": "gn5paj0e6mjcp9mde",
+      "ciphertext": "a1h92opbcdbm9k218"
+    },
+    {
+      "key": "3f9f4207b851be52032a979faaa5db069505726830246da2677205168d2c8bca",
+      "radix": 26,
+      "tweak": "0e8f361b4f9d12c19205c529df4c9366684217",
+      "plaintext": "idbh7",
+      "ciphertext": "91h8f"
+    },
+    {
+      "key": "4fc870e44302e23385d10b9a2b2c8a2ff86d023c4d53f3d752ec7569566a20cb",
+      "radix": 26,
+      "tweak": "ddd5be",
+      "plaintext": "97m33ahk",
+      "ciphertext": "cj2bebba"
+    },
+    {
+      "key": "68f96825e41170bf926291e5baba732c59f61b792e69f7bd76a2e3eebf7ac893",
+      "radix": 26,
+      "tweak": "b9df28df7c06036c851a269ac3f2b9f43c0c",
+      "plaintext": "opjhcdpma2cgeca0m1pi",
+      "ciphertext": "ibn665agj8d4n95e7h28"
+    },
+    {
+      "key": "3e80fafd456536d4c1248f9443b6e1ecb9fbbc0e3037fd92bfc02c73117b7278",
+      "radix": 26,
+      "tweak": "33925c748044a625a1e49682474275ce0a7a38",
+      "plaintext": "85e96l",
+      "ciphertext": "fc57k6"
+    },
+    {
+      "key": "cf9b1c3e7e2a6fdf6d524ce99d226c1c89ed62de65c0ef4c1b5315cebea7e73e",
+      "radix": 26,
+      "tweak": "db139e82307babe4637fa7e6d5847b68c215a42d69e6",
+      "plaintext": "na70a4o9p5",
+      "ciphertext": "m750ob0794"
+    },
+    {
+      "key": "d3922dda04c5e47769caf76ab4698ac6e362d65f0dd50996faf8e57c0522fab4",
+      "radix": 26,
+      "tweak": "6532a2cc7d208fcb6796ca76e7a80c9ef2925a7c27e2629f21ff",
+      "plaintext": "8glae34becefpmod3npij4ho5n73jof41c320c5kbbc3",
+      "ciphertext": "1aa047c6kp9gh5o988ng36habaho3bf289gd17fhdh1k"
+    },
+    {
+      "key": "8561259f935e8b719eadf58be27251edbbac0e8a85de34aa28e8aa2ef4327686",
+      "radix": 26,
+      "tweak": "b617c40efb5f82fa57bdb90bbe2571218054c65008ad26c03e18676ac11249",
+      "plaintext": "chjb1imfj9gl2c1",
+      "ciphertext": "b5gc8h52pinll08"
+    },
+    {
+      "key": "bf9a41dd3e9cd9319ca483a2de6a3fc326e5297e13e36568dd5c50bc6d04935b",
+      "radix": 26,
+      "tweak": "307b572276c39b4047",
+      "plaintext": "5fe3ni7fm0d65h8chj4em89fih07o",
+      "ciphertext": "7debod8jfp1k4lkik3mg5chnbdd5l"
+    },
+    {
+      "key": "697adb1bcf400a510d053c407c14d122f168ab7afc1ccc335fa29669f14e6fc9",
+      "radix": 26,
+      "tweak": "be679c4e46d38ae7b7c14664e54e0fe2395e9bf82842",
+      "plaintext": "enm4ln89904mjf83",
+      "ciphertext": "keaj5iikl3o6cgl8"
+    },
+    {
+      "key": "1858b27499d18e213d15882803456ac396e86fe0ce43d714d67803b12a255734",
+      "radix": 26,
+      "tweak": "53a7b1b7ed7d7dabda",
+      "plaintext": "jkddp",
+      "ciphertext": "60415"
+    },
+    {
+      "key": "cfa00a3c5b9bc0c584b88b4594c75c1e91c4e67b4c2a771ba8016e9e9025da43",
+      "radix": 36,
+      "tweak": "413fc453dc53100bc83a13d81007b20563",
+      "plaintext": "g06tf2sfokfl7nh47d6h6tg2syjnwlxy8o81oyiw",
+      "ciphertext": "jlx7ot0oshougkxvxkb3f8mme0qh00szq91jaha1"
+    },
+    {
+      "key": "328aadf75a1ca57b93bae0c46d766f943feaa5d2434d480f6115d02866117454",
+      "radix": 36,
+      "tweak": "581a905c285b8a92605f2f270cbca62473eb78f276bec1187740ff44",
+      "plaintext": "cihcvp8ttpq",
+      "ciphertext": "ywo5mwi28eg"
+    },
+    {
+      "key": "35de46e29d83f042bd73905e8dc22c755c180c75fc08064b470669271ef84e72",
+      "radix": 36,
+      "tweak": "3ed3f6ddc832bab808d55c366f97b10971edc1d16a2ddd80af8b",
+      "plaintext": "bfc5xpcetiu2agvxfw538tcxbu3i7pmy7fstt67c6y",
+      "ciphertext": "srnj47yv92r7cuaki1qvzz2s7syhwleml3w7k06c3f"
+    },
+    {
+      "key": "6f406bce015e8795d53f27434df47db99dc187cb435c6eba29632494da9c3a10",
+      "radix": 36,
+      "tweak": "5ef31129cebc720e44992f774067",
+      "plaintext": "cudxm05jbpb3w2kcxxx6ux3prxb266ol",
+      "ciphertext": "y4layjbutpdqvlv1umr7wt4tlu14jnuo"
+    },
+    {
+      "key": "259c1a0f52bb7bd462bdf31abd870fc8718e973a3911f97075d50fe38c765eab",
+      "radix": 36,
+      "tweak": "aacfa02ab53bdd08c0e53e3193b01c8c2865fe80fdaa",
+      "plaintext": "g9de3h9omekr0lyorqrzitnm7jqp14gc0nxq",
+      "ciphertext": "d07jtttaxujjz4lmkz1mty0pes3fqg3w9tum"
+    },
+    {
+      "key": "469fff5158d26a98353db5504759b7c5e51c3db0eafc1f557cdec2d8b46b13e2",
+      "radix": 36,
+      "tweak": "d504fccb5a",
+      "plaintext": "gcknciofd8wzzukiy409677vkix0z",
+      "ciphertext": "kdtgus9das43a10ffk4p9xkxr9ahz"
+    },
+    {
+      "key": "ef9acca627d6f675c551f090b9538600c8cb59bfae95bbf42d105e8aff4fc258",
+      "radix": 36,
+      "tweak": "8044693c3cdf56928c8023d8852e1a8fca4aa9343a",
+      "plaintext": "0tpomkvjgjly713jvoo59uicglz9sz",
+      "ciphertext": "3a07237c825hw6fdtfidl055m5y8m6"
+    },
+    {
+      "key": "18996172f04dcdd806c4d58e1a0cff16e00fe73dbf7e559cc89af68532f2dcd5",
+      "radix": 36,
+      "tweak": "fc",
+      "plaintext": "5d7u3fmhq055g5stlnerrmdrnan6p6geh",
+      "ciphertext": "22xaj7e1766k8mq9bs24fwrtrmds2sot4"
+    },
+    {
+      "key": "74db1d0fc8ffb6d3ce3bf29b16c5062b2000eda850a6e8a64bcffd30181b1a71",
+      "radix": 36,
+      "tweak": "a741",
+      "plaintext": "76kdgvprrxb8z91czrd",
+      "ciphertext": "0eyvr6dwpubenswhu2t"
+    },
+    {
+      "key": "cc8d814202168387df122669966c29cbcb396668cbee9d185ddbfa4f221c6d8f",
+      "radix": 36,
+      "tweak": "d904715adf3976a829c776",
+      "plaintext": "6vxzf2pis4g",
+      "ciphertext": "leq5xne3jyd"
+    },
+    {
+      "key": "355628945ebe3faf4cad79d531beaf327c2e45ac01f652233d303bf9ce67e891",
+      "radix": 36,
+      "tweak": "9da60f149bea734b8a5562d852915461c35015c46b",
+      "plaintext": "xwy3j7r46n755iey21707vu1of4ttk9738",
+      "ciphertext": "n48x9xvhdftubruuygclknfdt8taqous62"
+    },
+    {
+      "key": "69d528b139f26e1fb532ce598a050616206f2a8933ff09fb1781e3a65d7efa8f",
+      "radix": 36,
+      "tweak": "22aa24ffcbd78e1eaf1b194b9ad0b5202a67bad715ce6d2d4a30",
+      "plaintext": "dz4dp5lp43lrg412acy2xn",
+      "ciphertext": "j7cttxygm6p19ze5uworer"
+    },
+    {
+      "key": "b9c488c4258c7262402cbf4b6833289a4aea500e530baea68731c8ddef32e601",
+      "radix": 36,
+      "tweak": "b803ebe1afbabcbe225a610e4859eb8643141dabb0bdd0c41e31ca",
+      "plaintext": "zlf8",
+      "ciphertext": "xkzz"
+    },
+    {
+      "key": "124fd3ff4cf3eb1e6a13103f12c5a79600b2714d0a22044c0d49765f4d04b31a",
+      "radix": 36,
+      "tweak": "b2951dcdf33d7f94bd9780c9429f55",
+      "plaintext": "2a8rl4jxgrsv9eaplf22na7ggmm",
+      "ciphertext": "b6oxdq0bamuyezsbn2kvad2fwrx"
+    },
+    {
+      "key": "563099db99d4c10edfcf7fe2cd297f0c1accda769b7b92e3ac270181ab40316e",
+      "radix": 36,
+      "tweak": "82f84b4366cbbc782fb1d3706797b3edc917eac9bc9a8d2b35e4ea1bb7ab",
+      "plaintext": "c7xhom097r9493n47r6o7gasonsagvbja3",
+      "ciphertext": "q5w0gssrlnuaxgy1997javg9um13jvkbwt"
+    },
+    {
+      "key": "b563369d8e59fcd14804026293b4d75cb6b9834ef6e578f8459b241f291c599e",
+      "radix": 36,
+      "tweak": "05d303153d359f279959bb80a2a73d06b72ed6c6d1b19fb0ba",
+      "plaintext": "wkq51oc7xa1",
+      "ciphertext": "qsf5pwypf9z"
+    },
+    {
+      "key": "c45b14bceb2d8732d81043c5ce7d9e1fe9a1ae7ce61da6f1e075a05532229bef",
+      "radix": 36,
+      "tweak": "3ff232d729d5c762",
+      "plaintext": "gy5p44",
+      "ciphertext": "816l98"
+    },
+    {
+      "key": "5ff84058edf7bcb63d6f5d7d5d13438a76b6efaf8a8269bd579ed5228affd246",
+      "radix": 36,
+      "tweak": "a2142ddfd384",
+      "plaintext": "muhkse7qd7k47e3x",
+      "ciphertext": "4arqsqwkr91qj2xx"
+    },
+    {
+      "key": "7b25e576354a1f3e8bff6a70cd51c376ecd9399141d7a5a9113b89cf242f1464",
+      "radix": 36,
+      "tweak": "2f8d63d3ffda849e0de42ee071f26edf200e1b32a19621dac03ffa3d85c7e2",
+      "plaintext": "n88lx8wa75ua521ye3x3h4e84g2w6k13fla",
+      "ciphertext": "dgljdanvih7ob9p9oxg5uhque549gk00jqr"
+    },
+    {
+      "key": "057a6260f03964ee50063ceab149a1fcead2ad4fae7a7e7e2707105bb10840e8",
+      "radix": 36,
+      "tweak": "172c74f288fc597e8f7572c7a84218f380c3",
+      "plaintext": "xgr7c1l0yaemqxzui5g",
+      "ciphertext": "m70wtnl1vxf39rsnmj6"
+    },
+    {
+      "key": "5c61b72927098faa40fc6a50a9407c085c35b57106d7fe45ac0c8084fb92483f",
+      "radix": 36,
+      "tweak": "ee11c18f737dc723d370ed5d19e4fcd010fc7f807f353d7a3ecf5d",
+      "plaintext": "cd52ff6li13u47yffglhm00qvpeuflm10lt",
+      "ciphertext": "7irzx61xqjoq4cl88o25bnug4ziswbdorhh"
+    },
+    {
+      "key": "da274cea77a8daf9e6e4608fb273247cacbfabcc7fe633a8d0bdec0c3e683c02",
+      "radix": 36,
+      "tweak": "123caba90dcf16f847a1a26a3052f0f9cde9558b11981d85",
+      "plaintext": "ud58zs78coo",
+      "ciphertext": "26of00vz3ut"
+    },
+    {
+      "key": "cbcbef0ee94f52423f8ddf15f5ccbe6d2703bf30134190d11cac2ce048152f0a",
+      "radix": 36,
+      "tweak": "e3e26dd1d2c63468fb5fbd07aa7420a50ed13af0ddc56ddee6a8b09e13",
+      "plaintext": "cutoncowfd5seozy29apv10dw3k08h4n",
+      "ciphertext": "wpxltpc4jnszqpd17ef90sr8ssr7xmuc"
+    },
+    {
+      "key": "433bec7c12e2a06ab93c13d27b06f3f32f640023ef89d179a5b9f3b1068707dd",
+      "radix": 36,
+      "tweak": "3535419b8b40d1d2c8eba5d4df420766",
+      "plaintext": "hjo2vzcgmejgbbc16xgf3j6bmvgdot857",
+      "ciphertext": "i2vlifobt8dywjinbzxx1xeobxp15hyei"
+    },
+    {
+      "key": "16e879916bcabd2df13fd943a4c80fa1f274b31a339feac64ae38c499b723bdf",
+      "radix": 36,
+      "tweak": "c71cb4c91c20c16fa6a1222fb9b7e2acbd6b187eda",
+      "plaintext": "60231ufjzp4tcgoh2kga7wnaalnp17jjw",
+      "ciphertext": "acvc0my8qj4l8j3u79lzl2lb53ups28q0"
+    },
+    {
+      "key": "607998039b9ff3237c72149dd8f9cd3b13f1ba1a7b2bd6b63a0d50e6cc17c4e7",
+      "radix": 7,
+      "tweak": "cf0c505c2f7a431d131caf7924dc663576",
+      "plaintext": "66415465131640342344042002151262",
+      "ciphertext": "33646410035632012514213252233615"
+    },
+    {
+      "key": "766a02035f35855a1964fb1437a2101f8e278c794423c02c3d8916d517821ce9",
+      "radix": 7,
+      "tweak": "b25c9df920",
+      "plaintext": "342203636524",
+      "ciphertext": "045126022431"
+    },
+    {
+      "key": "16dbad3cc6ba63cd81e6b861cd131cb85e4a6b3f1d4f2b987b6bf8b1964c56e3",
+      "radix": 7,
+      "tweak": "6c542c04f233e8646bce612e6d9ec0b2af4fce6bfe9f70fb565a2fa556",
+      "plaintext": "654663500126044265305542033422243",
+      "ciphertext": "640441130162120623566634615054342"
+    },
+    {
+      "key": "17cb699dd1321ac4ad908af54a5cb5ffae5ecd36d23749b906a372a8aa36e6cf",
+      "radix": 7,
+      "tweak": "198abd42ba877e4f2b",
+      "plaintext": "50634221565614120422643201",
+      "ciphertext": "35463553035656420503015644"
+    },
+    {
+      "key": "31efd2bbdc0ba4a65aa9456fe3b73d6663b5a028a60f6b5dc0ca5e0a0d357884",
+      "radix": 7,
+      "tweak": "bd730f755789e0df08ae4def",
+      "plaintext": "556430066216204160303056205052346424",
+      "ciphertext": "411446123150026224120550312561412144"
+    },
+    {
+      "key": "317769801bc1ab83713f4b44da131daef56107631ca60e11f422c7fb24c9d2f2",
+      "radix": 7,
+      "tweak": "92d3a64582cc5c411b87c088289c811a02",
+      "plaintext": "06164114665455566",
+      "ciphertext": "64063064124640602"
+    },
+    {
+      "key": "056208abf71a4c631ab433504e07ae87cb996275d781c5980597c08ffdc87154",
+      "radix": 7,
+      "tweak": "3861dfaab953fb8fb9c676f1757530",
+      "plaintext": "135051414364065452462442134062026623",
+      "ciphertext": "112640503364200135423522404002355611"
+    },
+    {
+      "key": "da53a02024c153b33ed8454456c3f0d2c5c369e5403428dcc45512f42c3f7315",
+      "radix": 7,
+      "tweak": "eb0511f054901b",
+      "plaintext": "0620120035451324156531410154224041",
+      "ciphertext": "1000343502553522021015143431221212"
+    },
+    {
+      "key": "a854828abb3b32165e6389fd940195e73cd168bd88bcc3215c790ca1b90b891e",
+      "radix": 7,
+      "tweak": "3545569bbe686d521694872eb68d9c94a66725601e3259a949aed2",
+      "plaintext": "10135044540241211626553450",
+      "ciphertext": "61364501661454314115303401"
+    },
+    {
+      "key": "058554094d219b60289a590bc39825ad31b8bc6d97d40473c036cb32997aab42",
+      "radix": 7,
+      "tweak": "e5aaa97d7f12c5740c9e78f01a4bf35ce2323e537adfdd71f9b5",
+      "plaintext": "166045650360010424364266",
+      "ciphertext": "532055001100113023653106"
+    },
+    {
+      "key": "ed9fb96c0931338c43c9be0121e89b46e919dd429ac8b7ed9f7647f4c3d95c7a",
+      "radix": 7,
+      "tweak": "9b69c3da26ff2f50e206a9c8f479e82bef74b2cfe8914269790391d2",
+      "plaintext": "20414313020610",
+      "ciphertext": "13633024106052"
+    },
+    {
+      "key": "ef14d5a8cbef05f37d40bbfa076834467dc6b0566160fc89bf56a1fddedee657",
+      "radix": 7,
+      "tweak": "",
+      "plaintext": "340455615606103040325",
+      "ciphertext": "600663565260043425523"
+    },
+    {
+      "key": "334b3decf567b91efd15340165561d78d8bf0e59be64d8a48a8a5dc3d96f2aab",
+      "radix": 7,
+      "tweak": "18511cdaf1fb8bcf04a24617d542cec8e9",
+      "plaintext": "5656360222",
+      "ciphertext": "3101624140"
+    },
+    {
+      "key": "b07e6c35730c2431c3fce284d7cbe6f70164afe9b369ffd19499790a1d5fbe87",
+      "radix": 7,
+      "tweak": "32adf27ebd756ae4cc87c8393f3db6d2e737ca57fc75fdbb2ed573",
+      "plaintext": "0116260442164635001354",
+      "ciphertext": "6633321056606226534262"
+    },
+    {
+      "key": "2663169b7aebbf587365facb60768dd333acd2f0eb0194bb64dc6f237f358ccd",
+      "radix": 7,
+      "tweak": "0bad3424a9b0672b48",
+      "plaintext": "33046102606455141365",
+      "ciphertext": "44513236253252544262"
+    },
+    {
+      "key": "6184ec37c99efef70878c21a09456bc3d45523d532469624651fa76b2bba0a8a",
+      "radix": 7,
+      "tweak": "93bd7c748c9eaf11798a25878b48422532207f654e84",
+      "plaintext": "511530362",
+      "ciphertext": "016431362"
+    },
+    {
+      "key": "d35290267ad7ad010c5ba288622cfab7460913ca8c990282e7fa88c6cc544627",
+      "radix": 7,
+      "tweak": "8451f1b8395b2296d18664c3a7efd47c4a",
+      "plaintext": "3264126433122406623303466431055361513",
+      "ciphertext": "6133023255535131115242214466531400643"
+    },
+    {
+      "key": "3356e85a0f692a47fe86ffc2242f4d651bc6e50f418b0e41bd13e5cb20c202fc",
+      "radix": 7,
+      "tweak": "617f255daaec016f9ec87bb1d09e68",
+      "plaintext": "4162221056605645463",
+      "ciphertext": "6156531145640432660"
+    },
+    {
+      "key": "4ed7400b122ccc3f6f57512517438413465f4732986e303944ec58ce91934a47",
+      "radix": 7,
+      "tweak": "ad8dfa20b6dd99362ce62210db8ba052",
+      "plaintext": "012263511622464023554544563325",
+      "ciphertext": "665554040134234324543434350052"
+    },
+    {
+      "key": "349038087b3f2aebf5fe7440d46cbfef5af827ec15c48b01c3b0723c7e83f932",
+      "radix": 7,
+      "tweak": "9612e639f83f82",
+      "plaintext": "21602022524241615520542155413664253135",
+      "ciphertext": "42156243525041330025035466102044416313"
+    },
+    {
+      "key": "93526e84911ca5a04134d986e48fd2bfac03368f0116929d772ea5d73bc41a04",
+      "radix": 7,
+      "tweak": "4fea2da14fc161ffc8de577aceedff860f03ecb9997af4628d8b",
+      "plaintext": "0631315165515333316153342643222460411533",
+      "ciphertext": "2212401411422401661620623514652052631661"
+    },
+    {
+      "key": "46e4126eb0cc317d0f1db32e1fcaa89770550f19be535bff51a2936c8723c0a8",
+      "radix": 7,
+      "tweak": "bbe7784ef80e63ca184970910aade765562f1cde1070469308539829cffff0",
+      "plaintext": "64113211135310",
+      "ciphertext": "46255102361512"
+    },
+    {
+      "key": "7affcfc753f37f1814b4bd7252b07e1ad06c3efa741dfdab7fb5abcb392b67d7",
+      "radix": 7,
+      "tweak": "d9890c13e81a7de6e60e8e283e96ecef83adea8b02",
+      "plaintext": "54320111310066",
+      "ciphertext": "26445336122635"
+    },
+    {
+      "key": "9e6f3c504c1fee8fe46d80ba26c27e32db5d3684895947124decb54157d5b199",
+      "radix": 7,
+      "tweak": "e7fb37474e81fa741e387a84ec9136621b1e72d8885a64",
+      "plaintext": "00532226400331203631656505502434",
+      "ciphertext": "25004234416054336001435666454156"
+    },
+    {
+      "key": "29344286a873fad3024526bd9d89fe2279745cc011ed5026198f422457c42599",
+      "radix": 7,
+      "tweak": "be7978de43a2aa370afbe59a05c926af4ceb9d7afb1670a34ddb",
+      "plaintext": "4462242132305221042444445443656620165",
+      "ciphertext": "6641520013153232422435603564450100553"
+    },
+    {
+      "key": "c0e42b71209d0475f76c00674b1ca7370b70c3865b4a4d4388b127e1f22dcd57",
+      "radix": 23,
+      "tweak": "d7",
+      "plaintext": "mihf8a5eaj4c2cj6hbd2g772fi9",
+      "ciphertext": "06db12aja7mei8jl4d61e52bd76"
+    },
+    {
+      "key": "b466159cd795effcb80ae9b39195216a0abee1b7f95380010d44b5b2856ffbce",
+      "radix": 23,
+      "tweak": "09615c43328641650fb03aa756",
+      "plaintext": "00bl4dlj2f7aeg357i510fbcff08445acj504lh3",
+      "ciphertext": "d518id0djfhc360em07167hihj64c03258b2fhbe"
+    },
+    {
+      "key": "32d0488c2561b03e1ce1455176ad14012c350d808350fe8c460a455aae3d0a05",
+      "radix": 23,
+      "tweak": "e6a2171885ddeea2ca6e4913fce7bad12d97bb85",
+      "plaintext": "81lilhaf5k0d15c5caic",
+      "ciphertext": "kh1hjmf20d51j7emkkji"
+    },
+    {
+      "key": "6c727920b643f66a91cb5935cad8aea7ed36a82bb78f1d3ae19180672e73518e",
+      "radix": 23,
+      "tweak": "2375f95dc5a3025d52d9255e",
+      "plaintext": "0hd6jm8cdk84m",
+      "ciphertext": "ec2718144jdmb"
+    },
+    {
+      "key": "de37203fea0c4d9e7151e5b9ca9a76909af119e7167cbc37708d5d6e292732dd",
+      "radix": 23,
+      "tweak": "dd8811f9346a6602a600ef32b6",
+      "plaintext": "36fa4c22mc6387947jmce8glalligge0dj976lce3",
+      "ciphertext": "bmfi029kbf75fkf594m743hh19fk22ja3gk47j22a"
+    },
+    {
+      "key": "3aeedf3509acd94c76aea2aa00b4fe4608a2f9e33f15549fcc9b9199e5686a03",
+      "radix": 23,
+      "tweak": "13931831510cd11b9875c369cd1f7f18d9f6ea1bf4a85960b8991c83e712cf",
+      "plaintext": "253aiihl183b22628df0ch1798hjf8g2l8ll859jlf6",
+      "ciphertext": "e8895cfamefbkel61fc8abmlhmd0i8m3998gh24j62j"
+    },
+    {
+      "key": "0559d73a379e1f781596d93a3324193279d70af66d3cc32312434d683e67e82d",
+      "radix": 23,
+      "tweak": "85b3ef13ac914e4fc8dbe0e7c2c4afb2febfef6741d74f93825227",
+      "plaintext": "f2ch20i4cc1m23l",
+      "ciphertext": "cak38ljihig3amm"
+    },
+    {
+      "key": "508b26600a60252ee610c2726f003482fe99afb308fa6e2381972d801e8f8759",
+      "radix": 23,
+      "tweak": "6e86e28a56941fa96485eb6f9e848b8402ec46",
+      "plaintext": "mj1989acb",
+      "ciphertext": "6384bi118"
+    },
+    {
+      "key": "b9d3e4bb23508431e918d4a8feb9dc159d336f506c1e04513fe4c002809fad43",
+      "radix": 23,
+      "tweak": "b16ed636eb27",
+      "plaintext": "j8fjh20aeam710f19cljhmb247",
+      "ciphertext": "48jk8bk1e973927alg6dd5844c"
+    },
+    {
+      "key": "384e032308036fb1d829235cb712ea229988f316a0f7e4b8162c59b12e320c76",
+      "radix": 23,
+      "tweak": "40bd91a7570287",
+      "plaintext": "ijdcg5jhg94hhfih68lf6ckh2idkh4hh",
+      "ciphertext": "6m3fdk99dagg1g27lajjl1fm7e337bc8"
+    },
+    {
+      "key": "28d69334a38091176f5e0118788516d28211360edd5f580a400184858841f0ae",
+      "radix": 23,
+      "tweak": "57275f57385a573361da38d7922de7a71fecf49ce950b644dd8308bf6d",
+      "plaintext": "fmc5mbk90l65gkg5jl0hgh44m5g7h7f5kg25dk5dil0",
+      "ciphertext": "7kh0mgmg5m5mhl5bh9kema2ll6d648f6i3aa7cj8f36"
+    },
+    {
+      "key": "dde7dee0da7ddc0e9b6bba8d7dbc72c6628b202939bcb0c9bdc5fff17367e8ef",
+      "radix": 23,
+      "tweak": "7aacc7d0e195b1ae31b4bff6ae5fcd3a59aae1d1e28a3e995ec4646f",
+      "plaintext": "8255kh",
+      "ciphertext": "120k8d"
+    },
+    {
+      "key": "267ce7b82ba661ad5b6908aa3e3df93a78d57f65f1cf79ad429facf73133a1f3",
+      "radix": 23,
+      "tweak": "fee63ccab3602b869e",
+      "plaintext": "ej85c5h6lb0mdca784hambajk255k7",
+      "ciphertext": "dcl4m1ha9297gbaj2392j1bi3h4i8d"
+    },
+    {
+      "key": "6b7c0f7ca68c409257a5e1c13e61801e9257c1fa6486221364d25b7164c2f2f4",
+      "radix": 23,
+      "tweak": "0d1fe88ec6c55b11c207c053575528c9",
+      "plaintext": "0fb9dg1bakjje",
+      "ciphertext": "4lce0g3760ggb"
+    },
+    {
+      "key": "c8aa565d53c5a33439b5d8af47d3e560b427f47539f5789de8e7126d048cbc08",
+      "radix": 23,
+      "tweak": "0ec3953cec6d49e5638f7813e7",
+      "plaintext": "lagh3dd1jcmce83128bb",
+      "ciphertext": "74bc7j7g1f8f42hafkaa"
+    },
+    {
+      "key": "26710dbbe05014029123f07dff1924d3ce328ec0775a4cedb8744b8dc0916f93",
+      "radix": 23,
+      "tweak": "17ee71123e18",
+      "plaintext": "ld4f0m1d781",
+      "ciphertext": "224ihcaah99"
+    },
+    {
+      "key": "9b58451dea39a847fbbb57a25b9788c2731ee95f9365cb2f655396367b4b976f",
+      "radix": 23,
+      "tweak": "1a32de510854c05cddddc9f67d9e11",
+      "plaintext": "38eee3c39e1f3j39hgh3hk75",
+      "ciphertext": "fbm1fcmcl4mem8b614b028gg"
+    },
+    {
+      "key": "40373df98e635a9972dd340fe63356fba2c8b6c077416984db93617da0576d93",
+      "radix": 23,
+      "tweak": "bcd93d893b7d1d7e7337dbe53387151711739da02080cf75822720",
+      "plaintext": "7jhc7jd25ae9b",
+      "ciphertext": "akc26389ii520"
+    },
+    {
+      "key": "05aadb4684ac95f3a6d99c18d5a1efb5031b563b855c6294a7fc20dafa428f8a",
+      "radix": 23,
+      "tweak": "b4cc817fcc2e62482b8cf997527b18907429",
+      "plaintext": "6l79a1hma3e",
+      "ciphertext": "1051di8d2ge"
+    },
+    {
+      "key": "bfb1c54a24ded57e159e1982a8a36172126ea1b37c0609416da70f1a5ed4a4c3",
+      "radix": 23,
+      "tweak": "12d497fb4a3d06313ab6",
+      "plaintext": "m8e4b6d55hf02dah112e51fh829k",
+      "ciphertext": "dljh97mhim08f7j3k5m2h6kmlbh8"
+    },
+    {
+      "key": "d88097d127fdbf9c9e11adb4a2a56ca66cbeb65ecea488dc77cf6c671664b789",
+      "radix": 23,
+      "tweak": "1dfc9f",
+      "plaintext": "ae4k05fdi9cf8lkc22k6f2db5c",
+      "ciphertext": "5cljle96cej8k6mbe8hmem7lm3"
+    },
+    {
+      "key": "2c20a7face17fbaee4777ec141d3078143627da2d14d1e8fd16e0f6897fe3ce2",
+      "radix": 23,
+      "tweak": "a548dc20471d26bf030ddf0505c28e533b",
+      "plaintext": "57k28i53ddjf620i981m1b7j7cjc5a64324imj",
+      "ciphertext": "6dj7kac8l9g74k0c4lah5l24heidac3j35al6l"
+    },
+    {
+      "key": "bce11d49d34b106748ef6b5a2514b83bb7059764d6b8b37d560665994dfb3a2c",
+      "radix": 23,
+      "tweak": "58aaefbaf6f8a962c6dd9ab6e71d5f3a12a355e0a75c7784087be06973b2",
+      "plaintext": "9277emcfi4h24aae1kf13gak4a4h6cc57g0cm0m0",
+      "ciphertext": "h4eje4i8h485ka30daki5h6f0ef080i97k38c3l0"
+    },
+    {
+      "key": "bb647d39d346e7292187b900ed903474f5dc7729aa72f6ef7351b1ed73fcca78",
+      "radix": 23,
+      "tweak": "1bf3348d47bf034941",
+      "plaintext": "lfi62j6mllmh3gj5ld1a8lk4g1cm38e5gebb",
+      "ciphertext": "8mfeb923591262hh0jhc7jj00hh63k199mdh"
+    },
+    {
+      "key": "fc88152b3edcc4c72c7decd20b32b94bdaecf39505d7f52cd16c6e2b59d786aa",
+      "radix": 23,
+      "tweak": "5bba",
+      "plaintext": "563d8kdjcal5c13ai0b42gdl",
+      "ciphertext": "441gfmm4gckalfg3375a0j40"
+    }
+  ]
+}
