@@ -39,7 +39,7 @@ Column types, database length checks and systems that read the raw table keep wo
 ## Installation
 
 ```ruby
-gem 'ff1', '~> 2.0'
+gem 'ff1', '~> 2.3'
 ```
 
 Requires Ruby 3.2 or newer and is tested up to Ruby 4.0. The ActiveRecord integration supports Rails 7.1 to 8.1.

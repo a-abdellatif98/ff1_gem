@@ -22,6 +22,7 @@ Gem::Specification.new do |spec|
     'bug_tracker_uri' => 'https://github.com/a-abdellatif98/ff1_gem/issues',
     'changelog_uri' => 'https://github.com/a-abdellatif98/ff1_gem/blob/main/CHANGELOG.md',
     'documentation_uri' => 'https://github.com/a-abdellatif98/ff1_gem/blob/main/README.md',
+    'github_repo' => 'ssh://github.com/a-abdellatif98/ff1_gem',
     'homepage_uri' => 'https://github.com/a-abdellatif98/ff1_gem',
     'source_code_uri' => 'https://github.com/a-abdellatif98/ff1_gem'
   }
