@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+* `FF1::FF31Cipher`, FF3-1 from the initial public draft of NIST SP 800-38G Revision 1: 56-bit tweak, 8 rounds, the one million minimum domain size and the `2 * floor(log_radix(2**96))` maximum length. It shares `FF1::Cipher`'s string, alphabet, letter case and numeral API. NIST's second draft removes FF3-1, so it is meant for data shared with systems that already use it.
+* All 450 NIST ACVP FF3-1 vectors as tests, and FF3-1 in the randomized round-trip suite.
+
+### Changed
+
+* Key, radix, alphabet and letter-case handling moved from `FF1::Cipher` into `FF1::NumeralString`, shared by both ciphers. `FF1::Cipher`'s constants and readers are unchanged.
+
 ## [2.2.0] - 2026-12-12
 
 ### Fixed
