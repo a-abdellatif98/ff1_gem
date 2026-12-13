@@ -283,6 +283,13 @@ RSpec.describe FF1::Cipher do
     end
   end
 
+  describe 'internal direction check' do
+    it 'raises ArgumentError for a direction other than :encrypt or :decrypt' do
+      expect { described_class.new(key, 10).send(:transform, [1, 2, 3, 4, 5, 6], '', 10, :sideways) }
+        .to raise_error(ArgumentError, /Invalid direction: :sideways/)
+    end
+  end
+
   describe 'thread safety' do
     it 'gives the same results when one instance is shared by many threads' do
       cipher = described_class.new(key, 10)

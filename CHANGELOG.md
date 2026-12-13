@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `FF1::Cipher#transform` spells out its three paths with `if`/`elsif` and raises `ArgumentError` for a direction other than `:encrypt` or `:decrypt`, instead of treating anything else as decrypt (from the Code Review Stack Exchange review).
+
 ### Added
 - Cross-check spec: 600 random cases from capitalone/fpe, an independent Go FF1 implementation, across AES-128/192/256 and eight radixes. The Go generator lives in `spec/fixtures/generators/capitalone_ff1`.
 
