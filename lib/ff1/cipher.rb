@@ -137,9 +137,16 @@ module FF1
     def transform(numerals, tweak, radix, direction)
       validate_numerals(numerals, radix, MAX_LENGTH)
       tweak = validate_tweak(tweak)
-      return one_way_hash(numerals, tweak, radix) if one_way?
 
-      direction == :encrypt ? ff1_encrypt(numerals, tweak, radix) : ff1_decrypt(numerals, tweak, radix)
+      if one_way?
+        one_way_hash(numerals, tweak, radix)
+      elsif direction == :encrypt
+        ff1_encrypt(numerals, tweak, radix)
+      elsif direction == :decrypt
+        ff1_decrypt(numerals, tweak, radix)
+      else
+        raise ArgumentError, "Invalid direction: #{direction.inspect}"
+      end
     end
 
     # SP 800-38G Algorithm 7
