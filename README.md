@@ -243,6 +243,8 @@ The suite runs all nine NIST FF1 sample vectors and all 450 FF3-1 vectors from N
 
 `spec_rails/` boots a Rails application with the initializer that `rails generate ff1:install` writes, then tests `ff1_encrypt` and `FF1::Encryptor` with Rails' own encryption config, queries, validations and attribute filtering, and runs the generated migration. It runs in its own process because it owns the database connection.
 
+`examples/rails_app/` is a minimal Rails 8 app with one `Customer` model that encrypts a card number and an IBAN. Run `bin/setup` inside it, then `bin/rails runner 'p Customer.first'`. CI does not run it; it is an example to read and try by hand.
+
 `spec/ff1_property_spec.rb` also runs thousands of random round trips: AES-128, 192 and 256 keys, radix 2 to 65536, lengths from the minimum domain size up, random tweaks, every mode, letter case, custom alphabets and UTF-8 text, for both FF1 and FF3-1. Each run picks a new seed and prints it with any failure:
 
 ```bash
