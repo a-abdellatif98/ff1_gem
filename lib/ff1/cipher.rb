@@ -15,7 +15,7 @@ module FF1
     MIN_RADIX = 2
     MAX_RADIX = 65_536
     MIN_LENGTH = 2
-    MAX_LENGTH = 2**32
+    MAX_LENGTH = (2**32) - 1
     # SP 800-38G requires radix**minlen >= 100; the Revision 1 drafts raise it to one million.
     MIN_DOMAIN_SIZE = 1_000_000
     KEY_SIZES = [16, 24, 32].freeze
@@ -107,8 +107,8 @@ module FF1
         @aes.key = key
         @aes.padding = 0
         @tweak = tweak
-        @b = ((radix**v) - 1).bit_length.fdiv(8).ceil
-        @d = (4 * @b.fdiv(4).ceil) + 4
+        @b = (((radix**v) - 1).bit_length + 7) / 8
+        @d = (4 * ((@b + 3) / 4)) + 4
         @p = [1, 2, 1].pack('C3') + [radix].pack('N')[1, 3] + [10, u % 256, n, tweak.bytesize].pack('CCNN')
         @zero_pad = "\x00".b * ((-tweak.bytesize - @b - 1) % 16)
       end
@@ -118,7 +118,7 @@ module FF1
         q = @tweak + @zero_pad + [round].pack('C') + int_to_bytes(half, @b)
         r = prf(@p + q)
         s = r.dup
-        (1...@d.fdiv(16).ceil).each { |j| s << @aes.update(xor_counter(r, j)) }
+        (1...((@d + 15) / 16)).each { |j| s << @aes.update(xor_counter(r, j)) }
         s[0, @d].unpack1('H*').to_i(16)
       end
 
@@ -192,7 +192,7 @@ module FF1
     def one_way_hash(numerals, tweak, radix)
       n = numerals.length
       domain = radix**n
-      length = (domain - 1).bit_length.fdiv(8).ceil + 16
+      length = (((domain - 1).bit_length + 7) / 8) + 16
       message = [radix, n, tweak.bytesize].pack('NNN') + tweak + numerals.pack('N*')
       stream = ''.b
       counter = 0
