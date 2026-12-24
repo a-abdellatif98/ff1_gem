@@ -7,7 +7,6 @@
 [![NIST FF1 vectors](https://img.shields.io/badge/NIST%20FF1%20vectors-9%2F9%20pass-2ea44f)](#development)
 [![NIST FF3-1 vectors](https://img.shields.io/badge/NIST%20FF3--1%20vectors-450%2F450%20pass-2ea44f)](#development)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![SkillShield](https://skillshield.io/api/v1/badge/0d63fa59b4b42b70.svg)](https://skillshield.io/report/0d63fa59b4b42b70)
 
 FF1 format-preserving encryption for Ruby, as specified in [NIST SP 800-38G](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf), with an optional ActiveRecord integration. It also implements [FF3-1](#ff3-1) for systems that already use it.
 

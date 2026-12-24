@@ -15,6 +15,7 @@ module FF1
   #   cipher.decrypt(token, tweak) # => "4111111111111111"
   class FF31Cipher
     include NumeralString
+    include HiddenKeys
 
     ROUNDS = 8
     TWEAK_BYTES = 7
@@ -61,6 +62,10 @@ module FF1
     end
 
     private
+
+    def inspected_attributes
+      %i[radix letter_case]
+    end
 
     # FF3-1.Encrypt
     def ff31_encrypt(x, tweak)

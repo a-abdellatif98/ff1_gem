@@ -13,6 +13,8 @@ module FF1
   # FF1 is unauthenticated, so a wrong key decrypts to a wrong value instead of failing:
   # key providers with several keys or envelope encryption are rejected for that reason.
   class Encryptor
+    include HiddenKeys
+
     FORMAT_CHECK_KEY = ("\0" * 16).freeze
 
     attr_reader :radix, :alphabet, :letter_case, :tweak
@@ -60,6 +62,10 @@ module FF1
     end
 
     private
+
+    def inspected_attributes
+      %i[radix letter_case tweak]
+    end
 
     def default_key_provider
       ::ActiveRecord::Encryption.key_provider

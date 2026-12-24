@@ -12,6 +12,7 @@ module FF1
   #   cipher.decrypt(token, 'card') # => "4111111111111111"
   class Cipher
     include NumeralString
+    include HiddenKeys
 
     ROUNDS = 10
     MAX_LENGTH = 2**32
@@ -133,6 +134,10 @@ module FF1
     private_constant :RoundContext
 
     private
+
+    def inspected_attributes
+      %i[radix mode letter_case]
+    end
 
     def transform(numerals, tweak, radix, direction)
       validate_numerals(numerals, radix, MAX_LENGTH)

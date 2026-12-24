@@ -11,6 +11,8 @@ module FF1
     #   require 'ff1/legacy/v1_cipher'
     #   plaintext = FF1::Legacy::V1Cipher.new(key, 10).decrypt(old_value, tweak)
     class V1Cipher
+      include HiddenKeys
+
       ROUNDS = 10
       TEXT_RADIX = 256
 
@@ -40,6 +42,10 @@ module FF1
       end
 
       private
+
+      def inspected_attributes
+        %i[radix]
+      end
 
       def validate_input(input)
         raise FF1::Error, 'Input cannot be nil' if input.nil?
