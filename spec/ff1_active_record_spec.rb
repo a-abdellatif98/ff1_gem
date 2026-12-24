@@ -200,6 +200,25 @@ RSpec.describe FF1::ActiveRecord do
       expect(user.ssn).to eq('[ENCRYPTED]')
     end
 
+    it 'saves an encrypted string that was changed in place' do
+      user = User.create!(user_data)
+      reloaded = User.find(user.id)
+      reloaded.email << '.uk'
+      reloaded.save!
+
+      expect(User.find(user.id).email).to eq("#{user_data[:email]}.uk")
+    end
+
+    it 'does not rewrite columns that were only read' do
+      user = User.create!(user_data)
+      stored = User.connection.select_value("SELECT email FROM users WHERE id = #{user.id}")
+      reloaded = User.find(user.id)
+      reloaded.email
+      reloaded.update!(name: 'Jane Doe')
+
+      expect(User.connection.select_value("SELECT email FROM users WHERE id = #{user.id}")).to eq(stored)
+    end
+
     it 'keeps the one-way hash when the column was read before a save' do
       user = User.create!(user_data)
       stored = User.connection.select_value("SELECT ssn FROM users WHERE id = #{user.id}")
@@ -305,6 +324,16 @@ RSpec.describe FF1::ActiveRecord do
       expect(loaded.email).to eq('john@example.com')
 
       loaded.destroy
+
+      expect(User.connection.select_value("SELECT email FROM users WHERE id = #{user.id}")).not_to eq(stored)
+      expect(User.ff1_all.find(user.id).email).to eq('[ENCRYPTED]')
+    end
+
+    it 'hashes every encrypted column when the record was loaded with select' do
+      stored = User.connection.select_value("SELECT email FROM users WHERE id = #{user.id}")
+      partial = User.select(:id, :deleted_at).find(user.id)
+
+      expect(partial.destroy).to be_truthy
 
       expect(User.connection.select_value("SELECT email FROM users WHERE id = #{user.id}")).not_to eq(stored)
       expect(User.ff1_all.find(user.id).email).to eq('[ENCRYPTED]')
