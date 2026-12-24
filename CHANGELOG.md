@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+- The README and SECURITY.md now say that no independent expert has reviewed the gem, what the tests do and do not prove, and when not to use it. SECURITY.md also lists the limits on short inputs, timing and keys in memory.
+
 ## [2.3.2] - 2026-12-13
 
 ### Fixed
