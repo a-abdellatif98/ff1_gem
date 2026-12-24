@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+
+gem 'rails', '~> 8.0'
+gem 'sqlite3', '>= 2.1'
+
+# The ff1 gem from this repository, so a fresh clone needs no published gem.
+gem 'ff1', path: '../..'

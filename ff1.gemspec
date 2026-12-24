@@ -33,7 +33,11 @@ Gem::Specification.new do |spec|
     'README.md',
     'LICENSE',
     'CHANGELOG.md'
-  ]
+  ].reject do |file|
+    # Local artifacts from running the example Rails app are not gem files.
+    file.start_with?('examples/rails_app/log/', 'examples/rails_app/tmp/') ||
+      file.match?(%r{\Aexamples/rails_app/db/.*\.sqlite3})
+  end
 
   spec.bindir        = 'exe'
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
