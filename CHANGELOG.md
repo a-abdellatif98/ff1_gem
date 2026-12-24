@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 - Code comments, the generated initializer and the ActiveRecord example no longer call soft delete GDPR compliant. They describe it as one-way hashing, which is pseudonymization and not erasure.
+- The README no longer has the SkillShield badge, which could be read as a security review of the gem.
 - The README and SECURITY.md now say that no independent expert has reviewed the gem, what the tests do and do not prove, and when not to use it. SECURITY.md also lists the limits on short inputs, timing and keys in memory.
 
 ## [2.3.2] - 2026-12-13
