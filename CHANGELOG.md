@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.3] - 2026-12-24
+
 ### Security
 - `inspect`, `pp` and Rails' `to_json` no longer show the key of `FF1::Cipher`, `FF1::FF31Cipher`, `FF1::Legacy::V1Cipher`, `FF1::Encryptor` or the ActiveRecord configuration. Before, printing one in a console, a log or an error report showed the raw key.
 
