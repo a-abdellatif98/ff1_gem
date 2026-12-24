@@ -141,6 +141,13 @@ RSpec.describe FF1::Encryptor do
       .to eq('#<FF1::Encryptor radix=10 letter_case=:auto tweak="customers.card_number" (keys hidden)>')
   end
 
+  it 'keeps the key out of to_json' do
+    cipher = FF1::Cipher.new('0123456789abcdef', 10)
+
+    expect({ cipher: cipher }.to_json).to include('(keys hidden)')
+    expect({ cipher: cipher }.to_json).not_to include('0123456789abcdef')
+  end
+
   it 'rejects an invalid radix when built' do
     expect { described_class.new(radix: 1) }.to raise_error(FF1::Error)
   end

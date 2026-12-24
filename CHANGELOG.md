@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Security
-- `inspect` and `pp` no longer show the key of `FF1::Cipher`, `FF1::FF31Cipher`, `FF1::Legacy::V1Cipher`, `FF1::Encryptor` or the ActiveRecord configuration. Before, printing one in a console, a log or an error report showed the raw key.
+- `inspect`, `pp` and Rails' `to_json` no longer show the key of `FF1::Cipher`, `FF1::FF31Cipher`, `FF1::Legacy::V1Cipher`, `FF1::Encryptor` or the ActiveRecord configuration. Before, printing one in a console, a log or an error report showed the raw key.
 
 ### Documentation
 - The README and SECURITY.md now say that no independent expert has reviewed the gem, what the tests do and do not prove, and when not to use it. SECURITY.md also lists the limits on short inputs, timing and keys in memory.
