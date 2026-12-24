@@ -120,6 +120,14 @@ RSpec.describe FF1::ActiveRecord do
       expect(FF1::ActiveRecord.configuration.global_key).to eq(encryption_key)
       expect(FF1::ActiveRecord.configuration.default_mode).to eq(FF1::Modes::ONE_WAY)
     end
+
+    it 'keeps the global key out of inspect' do
+      config = FF1::ActiveRecord::Configuration.new
+      config.global_key = '0123456789abcdef'
+
+      expect(config.inspect).to match(/default_mode=:reversible .*\(keys hidden\)>\z/)
+      expect(config.inspect).not_to include('0123456789abcdef')
+    end
   end
 
   describe 'configuration options used by the generated initializer' do

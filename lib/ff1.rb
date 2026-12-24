@@ -10,6 +10,7 @@ end
 
 require_relative 'ff1/version'
 require_relative 'ff1/modes'
+require_relative 'ff1/hidden_keys'
 require_relative 'ff1/numeral_string'
 require_relative 'ff1/cipher'
 require_relative 'ff1/ff31_cipher'
