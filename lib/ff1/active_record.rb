@@ -10,7 +10,7 @@ module FF1
   # ActiveRecord integration for FF1 Format Preserving Encryption
   #
   # Provides column-level encryption configuration, automatic encryption/decryption,
-  # and GDPR-compliant soft delete functionality for Rails models.
+  # and soft delete that replaces encrypted columns with one-way hashes for Rails models.
   #
   # @example Usage
   #   class User < ApplicationRecord

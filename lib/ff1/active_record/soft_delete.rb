@@ -2,7 +2,7 @@
 
 module FF1
   module ActiveRecord
-    # GDPR-compliant soft delete with one-way hashing
+    # Soft delete that replaces encrypted columns with one-way hashes
     module SoftDelete
       extend ActiveSupport::Concern if defined?(ActiveSupport::Concern)
 
@@ -11,17 +11,8 @@ module FF1
         alias_method :hard_destroy, :destroy
       end
 
-      # Soft delete with one-way hashing for GDPR compliance
-      #
-      # Instead of actually deleting the record, this method:
-      # 1. Encrypts all configured columns with one-way hashing
-      # 2. Sets deleted_at timestamp
-      # 3. Sets ff1_deleted flag to true
-      # 4. Saves the record with encrypted sensitive data
-      #
-      # This ensures compliance with GDPR "right to be forgotten" while
-      # maintaining referential integrity and audit trails.
-      #
+      # Keeps the row, sets deleted_at and replaces each encrypted column with a one-way hash of its stored value.
+      # This is pseudonymization, not erasure: see "One-way mode" in the README.
       def destroy
         return hard_destroy unless should_ff1_soft_delete?
 

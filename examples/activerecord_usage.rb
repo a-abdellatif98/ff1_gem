@@ -2,7 +2,7 @@
 
 # Example of FF1 ActiveRecord integration usage
 # This example demonstrates how to use the FF1 gem with Rails/ActiveRecord
-# for database encryption with GDPR compliance features.
+# for column encryption and soft delete with one-way hashes.
 
 require 'bundler/setup'
 require 'active_record'
@@ -110,8 +110,8 @@ puts "   Total users: #{User.ff1_all.count}"
 puts "   Active users: #{User.ff1_active.count}"
 puts "   Deleted users: #{User.ff1_deleted.count}"
 
-# 5. GDPR-compliant soft delete
-puts "\n5. GDPR-compliant soft delete..."
+# 5. Soft delete with one-way hashes
+puts "\n5. Soft delete with one-way hashes..."
 puts "   Before deletion - email: #{user.email}"
 user.destroy
 

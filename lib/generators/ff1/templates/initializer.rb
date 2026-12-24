@@ -46,8 +46,8 @@ end
 #   puts user.email  # Automatically decrypted for reversible columns
 #   puts user.ssn    # Shows "[ENCRYPTED]" for one-way columns
 #   
-#   # GDPR compliant deletion
-#   user.destroy     # Soft deletes and replaces encrypted columns with one-way hashes
+#   # Soft delete
+#   user.destroy     # Replaces encrypted columns with one-way hashes: pseudonymization, not erasure
 #   
 #   # Query scopes
 #   User.ff1_active    # Non-deleted users
